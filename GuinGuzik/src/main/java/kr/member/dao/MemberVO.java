@@ -7,8 +7,9 @@ public class MemberVO {
    private String user_id;
    private int user_auth;
    private String user_passwd;
+   private String user_name;
    private String user_email;
-   private Date user_birth_dt;
+   private String user_birth_dt;
    private String user_phone;
    private String user_addr1;
    private String user_addr2;
@@ -42,16 +43,23 @@ public class MemberVO {
    public void setUser_passwd(String user_passwd) {
       this.user_passwd = user_passwd;
    }
+   
+   public String getUser_name() {
+	return user_name;
+}
+   public void setUser_name(String user_name) {
+	this.user_name = user_name;
+   }
    public String getUser_email() {
       return user_email;
    }
    public void setUser_email(String user_email) {
       this.user_email = user_email;
    }
-   public Date getUser_birth_dt() {
+   public String getUser_birth_dt() {
       return user_birth_dt;
    }
-   public void setUser_birth_dt(Date user_birth_dt) {
+   public void setUser_birth_dt(String user_birth_dt) {
       this.user_birth_dt = user_birth_dt;
    }
    public String getUser_phone() {
