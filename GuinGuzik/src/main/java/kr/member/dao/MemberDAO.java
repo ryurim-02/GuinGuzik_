@@ -3,6 +3,8 @@ package kr.member.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 import kr.member.dao.MemberVO;
 import kr.util.DBUtil;
@@ -275,5 +277,67 @@ public class MemberDAO {
 	}
 
 	//목록, 검색 목록
+	public List<MemberVO> getListMemberByAdmin(
+			int start, int end,
+			String keyfield,String keyword)
+					throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MemberVO> list = null;
+		String sql = null;
+		String sub_sql = "";
+		int cnt = 0;
+
+		try {
+			//커넥션풀로부터 커넥션 할당
+			conn = DBUtil.getConnection();
+
+			if(keyword != null && !"".equals(keyword)) {
+				//검색 처리
+				if(keyfield.equals("1")) sub_sql += "WHERE id LIKE '%' || ? || '%'";
+				else if(keyfield.equals("2")) sub_sql += "WHERE name LIKE '%' || ? || '%'";
+				else if(keyfield.equals("3")) sub_sql += "WHERE email LIKE '%' || ? || '%'";
+			}
+
+			//SQL문 작성
+			sql = "SELECT * FROM zmember "
+					+ "LEFT OUTER JOIN zmember_detail "
+					+ "USING(mem_num) "
+					+ sub_sql
+					+ " ORDER BY mem_num DESC "
+					+ "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+			//PreparedStatement 객체 생성
+			pstmt = conn.prepareStatement(sql);
+
+			if(keyword != null && !"".equals(keyword)) {
+				pstmt.setString(++cnt, keyword);
+			}
+
+			pstmt.setInt(++cnt, start - 1);//건더뛸 개수
+			pstmt.setInt(++cnt, end - start + 1);//읽어올 개수
+			//SQL문 실행
+			rs = pstmt.executeQuery();
+			list = new ArrayList<MemberVO>();
+			while(rs.next()) {
+				MemberVO member = new MemberVO();
+				member.setUser_num(rs.getLong("mem_num"));
+				member.setUser_id(rs.getString("id"));
+				member.setUser_auth(rs.getInt("auth"));
+				member.setUser_name(rs.getString("name"));
+				member.setUser_phone(rs.getString("phone"));
+				member.setUser_email(rs.getString("email"));
+				member.setUser_update_at(rs.getDate("user_update_at"));
+
+				list.add(member);
+			}
+
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}		
+		return list;
+	}
 	//회원 등급 수정
 }
