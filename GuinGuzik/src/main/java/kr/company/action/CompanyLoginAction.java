@@ -21,6 +21,7 @@ public class CompanyLoginAction implements Action{
 			check = company.isCheckedPassword(company_passwd);
 			request.setAttribute("auth", company.getUser_auth());//정지 회원인 경우 표시
 		}
+		System.out.println(check);
 		if(check) {//비밀번호 일치 하면
 			HttpSession session = request.getSession();
 			session.setAttribute("user_num", company.getUser_num());//사용자 고유 번호
@@ -31,7 +32,7 @@ public class CompanyLoginAction implements Action{
 		}
 		
 		
-		return "company/login.jsp";
+		return "company/companyLogin.jsp";
 	}
 
 }

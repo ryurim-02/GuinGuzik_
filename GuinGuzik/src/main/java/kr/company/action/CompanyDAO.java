@@ -20,7 +20,57 @@ public class CompanyDAO {
 	
 	//회원가입
 	public void companyRegister (CompanyVO company) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+		String sql = null;
+		int cnt = 0;
 		
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+			//회사용 회원가입이라서 권한을 바로 3으로 지정
+			sql = """
+					INSERT INTO user_account (user_num,user_id,user_auth)
+					VALUES (user_seq.nextval,?,3)
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, company.getCompany_id());
+			pstmt.executeUpdate();
+			
+			//지금 sql문에서 직무,지역 카테고리 넣는건 생략했음 나중에 추가할 것
+			sql = """
+					INSERT INTO company_profile (company_num,company_id,company_passwd,company_name
+					,biz_reg_no, ceo_name,rep_name,emp_count,founded_date,net_profit,sales_profit
+					,company_zipcode,company_addr1,company_addr2,company_desc)
+					VALUES (user_seq.currval,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+					""";
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setString(++cnt, company.getCompany_id());		//아이디
+			pstmt2.setString(++cnt, company.getCompany_passwd());	//비밀번호
+			pstmt2.setString(++cnt, company.getCompany_name());		//회사명
+			pstmt2.setString(++cnt, company.getBiz_reg_no());		//사업자등록번호
+			pstmt2.setString(++cnt, company.getCeo_name());			//대표자명
+			pstmt2.setString(++cnt, company.getRep_name());			//담당자명
+			pstmt2.setInt(++cnt,company.getEmp_count());			//재직인원 수
+			pstmt2.setDate(++cnt,company.getFounded_Date());		//설립일
+			pstmt2.setLong(++cnt,company.getNet_profit());			//순이익
+			pstmt2.setLong(++cnt, company.getSales_profit());		//매출이익
+			pstmt2.setString(++cnt, company.getCompany_zipcode());	//우편번호
+			pstmt2.setString(++cnt, company.getCompany_addr1());	//기본주소
+			pstmt2.setString(++cnt, company.getCompany_addr2());	//상세주소
+			pstmt2.setString(++cnt, company.getCompany_desc());		//회사 소개
+			
+			pstmt2.executeUpdate();
+			
+			conn.commit();
+		}catch(Exception e) {
+			conn.rollback();
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt, conn);
+		}
 	}
 	//로그인
 	public void companyLogin (String company_id, String company_passwd) throws Exception{

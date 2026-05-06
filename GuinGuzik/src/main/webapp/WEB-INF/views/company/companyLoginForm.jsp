@@ -8,7 +8,7 @@
 </head>
 <body>
 	<div>
-		<form action="companyLogin.do" id="loginForm">
+		<form action="companyLogin.do" id="loginForm" method="post">
 		<ul>
 			<li>
 				<label for="company_id">아이디</label>

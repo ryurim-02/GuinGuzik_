@@ -17,6 +17,16 @@ public class CompanyVO {
 	private Date founded_Date;		//설립일
 	private long net_profit;		//순이익
 	private long sales_profit;		//매출이익
+	private String company_zipcode;	//회사 우편번호
+	public String getCompany_zipcode() {
+		return company_zipcode;
+	}
+
+
+
+	public void setCompany_zipcode(String company_zipcode) {
+		this.company_zipcode = company_zipcode;
+	}
 	private String company_addr1;	//회사주소1
 	private String company_addr2;	//회사주소2
 	private String company_desc;	//회사설명
