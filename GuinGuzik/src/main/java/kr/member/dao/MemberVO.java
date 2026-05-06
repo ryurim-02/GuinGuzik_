@@ -13,6 +13,7 @@ public class MemberVO {
    private String user_phone;
    private String user_addr1;
    private String user_addr2;
+   private String user_zipcode;
    private char user_gender_cd;
    private Date user_created_at;
    private Date user_last_login_at;
@@ -115,6 +116,12 @@ public class MemberVO {
    }
    public void setUser_update_at(Date user_update_at) {
       this.user_update_at = user_update_at;
+   }
+   public String getUser_zipcode() {
+	return user_zipcode;
+   }
+   public void setUser_zipcode(String user_zipcode) {
+	this.user_zipcode = user_zipcode;
    }
    
 }

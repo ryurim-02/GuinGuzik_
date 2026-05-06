@@ -111,6 +111,7 @@ public class MemberDAO {
 				member.setUser_name(rs.getString("name"));		//유저 이름
 				member.setUser_phone(rs.getString("phone"));	//유저 핸드폰번호
 				member.setUser_email(rs.getString("email"));	//유저 이메일
+				member.setUser_zipcode(rs.getString("zipcode")); //유저 우편번호
 				member.setUser_birth_dt(rs.getString("birth_dt")); //유저 생년월일
 				member.setUser_addr1(rs.getString("addr1"));	//유저 주소1
 				member.setUser_addr2(rs.getString("addr2"));	//유저 주소2
@@ -154,6 +155,7 @@ public class MemberDAO {
 			pstmt.setString(++cnt, member.getUser_phone());
 			pstmt.setString(++cnt, member.getUser_addr1());
 			pstmt.setString(++cnt, member.getUser_addr2());
+			pstmt.setString(++cnt, member.getUser_zipcode());
 			pstmt.setLong(++cnt, member.getUser_num());
 			pstmt.setInt(++cnt, member.getJob_num());
 			pstmt.setInt(++cnt, member.getRegion_num());
