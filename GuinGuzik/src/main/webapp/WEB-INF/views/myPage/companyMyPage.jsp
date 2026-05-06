@@ -6,7 +6,7 @@
 <head>
 <meta charset="UTF-8">
 <title>잡아따 - 기업 마이페이지</title>
-<style>
+<!--  <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; background: #f4f6f9; color: #333; font-size: 14px; }
   a { text-decoration: none; color: inherit; }
@@ -236,7 +236,8 @@
   .footer-links { display: flex; gap: 16px; }
   .footer-links a { color: #aaa; }
   .footer-links a:hover { color: #fff; }
-</style>
+</style>-->
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/MB.css" type="text/css">
 </head>
 <body>
 
