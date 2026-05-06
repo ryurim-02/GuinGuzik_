@@ -1,0 +1,89 @@
+// ===== 로그인 상태 시뮬레이션 =====
+const USERS = {
+  jobseeker: { name: "김구직", role: "JOBSEEKER", id: "jobseeker1" },
+  company: { name: "(주)좋은회사", role: "COMPANY", id: "company1" },
+  admin: { name: "관리자", role: "ADMIN", id: "admin" },
+};
+
+function getLoginUser() {
+  const data = localStorage.getItem("loginUser");
+  return data ? JSON.parse(data) : null;
+}
+
+function setLoginUser(user) {
+  localStorage.setItem("loginUser", JSON.stringify(user));
+}
+
+function logout() {
+  localStorage.removeItem("loginUser");
+  location.href = "index.html";
+}
+
+// ===== 헤더 렌더링 =====
+function renderHeader() {
+  const user = getLoginUser();
+  const nav = document.querySelector(".user-menu");
+  if (!nav) return;
+
+  if (!user) {
+    nav.innerHTML = `
+            <a href="login.html" class="btn btn-outline">로그인</a>
+            <a href="signup.html" class="btn btn-primary">회원가입</a>
+        `;
+  } else {
+    let links = `<span style="font-weight:600">${user.name}님</span>`;
+    if (user.role === "JOBSEEKER") {
+      links += `
+                <a href="mypage.html" class="btn btn-outline btn-sm">마이페이지</a>
+                <button class="btn-icon" onclick="location.href='notification.html'" title="알림">🔔<span class="noti-badge">3</span></button>
+            `;
+    } else if (user.role === "COMPANY") {
+      links += `
+                <a href="company-mypage.html" class="btn btn-outline btn-sm">기업관리</a>
+                <button class="btn-icon" onclick="location.href='company-notification.html'" title="알림">🔔<span class="noti-badge">5</span></button>
+            `;
+    } else if (user.role === "ADMIN") {
+      links += `<a href="admin-dashboard.html" class="btn btn-outline btn-sm">관리자</a>`;
+    }
+    links += `<a href="#" class="btn btn-secondary btn-sm" onclick="logout()">로그아웃</a>`;
+    nav.innerHTML = links;
+  }
+}
+
+// ===== 탭 기능 =====
+function initTabs() {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const group = this.closest(".tabs").parentElement;
+      group
+        .querySelectorAll(".tab-btn")
+        .forEach((b) => b.classList.remove("active"));
+      group
+        .querySelectorAll(".tab-content")
+        .forEach((c) => c.classList.remove("active"));
+      this.classList.add("active");
+      const target = group.querySelector("#" + this.dataset.tab);
+      if (target) target.classList.add("active");
+    });
+  });
+}
+
+// ===== 모달 =====
+function openModal(id) {
+  document.getElementById(id).classList.add("active");
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("active");
+}
+
+// ===== 간단 Alert =====
+function showAlert(msg, redirect) {
+  alert(msg);
+  if (redirect) location.href = redirect;
+}
+
+// ===== 페이지 로드 =====
+document.addEventListener("DOMContentLoaded", function () {
+  renderHeader();
+  initTabs();
+});
