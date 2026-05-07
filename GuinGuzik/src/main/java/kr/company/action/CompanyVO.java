@@ -36,7 +36,7 @@ public class CompanyVO {
 	private Date company_updated_at; //계정 수정 날짜
 	
 	
-	public boolean isCheckedPassword(String company_passwd) {
+	public boolean isCheckedPassword(String passwd) {
 		/*
 		 * 사용자의 계정 권한 체크(기업)
 		 * 0 : 정지
@@ -46,7 +46,7 @@ public class CompanyVO {
 		 * 9 : 관리자
 		 * 
 		 */
-		if(user_auth == 3 && this.company_passwd == company_passwd) {
+		if(user_auth == 3 && company_passwd.equals(passwd)) {
 			
 			return true;
 		}

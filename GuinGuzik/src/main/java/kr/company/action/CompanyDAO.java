@@ -85,6 +85,7 @@ public class CompanyDAO {
 		ResultSet rs = null;
 		String sql = null;
 		CompanyVO vo = null;
+		System.out.println("가져온 id값 : " + company_id);
 		
 		try {
 			conn = DBUtil.getConnection();
@@ -102,13 +103,13 @@ public class CompanyDAO {
 				vo.setCompany_id(rs.getString("company_id"));
 				vo.setCompany_passwd(rs.getString("company_passwd"));
 				vo.setUser_auth(rs.getInt("user_auth"));
+				vo.setRep_name(rs.getString("rep_name"));
 			}
 		}catch(Exception e) {
 			throw new Exception(e);
 		}finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
-		
 		return vo;
 	}
 	//회사정보 획득
