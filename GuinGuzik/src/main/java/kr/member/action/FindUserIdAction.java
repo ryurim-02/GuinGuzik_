@@ -1,5 +1,16 @@
 package kr.member.action;
 
-public class FindUserIdAction {
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import kr.controller.Action;
+
+public class FindUserIdAction implements Action {
+
+	@Override
+	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+		// 일반회원 아이디 찾기 처리 후 아이디/비밀번호 찾기 페이지로 이동
+		return "/WEB-INF/views/member/findAccountForm.jsp";
+	}
 
 }
