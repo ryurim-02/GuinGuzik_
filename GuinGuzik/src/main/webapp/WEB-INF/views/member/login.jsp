@@ -33,7 +33,7 @@
 		        개인회원
 		    </a>
 		
-		    <a href="${pageContext.request.contextPath}/member/companyLoginForm.do"
+		    <a href="${pageContext.request.contextPath}/company/companyLoginForm.do"
 		       class="tab-link">
 		        기업회원
 		    </a>

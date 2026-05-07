@@ -10,7 +10,7 @@ public class LoginFormAction implements Action{
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		//로그인 페이지로 이동
 		
-		return "/WEB-INF/views/member/loginForm.jsp";
+		return "member/login.jsp";
 	}
 
 }

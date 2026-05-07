@@ -14,6 +14,7 @@
 	<div class="content-main">
 		<h2>메인 페이지</h2>
 	</div>
+	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
 </div>
 </body>
 </html>

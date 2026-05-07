@@ -4,7 +4,7 @@
 
 <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
-      
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
 <!-- header 시작 -->
 <header class="header">
   <div class="header-inner">
