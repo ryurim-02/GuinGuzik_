@@ -11,7 +11,7 @@ public class JoinFormAction implements Action{
 		
 		// 회원가입 페이지로 이동
 		
-		return  "/WEB-INF/views/member/joinForm.jsp";
+		return  "member/joinForm.jsp";
 	}
 
 }
