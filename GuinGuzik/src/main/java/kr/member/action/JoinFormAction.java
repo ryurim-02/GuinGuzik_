@@ -8,8 +8,10 @@ public class JoinFormAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		
+		// 회원가입 페이지로 이동
+		
+		return  "/WEB-INF/views/member/joinForm.jsp";
 	}
 
 }

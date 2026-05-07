@@ -1,5 +1,16 @@
 package kr.admin.action;
 
-public class CompanyManageAction {
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import kr.controller.Action;
+
+public class CompanyManageAction implements Action{
+
+	@Override
+	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		// 기업 관리 페이지로 이동
+		
+		return "/WEB-INF/views/admin/companyManage.jsp";
+	}
 
 }

@@ -10,7 +10,8 @@ public class LoginAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
-
+		// 로그인 처리 후 개인회원/기업회원 메인 페이지로 이동
+		
 		String member_type =
 				request.getParameter("member_type");
 
@@ -18,6 +19,6 @@ public class LoginAction implements Action {
 			return "redirect:/company/companyMain.do";
 		}
 
-		return "redirect:/member/jobseekerMain.do";
+		return "redirect:/jobseeker/jobseekerMain.do";
 	}
 }

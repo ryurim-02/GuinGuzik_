@@ -8,7 +8,7 @@ public class LoginFormAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		//로그인 화면을 보여주는 파일
+		//로그인 페이지로 이동
 		
 		return "/WEB-INF/views/member/loginForm.jsp";
 	}

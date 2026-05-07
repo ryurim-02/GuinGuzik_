@@ -1,5 +1,16 @@
 package kr.admin.action;
 
-public class AdminMainAction {
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import kr.controller.Action;
+
+public class AdminMainAction implements Action{
+
+	@Override
+	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		// 관리자 메인 페이지로 이동
+		
+		return "/WEB-INF/views/admin/adminMain.jsp";
+	}
 
 }

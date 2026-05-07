@@ -9,7 +9,9 @@ public class FindAccountFormAction implements Action{
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
-		return null;
+		// 아이디/비밀번호 찾기 페이지로 이동
+		
+		return "/WEB-INF/views/member/findAccountForm.jsp";
 	}
 
 }

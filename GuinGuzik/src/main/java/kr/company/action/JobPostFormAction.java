@@ -8,8 +8,9 @@ public class JobPostFormAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
+		// 공고 등록 페이지로 이동
+		
+		return "/WEB-INF/views/company/jobPostList.jsp";
 	}
 
 }
