@@ -231,302 +231,242 @@ input[type=checkbox] { accent-color: #2c5fff; width: 15px; height: 15px; }
 <script>
 $(function(){
 
-  /* ══════════════════════════════
-     탭 전환 (구직자 ↔ 기업회원)
-  ══════════════════════════════ */
-  $('.type-tab').click(function(){
-    $('.type-tab').removeClass('active');
-    $(this).addClass('active');
-    var type = $(this).data('type');
-    if(type === 'jobseeker'){
-      $('#jobseeker-fields').show();
-      $('#company-fields').hide();
-      $('#member_type').val('jobseeker');
-    } else {
-      $('#jobseeker-fields').hide();
-      $('#company-fields').show();
-      $('#member_type').val('company');
-    }
-    // 메시지 초기화
-    $('.msg').text('').removeClass('error success info');
-    idChecked = 0;
-    bizChecked = 0;
-  });
+	  /* ══════════════════════════════
+	     탭 전환 (구직자 ↔ 기업회원)
+	  ══════════════════════════════ */
+	  $('.type-tab').click(function(){
+	    $('.type-tab').removeClass('active');
+	    $(this).addClass('active');
+	    var type = $(this).data('type');
+	    if(type === 'jobseeker'){
+	      $('#jobseeker-fields').show();
+	      $('#company-fields').hide();
+	      $('#member_type').val('jobseeker');
+	    } else {
+	      $('#jobseeker-fields').hide();
+	      $('#company-fields').show();
+	      $('#member_type').val('company');
+	    }
+	    // 메시지 초기화
+	    $('.msg').text('').removeClass('error success info');
+	    idChecked = 0;
+	    bizChecked = 0;
+	  });
 
-  /* ══════════════════════════════
-     아이디 중복 체크
-  ══════════════════════════════ */
-  var idChecked = 0;
+	  /* ══════════════════════════════
+	     아이디 중복 체크 (네트워크 오류 방지용 로그 추가)
+	  ══════════════════════════════ */
+	  var idChecked = 0;
 
-  $('#id_check').click(function(){
-    var id = $('#id').val().trim();
-    if(!/^[A-Za-z0-9]{4,12}$/.test(id)){
-      showMsg('msg_id','영문+숫자 4~12자로 입력하세요','error');
-      $('#id').addClass('error').focus();
-      return;
-    }
-    $.ajax({
-    	url: '${pageContext.request.contextPath}/member/checkId.do', type:'post',
-      data:{id:id}, dataType:'json',
-      success:function(param){
-        if(param.result=='notFound'){
-          idChecked = 1;
-          showMsg('msg_id','사용 가능한 아이디입니다','success');
-          $('#id').removeClass('error').addClass('success');
-        } else if(param.result=='duplicated'){
-          idChecked = 0;
-          showMsg('msg_id','이미 사용중인 아이디입니다','error');
-          $('#id').val('').removeClass('success').addClass('error').focus();
-        }
-      },
-      error:function(){ alert('네트워크 오류 발생'); }
-    });
-  });
+	  $('#id_check').click(function(){
+	    var id = $('#id').val().trim();
+	    if(!/^[A-Za-z0-9]{4,12}$/.test(id)){
+	      showMsg('msg_id','영문+숫자 4~12자로 입력하세요','error');
+	      $('#id').addClass('error').focus();
+	      return;
+	    }
+	    $.ajax({
+	      url: '${pageContext.request.contextPath}/member/checkId.do', 
+	      type:'post',
+	      data:{id:id}, 
+	      dataType:'json',
+	      success:function(param){
+	        if(param.result=='notFound'){
+	          idChecked = 1;
+	          showMsg('msg_id','사용 가능한 아이디입니다','success');
+	          $('#id').removeClass('error').addClass('success');
+	        } else if(param.result=='duplicated'){
+	          idChecked = 0;
+	          showMsg('msg_id','이미 사용중인 아이디입니다','error');
+	          $('#id').val('').removeClass('success').addClass('error').focus();
+	        }
+	      },
+	      error:function(xhr, status, error){ 
+	        console.error("Status: " + status + ", Error: " + error);
+	        alert('아이디 중복 체크 중 네트워크 오류가 발생했습니다. (서버 URL이나 컨트롤러를 확인하세요)'); 
+	      }
+	    });
+	  });
 
-  // 아이디 입력 시 중복체크 초기화
-  $('#id').on('input', function(){
-    idChecked = 0;
-    $('#id').removeClass('error success');
-    showMsg('msg_id','','');
-  });
+	  $('#id').on('input', function(){
+	    idChecked = 0;
+	    $('#id').removeClass('error success');
+	    showMsg('msg_id','','');
+	  });
 
-  /* ══════════════════════════════
-     비밀번호 강도 체크
-  ══════════════════════════════ */
-  $('#passwd').on('input', function(){
-    var pw = $(this).val();
-    var strength = 0;
-    if(pw.length >= 8) strength++;
-    if(/[A-Z]/.test(pw)) strength++;
-    if(/[0-9]/.test(pw)) strength++;
-    if(/[^A-Za-z0-9]/.test(pw)) strength++;
+	  /* ══════════════════════════════
+	     비밀번호 강도 체크 (중복 eq(0) 오타 수정 완료)
+	  ══════════════════════════════ */
+	  $('#passwd').on('input', function(){
+	    var pw = $(this).val();
+	    var strength = 0;
+	    if(pw.length >= 8) strength++;
+	    if(/[A-Z]/.test(pw)) strength++;
+	    if(/[0-9]/.test(pw)) strength++;
+	    if(/[^A-Za-z0-9]/.test(pw)) strength++;
 
-    $('.pw-bar').removeClass('weak medium strong');
-    if(pw.length === 0){
-      $('.pw-label').text('');
-      return;
-    }
-    if(strength <= 1){
-      $('.pw-bar').eq(0).addClass('weak');
-      $('.pw-label').text('약함').css('color','#e03c3c');
-    } else if(strength <= 2){
-      $('.pw-bar').eq(0).eq(0).addClass('medium');
-      $('.pw-bar').eq(1).addClass('medium');
-      $('.pw-label').text('보통').css('color','#f59e0b');
-    } else {
-      $('.pw-bar').addClass('strong');
-      $('.pw-label').text('강함').css('color','#16a34a');
-    }
-    // 비밀번호 확인 재검사
-    checkPwConfirm();
-  });
+	    $('.pw-bar').removeClass('weak medium strong');
+	    if(pw.length === 0){
+	      $('.pw-label').text('');
+	      return;
+	    }
+	    if(strength <= 1){
+	      $('.pw-bar').eq(0).addClass('weak');
+	      $('.pw-label').text('약함').css('color','#e03c3c');
+	    } else if(strength <= 2){
+	      $('.pw-bar').eq(0).addClass('medium'); // .eq(0).eq(0) 오타 수정
+	      $('.pw-bar').eq(1).addClass('medium');
+	      $('.pw-label').text('보통').css('color','#f59e0b');
+	    } else {
+	      $('.pw-bar').addClass('strong');
+	      $('.pw-label').text('강함').css('color','#16a34a');
+	    }
+	    checkPwConfirm();
+	  });
 
-  $('#passwd_confirm').on('input', checkPwConfirm);
+	  $('#passwd_confirm').on('input', checkPwConfirm);
 
-  function checkPwConfirm(){
-    var pw = $('#passwd').val();
-    var confirm = $('#passwd_confirm').val();
-    if(confirm.length === 0){ showMsg('msg_passwd_confirm','',''); return; }
-    if(pw === confirm){
-      showMsg('msg_passwd_confirm','비밀번호가 일치합니다','success');
-      $('#passwd_confirm').removeClass('error').addClass('success');
-    } else {
-      showMsg('msg_passwd_confirm','비밀번호가 일치하지 않습니다','error');
-      $('#passwd_confirm').removeClass('success').addClass('error');
-    }
-  }
+	  function checkPwConfirm(){
+	    var pw = $('#passwd').val();
+	    var confirm = $('#passwd_confirm').val();
+	    if(confirm.length === 0){ showMsg('msg_passwd_confirm','',''); return; }
+	    if(pw === confirm){
+	      showMsg('msg_passwd_confirm','비밀번호가 일치합니다','success');
+	      $('#passwd_confirm').removeClass('error').addClass('success');
+	    } else {
+	      showMsg('msg_passwd_confirm','비밀번호가 일치하지 않습니다','error');
+	      $('#passwd_confirm').removeClass('success').addClass('error');
+	    }
+	  }
 
-  /* ══════════════════════════════
-     전화번호 자동 하이픈
-  ══════════════════════════════ */
-  $('#phone, #company_phone').on('input', function(){
-    var val = $(this).val().replace(/[^0-9]/g,'');
-    if(val.length <= 3) $(this).val(val);
-    else if(val.length <= 7) $(this).val(val.slice(0,3)+'-'+val.slice(3));
-    else $(this).val(val.slice(0,3)+'-'+val.slice(3,7)+'-'+val.slice(7,11));
-  });
+	  /* ══════════════════════════════
+	     전화번호 및 사업자번호 자동 하이픈
+	  ══════════════════════════════ */
+	  $('#phone, #company_phone').on('input', function(){
+	    var val = $(this).val().replace(/[^0-9]/g,'');
+	    if(val.length <= 3) $(this).val(val);
+	    else if(val.length <= 7) $(this).val(val.slice(0,3)+'-'+val.slice(3));
+	    else $(this).val(val.slice(0,3)+'-'+val.slice(3,7)+'-'+val.slice(7,11));
+	  });
 
-  /* ══════════════════════════════
-     사업자등록번호 자동 하이픈 + 체크
-  ══════════════════════════════ */
-  var bizChecked = 0;
+	  var bizChecked = 0;
+	  $('#biz_num').on('input', function(){
+	    bizChecked = 0;
+	    var val = $(this).val().replace(/[^0-9]/g,'');
+	    if(val.length <= 3) $(this).val(val);
+	    else if(val.length <= 5) $(this).val(val.slice(0,3)+'-'+val.slice(3));
+	    else $(this).val(val.slice(0,3)+'-'+val.slice(3,5)+'-'+val.slice(5,10));
+	    showMsg('msg_biz_num','','');
+	  });
 
-  $('#biz_num').on('input', function(){
-    bizChecked = 0;
-    var val = $(this).val().replace(/[^0-9]/g,'');
-    if(val.length <= 3) $(this).val(val);
-    else if(val.length <= 5) $(this).val(val.slice(0,3)+'-'+val.slice(3));
-    else $(this).val(val.slice(0,3)+'-'+val.slice(3,5)+'-'+val.slice(5,10));
-    showMsg('msg_biz_num','','');
-  });
+	  $('#biz_check').click(function(){
+	    var biz = $('#biz_num').val().replace(/-/g,'');
+	    if(!/^[0-9]{10}$/.test(biz)){
+	      showMsg('msg_biz_num','사업자등록번호 10자리를 입력하세요','error');
+	      return;
+	    }
+	    var key = [1,3,7,1,3,7,1,3,5];
+	    var sum = 0;
+	    for(var i=0; i<9; i++) sum += key[i] * parseInt(biz[i]);
+	    sum += Math.floor((5 * parseInt(biz[8])) / 10);
+	    var valid = (10 - (sum % 10)) % 10 == parseInt(biz[9]);
+	    
+	    if(valid){
+	      bizChecked = 1;
+	      showMsg('msg_biz_num','유효한 사업자등록번호입니다','success');
+	      $('#biz_num').removeClass('error').addClass('success');
+	    } else {
+	      bizChecked = 0;
+	      showMsg('msg_biz_num','유효하지 않은 사업자등록번호입니다','error');
+	      $('#biz_num').addClass('error');
+	    }
+	  });
 
-  $('#biz_check').click(function(){
-    var biz = $('#biz_num').val().replace(/-/g,'');
-    if(!/^[0-9]{10}$/.test(biz)){
-      showMsg('msg_biz_num','사업자등록번호 10자리를 입력하세요','error');
-      return;
-    }
-    // 사업자등록번호 유효성 검사 (체크섬 알고리즘)
-    var key = [1,3,7,1,3,7,1,3,5];
-    var sum = 0;
-    for(var i=0; i<9; i++) sum += key[i] * parseInt(biz[i]);
-    sum += Math.floor((5 * parseInt(biz[8])) / 10);
-    var valid = (10 - (sum % 10)) % 10 == parseInt(biz[9]);
-    if(valid){
-      bizChecked = 1;
-      showMsg('msg_biz_num','유효한 사업자등록번호입니다','success');
-      $('#biz_num').removeClass('error').addClass('success');
-    } else {
-      bizChecked = 0;
-      showMsg('msg_biz_num','유효하지 않은 사업자등록번호입니다','error');
-      $('#biz_num').addClass('error');
-    }
-  });
+	  /* ══════════════════════════════
+	     약관 및 기타 유효성
+	  ══════════════════════════════ */
+	  $('#terms_all').change(function(){
+	    $('.terms-single').prop('checked', $(this).prop('checked'));
+	  });
+	  $('.terms-single').change(function(){
+	    var allChecked = $('.terms-single').length === $('.terms-single:checked').length;
+	    $('#terms_all').prop('checked', allChecked);
+	  });
 
-  /* ══════════════════════════════
-     이메일 실시간 유효성 검사
-  ══════════════════════════════ */
-  $('#email, #company_email').on('blur', function(){
-    var email = $(this).val().trim();
-    if(email.length === 0) return;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      showMsg('msg_'+$(this).attr('id'),'올바른 이메일 형식이 아닙니다','error');
-      $(this).addClass('error');
-    } else {
-      showMsg('msg_'+$(this).attr('id'),'','');
-      $(this).removeClass('error');
-    }
-  });
+	  /* ══════════════════════════════
+	     폼 제출 유효성 검증 (무반응 해결)
+	  ══════════════════════════════ */
+	  $('#register_form').submit(function(e){
+	    var type = $('#member_type').val();
 
-  /* ══════════════════════════════
-     전체 동의 체크박스
-  ══════════════════════════════ */
-  $('#terms_all').change(function(){
-    $('.terms-single').prop('checked', $(this).prop('checked'));
-  });
-  $('.terms-single').change(function(){
-    var allChecked = $('.terms-single').length === $('.terms-single:checked').length;
-    $('#terms_all').prop('checked', allChecked);
-  });
+	    // 아이디 체크
+	    if($('#id').val().trim() === ''){
+	      alert('아이디를 입력하세요'); $('#id').focus(); return false;
+	    }
+	    if(idChecked === 0){
+	      alert('아이디 중복 체크를 완료해주세요'); return false;
+	    }
 
-  /* ══════════════════════════════
-     폼 제출 유효성 검사
-  ══════════════════════════════ */
-  $('#register_form').submit(function(e){
-    var isValid = true;
-    var type = $('#member_type').val();
+	    // 비밀번호 체크
+	    if($('#passwd').val().length < 8){
+	      alert('비밀번호는 8자 이상이어야 합니다'); $('#passwd').focus(); return false;
+	    }
+	    if($('#passwd').val() !== $('#passwd_confirm').val()){
+	      alert('비밀번호가 서로 일치하지 않습니다'); $('#passwd_confirm').focus(); return false;
+	    }
 
-    // 공통 필드
-    if($('#id').val().trim() === ''){
-      showMsg('msg_id','아이디를 입력하세요','error'); isValid = false;
-    } else if(idChecked === 0){
-      showMsg('msg_id','아이디 중복 체크를 해주세요','error'); isValid = false;
-    }
+	    // 회원 유형별 필수값 체크
+	    if(type === 'jobseeker'){
+	      if($('#name').val().trim() === ''){ alert('이름을 입력하세요'); return false; }
+	      if($('#email').val().trim() === ''){ alert('이메일을 입력하세요'); return false; }
+	      if($('#phone').val().trim() === ''){ alert('전화번호를 입력하세요'); return false; }
+	      if($('#zipcode').val().trim() === ''){ alert('주소를 검색해주세요'); return false; }
+	    } else {
+	      if($('#company_name').val().trim() === ''){ alert('회사명을 입력하세요'); return false; }
+	      if(bizChecked === 0){ alert('사업자등록번호 확인을 완료해주세요'); return false; }
+	      if($('#manager_name').val().trim() === ''){ alert('담당자명을 입력하세요'); return false; }
+	      if($('#company_email').val().trim() === ''){ alert('회사 이메일을 입력하세요'); return false; }
+	    }
 
-    if($('#passwd').val() === ''){
-      showMsg('msg_passwd','비밀번호를 입력하세요','error'); isValid = false;
-    } else if($('#passwd').val().length < 8){
-      showMsg('msg_passwd','8자 이상 입력하세요','error'); isValid = false;
-    }
+	    // 약관 필수 체크
+	    if(!$('#terms1').prop('checked') || !$('#terms2').prop('checked')){
+	      alert('필수 약관에 모두 동의하셔야 합니다.');
+	      return false;
+	    }
 
-    if($('#passwd_confirm').val() === ''){
-      showMsg('msg_passwd_confirm','비밀번호 확인을 입력하세요','error'); isValid = false;
-    } else if($('#passwd').val() !== $('#passwd_confirm').val()){
-      showMsg('msg_passwd_confirm','비밀번호가 일치하지 않습니다','error'); isValid = false;
-    }
+	    // 여기까지 오면 정상 제출
+	    return true; 
+	  });
 
-    if(type === 'jobseeker'){
-      // 구직자 필드
-      if($('#name').val().trim() === ''){
-        showMsg('msg_name','이름을 입력하세요','error'); isValid = false;
-      }
-      if($('#email').val().trim() === ''){
-        showMsg('msg_email','이메일을 입력하세요','error'); isValid = false;
-      }
-      if($('#phone').val().trim() === ''){
-        showMsg('msg_phone','전화번호를 입력하세요','error'); isValid = false;
-      }
-      if($('#zipcode').val().trim() === ''){
-        showMsg('msg_zipcode','우편번호를 입력하세요','error'); isValid = false;
-      }
-      if($('#address1').val().trim() === ''){
-        showMsg('msg_address1','주소를 입력하세요','error'); isValid = false;
-      }
-    } else {
-      // 기업회원 필드
-      if($('#company_name').val().trim() === ''){
-        showMsg('msg_company_name','회사명을 입력하세요','error'); isValid = false;
-      }
-      if($('#biz_num').val().trim() === ''){
-        showMsg('msg_biz_num','사업자등록번호를 입력하세요','error'); isValid = false;
-      } else if(bizChecked === 0){
-        showMsg('msg_biz_num','사업자등록번호 확인을 해주세요','error'); isValid = false;
-      }
-      if($('#manager_name').val().trim() === ''){
-        showMsg('msg_manager_name','담당자명을 입력하세요','error'); isValid = false;
-      }
-      if($('#ceo_name').val().trim() === ''){
-        showMsg('msg_ceo_name','대표자명을 입력하세요','error'); isValid = false;
-      }
-      if($('#company_zipcode').val().trim() === ''){
-        showMsg('msg_company_zipcode','우편번호를 입력하세요','error'); isValid = false;
-      }
-      if($('#company_addr1').val().trim() === ''){
-        showMsg('msg_company_addr1','주소를 입력하세요','error'); isValid = false;
-      }
-      if($('#company_email').val().trim() === ''){
-        showMsg('msg_company_email','이메일을 입력하세요','error'); isValid = false;
-      }
-    }
+	  function showMsg(id, text, type){
+	    var el = $('#' + id);
+	    el.text(text).removeClass('error success info');
+	    if(type) el.addClass(type);
+	  }
 
-    // 필수 약관 동의
-    if(!$('#terms1').prop('checked')){
-      alert('서비스 이용약관에 동의해주세요.'); isValid = false;
-    }
-    if(!$('#terms2').prop('checked')){
-      alert('개인정보 처리방침에 동의해주세요.'); isValid = false;
-    }
-
-    if(!isValid) e.preventDefault();
-  });
-
-  /* ══════════════════════════════
-     메시지 출력 헬퍼
-  ══════════════════════════════ */
-  function showMsg(id, text, type){
-    var el = $('#' + id);
-    el.text(text).removeClass('error success info');
-    if(type) el.addClass(type);
-  }
-
-  /* ══════════════════════════════
-     우편번호 API (구직자)
-  ══════════════════════════════ */
-  window.execDaumPostcode = function(prefix){
-    new daum.Postcode({
-      oncomplete: function(data){
-        var addr = data.userSelectedType==='R' ? data.roadAddress : data.jibunAddress;
-        var extra = '';
-        if(data.userSelectedType==='R'){
-          if(data.bname!==''&&/[동|로|가]$/g.test(data.bname)) extra+=data.bname;
-          if(data.buildingName!==''&&data.apartment==='Y')
-            extra+=(extra!==''?', ':'')+data.buildingName;
-          if(extra!=='') extra=' ('+extra+')';
-        }
-        if(prefix === 'company'){
-          $('#company_zipcode').val(data.zonecode);
-          $('#company_addr1').val(addr+extra);
-          $('#company_addr2').focus();
-        } else {
-          $('#zipcode').val(data.zonecode);
-          $('#address1').val(addr+extra);
-          $('#address2').focus();
-        }
-      }
-    }).open();
-  };
-
-}); // end ready
+	  window.execDaumPostcode = function(prefix){
+	    new daum.Postcode({
+	      oncomplete: function(data){
+	        var addr = data.userSelectedType==='R' ? data.roadAddress : data.jibunAddress;
+	        var extra = '';
+	        if(data.userSelectedType==='R'){
+	          if(data.bname!==''&&/[동|로|가]$/g.test(data.bname)) extra+=data.bname;
+	          if(data.buildingName!==''&&data.apartment==='Y') extra+=(extra!==''?', ':'')+data.buildingName;
+	          if(extra!=='') extra=' ('+extra+')';
+	        }
+	        if(prefix === 'company'){
+	          $('#company_zipcode').val(data.zonecode);
+	          $('#company_addr1').val(addr+extra);
+	          $('#company_addr2').focus();
+	        } else {
+	          $('#zipcode').val(data.zonecode);
+	          $('#address1').val(addr+extra);
+	          $('#address2').focus();
+	        }
+	      }
+	    }).open();
+	  };
+	});
 </script>
 </head>
 <body>
