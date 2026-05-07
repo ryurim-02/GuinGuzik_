@@ -20,7 +20,7 @@
 
     <title>1:1 문의 - 잡아따</title>
 
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/DW.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
