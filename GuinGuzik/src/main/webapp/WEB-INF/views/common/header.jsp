@@ -83,7 +83,7 @@
       <c:if test="${!empty user_num && user_auth == 3}">
         <span class="user-name">${user_name}님</span>
 
-        <a href="#"
+        <a href="${pageContext.request.contextPath }/company/companyMypage.do"
            class="btn btn-outline btn-sm">
           기업관리
         </a>
