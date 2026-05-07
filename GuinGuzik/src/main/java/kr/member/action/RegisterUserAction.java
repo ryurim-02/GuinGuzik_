@@ -16,6 +16,9 @@ public class RegisterUserAction implements Action{
 		MemberVO member = new MemberVO();
 		member.setUser_id(request.getParameter("id"));
 		member.setUser_name(request.getParameter("name"));
+		
+		System.out.println("아이디 : " + member.getUser_id());
+		System.out.println("이름 : " + member.getUser_name());
 		/*
 		 * 단방향 해시(hash)를 사용한 것이 표준.
 		 * 핵심은 복호화가 불가능한 방식
@@ -36,6 +39,10 @@ public class RegisterUserAction implements Action{
 		member.setUser_zipcode(request.getParameter("zipcode"));
 		member.setUser_addr1(request.getParameter("address1"));
 		member.setUser_addr2(request.getParameter("address2"));
+		
+		
+		System.out.println(member.getUser_id() + "dssd");
+		
 		MemberDAO dao = MemberDAO.getInstance();
 		dao.insertMember(member);
 		
