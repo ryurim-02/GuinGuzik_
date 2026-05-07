@@ -1,0 +1,108 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+
+<%
+    request.setAttribute("activeMenu", "");
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>로그인 - 잡아따</title>
+
+<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/css/DW.css">
+</head>
+
+<body>
+
+<jsp:include page="/WEB-INF/views/common/header.jsp"/>
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <h2 class="login-title">로그인</h2>
+
+        <!-- 회원 유형 탭 -->
+        <div class="login-tab">
+
+		    <a href="${pageContext.request.contextPath}/member/loginForm.do"
+		       class="tab-link active">
+		        개인회원
+		    </a>
+		
+		    <a href="${pageContext.request.contextPath}/member/companyLoginForm.do"
+		       class="tab-link">
+		        기업회원
+		    </a>
+		
+		</div>
+
+        <!-- 로그인 폼 -->
+        <form action="${pageContext.request.contextPath}/member/login.do"
+              method="post">
+
+            <div class="login-form-group">
+                <label for="id">아이디</label>
+
+                <input type="text"
+                       id="id"
+                       name="id"
+                       placeholder="아이디를 입력하세요.">
+            </div>
+
+            <div class="login-form-group">
+                <label for="passwd">비밀번호</label>
+
+                <input type="password"
+                       id="passwd"
+                       name="passwd"
+                       placeholder="비밀번호를 입력하세요.">
+            </div>
+
+            <!-- 체크 영역 -->
+            <div class="login-check-wrap">
+
+                <label class="check-label">
+                    <input type="checkbox" name="login_keep">
+                    로그인 유지
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="id_save">
+                    아이디 저장
+                </label>
+
+            </div>
+
+            <!-- 로그인 버튼 -->
+            <button type="submit"
+                    class="login-submit-btn">
+                로그인
+            </button>
+
+        </form>
+
+        <!-- 하단 링크 -->
+        <div class="login-bottom-menu">
+
+            <a href="#">
+                아이디 / 비밀번호 찾기
+            </a>
+
+            <a href="${pageContext.request.contextPath}/member/registerUserForm.do">
+                회원가입
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
+
+</body>
+</html>
