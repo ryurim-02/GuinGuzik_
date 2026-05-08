@@ -8,111 +8,245 @@ import kr.util.DBUtil;
 
 public class CompanyDAO {
 
-	//싱글턴 패턴
+	// 싱글턴 패턴
 	private static CompanyDAO instance = new CompanyDAO();
-	
-	public static CompanyDAO companyInstance() {
-		return instance;
-	}
-	
-	private CompanyDAO() {};
-	
-	
-	//회원가입
-	public void companyRegister (CompanyVO company) throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		PreparedStatement pstmt2 = null;
-		String sql = null;
-		int cnt = 0;
-		
-		try {
-			conn = DBUtil.getConnection();
-			conn.setAutoCommit(false);
-			//회사용 회원가입이라서 권한을 바로 3으로 지정
-			sql = """
-					INSERT INTO user_account (user_num,user_id,user_auth)
-					VALUES (user_seq.nextval,?,3)
-					""";
-			pstmt = conn.prepareStatement(sql);
-			pstmt.setString(1, company.getCompany_id());
-			pstmt.executeUpdate();
-			
-			//지금 sql문에서 직무,지역 카테고리 넣는건 생략했음 나중에 추가할 것
-			sql = """
-					INSERT INTO company_profile (company_num,company_id,company_passwd,company_name
-					,biz_reg_no, ceo_name,rep_name,emp_count,founded_date,net_profit,sales_profit
-					,company_zipcode,company_addr1,company_addr2,company_desc)
-					VALUES (user_seq.currval,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-					""";
-			pstmt2 = conn.prepareStatement(sql);
-			pstmt2.setString(++cnt, company.getCompany_id());		//아이디
-			pstmt2.setString(++cnt, company.getCompany_passwd());	//비밀번호
-			pstmt2.setString(++cnt, company.getCompany_name());		//회사명
-			pstmt2.setString(++cnt, company.getBiz_reg_no());		//사업자등록번호
-			pstmt2.setString(++cnt, company.getCeo_name());			//대표자명
-			pstmt2.setString(++cnt, company.getRep_name());			//담당자명
-			pstmt2.setInt(++cnt,company.getEmp_count());			//재직인원 수
-			pstmt2.setDate(++cnt,company.getFounded_Date());		//설립일
-			pstmt2.setLong(++cnt,company.getNet_profit());			//순이익
-			pstmt2.setLong(++cnt, company.getSales_profit());		//매출이익
-			pstmt2.setString(++cnt, company.getCompany_zipcode());	//우편번호
-			pstmt2.setString(++cnt, company.getCompany_addr1());	//기본주소
-			pstmt2.setString(++cnt, company.getCompany_addr2());	//상세주소
-			pstmt2.setString(++cnt, company.getCompany_desc());		//회사 소개
-			
-			pstmt2.executeUpdate();
-			
-			conn.commit();
-		}catch(Exception e) {
-			conn.rollback();
-			throw new Exception(e);
-		}finally {
-			DBUtil.executeClose(null, pstmt2, null);
-			DBUtil.executeClose(null, pstmt, conn);
-		}
-	}
-	//로그인
-	public void companyLogin (String company_id, String company_passwd) throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		String sql = null;
-	}
-	//회사아이디 중복 체크 및 로그인 처리
-	public CompanyVO checkCompany(String company_id) throws Exception{
+	public static CompanyDAO companyInstance() { return instance; }
+	private CompanyDAO() {}
+
+	// ══════════════════════════════════════════
+	// 회사 아이디 중복 체크 / 로그인 처리
+	// ══════════════════════════════════════════
+	public CompanyVO checkCompany(String company_id) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
-		String sql = null;
 		CompanyVO vo = null;
-		System.out.println("가져온 id값 : " + company_id);
-		
+
 		try {
 			conn = DBUtil.getConnection();
-			sql = """
-					SELECT * FROM company_profile 
-					LEFT OUTER JOIN user_account 
-					ON company_num = user_num 
+			String sql = """
+					SELECT * FROM company_profile
+					LEFT OUTER JOIN user_account
+					ON company_num = user_num
 					WHERE company_id = ?
 					""";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setString(1, company_id);
 			rs = pstmt.executeQuery();
-			if(rs.next()) {
+			if (rs.next()) {
 				vo = new CompanyVO();
+				vo.setUser_num(rs.getLong("company_num"));
 				vo.setCompany_id(rs.getString("company_id"));
 				vo.setCompany_passwd(rs.getString("company_passwd"));
 				vo.setUser_auth(rs.getInt("user_auth"));
+				vo.setCompany_name(rs.getString("company_name"));
 				vo.setRep_name(rs.getString("rep_name"));
+				vo.setCeo_name(rs.getString("ceo_name"));
 			}
-		}catch(Exception e) {
+		} catch (Exception e) {
 			throw new Exception(e);
-		}finally {
+		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
 		return vo;
 	}
-	//회사정보 획득
-	//회사정보 수정
-	//회사정보 삭제
+
+	// ══════════════════════════════════════════
+	// 기업 상세 정보 조회 (마이페이지)
+	// ══════════════════════════════════════════
+	public CompanyVO getCompany(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		CompanyVO vo = null;
+
+		try {
+			conn = DBUtil.getConnection();
+			String sql = """
+					SELECT * FROM company_profile
+					LEFT OUTER JOIN user_account
+					ON company_num = user_num
+					WHERE company_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			rs = pstmt.executeQuery();
+			if (rs.next()) {
+				vo = new CompanyVO();
+				vo.setUser_num(rs.getLong("company_num"));
+				vo.setUser_auth(rs.getInt("user_auth"));
+				vo.setCompany_id(rs.getString("company_id"));
+				vo.setCompany_name(rs.getString("company_name"));
+				vo.setBiz_reg_no(rs.getString("biz_reg_no"));
+				vo.setCeo_name(rs.getString("ceo_name"));
+				vo.setRep_name(rs.getString("rep_name"));
+				vo.setEmp_count(rs.getInt("emp_count"));
+				vo.setNet_profit(rs.getLong("net_profit"));
+				vo.setSales_profit(rs.getLong("sales_profit"));
+				vo.setCompany_zipcode(rs.getString("company_zipcode"));
+				vo.setCompany_addr1(rs.getString("company_addr1"));
+				vo.setCompany_addr2(rs.getString("company_addr2"));
+				vo.setCompany_desc(rs.getString("company_desc"));
+				vo.setApproval_status(rs.getString("approval_status"));
+				vo.setCompany_status(rs.getString("company_status"));
+				vo.setCompany_created_at(rs.getDate("company_created_at"));
+				vo.setCompany_updated_at(rs.getDate("company_updated_at"));
+			}
+		} catch (Exception e) {
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return vo;
+	}
+
+	// ══════════════════════════════════════════
+	// 기업 정보 수정
+	// ══════════════════════════════════════════
+	public void updateCompany(CompanyVO vo) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int cnt = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+			String sql = """
+					UPDATE company_profile
+					SET company_name = ?,
+					    ceo_name     = ?,
+					    rep_name     = ?,
+					    company_zipcode = ?,
+					    company_addr1   = ?,
+					    company_addr2   = ?,
+					    company_desc    = ?,
+					    company_updated_at = SYSDATE
+					WHERE company_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(++cnt, vo.getCompany_name());
+			pstmt.setString(++cnt, vo.getCeo_name());
+			pstmt.setString(++cnt, vo.getRep_name());
+			pstmt.setString(++cnt, vo.getCompany_zipcode());
+			pstmt.setString(++cnt, vo.getCompany_addr1());
+			pstmt.setString(++cnt, vo.getCompany_addr2());
+			pstmt.setString(++cnt, vo.getCompany_desc());
+			pstmt.setLong(++cnt, vo.getUser_num());
+			pstmt.executeUpdate();
+		} catch (Exception e) {
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+
+	// ══════════════════════════════════════════
+	// 등록 공고 수 조회
+	// ══════════════════════════════════════════
+	public int getPostCount(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		int count = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+			// 공고 테이블명은 프로젝트에 맞게 수정
+			String sql = "SELECT COUNT(*) FROM job_posting WHERE company_num = ?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			rs = pstmt.executeQuery();
+			if (rs.next()) count = rs.getInt(1);
+		} catch (Exception e) {
+			// 테이블 없으면 0 반환
+			count = 0;
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return count;
+	}
+
+	// ══════════════════════════════════════════
+	// 총 지원자 수 조회
+	// ══════════════════════════════════════════
+	public int getApplicantCount(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		int count = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+			// 지원 테이블명은 프로젝트에 맞게 수정
+			String sql = """
+					SELECT COUNT(*) FROM job_apply
+					WHERE posting_num IN (
+					    SELECT posting_num FROM job_posting WHERE company_num = ?
+					)
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			rs = pstmt.executeQuery();
+			if (rs.next()) count = rs.getInt(1);
+		} catch (Exception e) {
+			count = 0;
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return count;
+	}
+
+	// ══════════════════════════════════════════
+	// 회사 가입
+	// ══════════════════════════════════════════
+	public void companyRegister(CompanyVO company) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt  = null;
+		PreparedStatement pstmt2 = null;
+		int cnt = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+
+			String sql = """
+					INSERT INTO user_account (user_num, user_id, user_auth)
+					VALUES (user_seq.nextval, ?, 3)
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, company.getCompany_id());
+			pstmt.executeUpdate();
+
+			sql = """
+					INSERT INTO company_profile (company_num, company_id, company_passwd,
+					company_name, biz_reg_no, ceo_name, rep_name, emp_count, founded_date,
+					net_profit, sales_profit, company_zipcode, company_addr1, company_addr2,
+					company_desc)
+					VALUES (user_seq.currval, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+					""";
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setString(++cnt, company.getCompany_id());
+			pstmt2.setString(++cnt, company.getCompany_passwd());
+			pstmt2.setString(++cnt, company.getCompany_name());
+			pstmt2.setString(++cnt, company.getBiz_reg_no());
+			pstmt2.setString(++cnt, company.getCeo_name());
+			pstmt2.setString(++cnt, company.getRep_name());
+			pstmt2.setInt(++cnt, company.getEmp_count());
+			pstmt2.setDate(++cnt, company.getFounded_Date());
+			pstmt2.setLong(++cnt, company.getNet_profit());
+			pstmt2.setLong(++cnt, company.getSales_profit());
+			pstmt2.setString(++cnt, company.getCompany_zipcode());
+			pstmt2.setString(++cnt, company.getCompany_addr1());
+			pstmt2.setString(++cnt, company.getCompany_addr2());
+			pstmt2.setString(++cnt, company.getCompany_desc());
+			pstmt2.executeUpdate();
+
+			conn.commit();
+		} catch (Exception e) {
+			if (conn != null) conn.rollback();
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt,  conn);
+		}
+	}
 }
