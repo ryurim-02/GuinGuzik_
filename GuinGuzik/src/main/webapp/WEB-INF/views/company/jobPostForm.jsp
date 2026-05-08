@@ -57,6 +57,8 @@
 		</ul>
 		<label for="post_content">상세내용</label>
 		<textarea row="5" cols="30" id="post_content" name="post_content" ></textarea>
+		<input type="submit" value="등록">
+		
 	</div>
 
 </body>
