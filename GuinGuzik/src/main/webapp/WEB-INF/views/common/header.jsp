@@ -55,7 +55,7 @@
       </c:if>
 
       <!-- 구직자 로그인 -->
-      <c:if test="${!empty user_num && user_auth == 2}">
+      <c:if test="${!empty user_num && user_auth == 1}">
         <span class="user-name">${user_name}님</span>
 
         <a href="${pageContext.request.contextPath}/member/myPage.do"
@@ -80,7 +80,7 @@
       </c:if>
 
       <!-- 기업 로그인 -->
-      <c:if test="${!empty user_num && user_auth == 3}">
+      <c:if test="${!empty user_num && user_auth == 2}">
         <span class="user-name">${user_name}님</span>
 
         <a href="${pageContext.request.contextPath }/company/companyMypage.do"

@@ -44,9 +44,9 @@ public class LoginAction implements Action {
 
 		// 5. 세션에 회원 정보 저장
 		HttpSession session = request.getSession();
-		session.setAttribute("loginMember", member);
-		session.setAttribute("loginId", member.getUser_id());
-		session.setAttribute("loginAuth", member.getUser_auth());
+		session.setAttribute("user_num",  member.getUser_num());
+		session.setAttribute("user_auth", member.getUser_auth());
+		session.setAttribute("user_name", member.getUser_id()); // 이름 없으면 id로
 
 		// 6. 권한별 이동
 		// auth: 1=구직자, 2=기업회원, 9=관리자 (프로젝트 설정에 맞게 수정)
