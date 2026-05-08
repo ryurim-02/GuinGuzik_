@@ -13,6 +13,7 @@
 
 <link rel="stylesheet"
       href="${pageContext.request.contextPath}/css/DW.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css" type="text/css">
 </head>
 
 <body>

@@ -1,0 +1,205 @@
+@charset "UTF-8";
+
+html {
+	overflow-y: scroll;
+}
+
+
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background-color: #f4f6fb;
+	font-family: Arial, sans-serif;
+	color: #111;
+}
+
+.page-main {
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+/* 본문 */
+.content {
+	width: 90%;
+	margin: 50px auto 0;
+	flex: 1;
+}
+
+.page-title {
+	font-size: 30px;
+	margin-bottom: 30px;
+}
+
+/* 검색 */
+.notice-search-box {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 15px;
+	gap: 8px;
+}
+
+.notice-search-box select {
+	height: 38px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 0 8px;
+	background: white;
+}
+
+.notice-search-box input {
+	width: 260px;
+	height: 38px;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 0 12px;
+}
+
+.notice-search-box button {
+	height: 38px;
+	border: none;
+	background-color: #3478f6;
+	color: white;
+	border-radius: 6px;
+	padding: 0 18px;
+	font-weight: bold;
+}
+
+/* 공지사항 목록 테이블 */
+.notice-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+	background-color: white;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.notice-table th {
+	background-color: #f8fafc;
+	height: 45px;
+	border-bottom: 1px solid #ddd;
+	text-align: center;
+}
+
+.notice-table td {
+	height: 48px;
+	text-align: center;
+	border-bottom: 1px solid #eee;
+}
+
+.notice-table th:nth-child(1),
+.notice-table td:nth-child(1) {
+	width: 10%;
+}
+
+.notice-table th:nth-child(2),
+.notice-table td:nth-child(2) {
+	width: 55%;
+}
+
+.notice-table th:nth-child(3),
+.notice-table td:nth-child(3) {
+	width: 20%;
+}
+
+.notice-table th:nth-child(4),
+.notice-table td:nth-child(4) {
+	width: 15%;
+}
+
+.notice-table td.title {
+	text-align: center;
+}
+
+.notice-table td.title a {
+	color: #111;
+	text-decoration: none;
+}
+
+.notice-table td.title a:hover {
+	color: #3478f6;
+	text-decoration: underline;
+}
+
+.notice-table tbody tr:hover {
+	background-color: #f5f8ff;
+}
+
+/* 페이지 */
+.pagination {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+.pagination button {
+	width: 36px;
+	height: 34px;
+	border: 1px solid #ddd;
+	background-color: white;
+	border-radius: 6px;
+	font-weight: bold;
+}
+
+.pagination .active-page {
+	background-color: #3478f6;
+	color: white;
+}
+
+/* 상세 페이지 */
+.notice-detail-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: white;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.notice-detail-table th {
+	width: 180px;
+	background: #f8fafc;
+	padding: 18px;
+	border-bottom: 1px solid #ddd;
+	text-align: center;
+}
+
+.notice-detail-table td {
+	padding: 18px;
+	border-bottom: 1px solid #ddd;
+}
+
+.notice-content {
+	height: 260px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.btn-area {
+	text-align: center;
+	margin-top: 30px;
+}
+
+.list-btn {
+	display: inline-block;
+	padding: 10px 28px;
+	background: #4b6ef5;
+	color: white;
+	border-radius: 8px;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+
+
+
+
+
+
