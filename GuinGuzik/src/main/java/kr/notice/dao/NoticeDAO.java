@@ -44,19 +44,35 @@ public class NoticeDAO {
 	}
 
 	// 공지사항 목록
-	public List<NoticeVO> getListNotice() throws Exception {
+	public List<NoticeVO> getListNotice(String keyfield, String keyword) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
 		List<NoticeVO> list = null;
 		String sql = null;
+		int cnt = 0;
 
 		try {
 			conn = DBUtil.getConnection();
 
-			sql = "SELECT * FROM notice ORDER BY nt_no DESC";
+			sql = "SELECT * FROM notice";
+
+			if (keyword != null && !"".equals(keyword)) {
+				if ("title".equals(keyfield)) {
+					sql += " WHERE nt_title LIKE ?";
+				} else if ("content".equals(keyfield)) {
+					sql += " WHERE nt_content LIKE ?";
+				}
+			}
+
+			sql += " ORDER BY nt_no DESC";
 
 			pstmt = conn.prepareStatement(sql);
+
+			if (keyword != null && !"".equals(keyword)) {
+				pstmt.setString(++cnt, "%" + keyword + "%");
+			}
+
 			rs = pstmt.executeQuery();
 
 			list = new ArrayList<NoticeVO>();
@@ -71,8 +87,6 @@ public class NoticeDAO {
 
 				list.add(notice);
 			}
-		} catch (Exception e) {
-			throw new Exception(e);
 		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}

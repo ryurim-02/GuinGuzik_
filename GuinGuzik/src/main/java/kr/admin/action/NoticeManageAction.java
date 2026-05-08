@@ -16,10 +16,13 @@ public class NoticeManageAction implements Action {
 			HttpServletResponse response) throws Exception {
 
 		NoticeDAO dao = NoticeDAO.getInstance();
-		List<NoticeVO> list = dao.getListNotice();
+		String keyfield = request.getParameter("keyfield");
+		String keyword = request.getParameter("keyword");
+
+		List<NoticeVO> list = dao.getListNotice(keyfield, keyword);
 
 		request.setAttribute("list", list);
-
+        
 		return "admin/noticeManage.jsp";
 	}
 }

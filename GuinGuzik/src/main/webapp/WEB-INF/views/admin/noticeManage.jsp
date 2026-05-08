@@ -15,6 +15,17 @@
 	<a href="${pageContext.request.contextPath}/admin/adminMain.do">관리자 메인</a>
 
 	<hr>
+	
+	<form action="${pageContext.request.contextPath}/admin/noticeManage.do" method="get">
+	<select name="keyfield">
+		<option value="title">제목</option>
+		<option value="content">내용</option>
+	</select>
+
+	<input type="text" name="keyword">
+
+	<input type="submit" value="검색">
+</form>
 
 	<c:if test="${empty list}">
 		<p>등록된 공지사항이 없습니다.</p>
