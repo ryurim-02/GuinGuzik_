@@ -125,4 +125,37 @@ public class CategoryDAO {
 		
 		return list;
 	}
+	//지역 메인만 가져오기
+	public List<CategoryVO> getRegionMainCategory () throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<CategoryVO> list = null;
+		String sql = null;
+		int cnt = 0;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			//직무 테이블에서 메인 분류, 메인 분류 번호 뽑아오고 job_sort를 기준으로 정렬하여 가져오기
+			sql = "SELECT DISTINCT job_name, job_sort FROM job_category ORDER BY job_sort";
+			
+			pstmt = conn.prepareStatement(sql);
+			rs = pstmt.executeQuery();
+			list = new ArrayList<CategoryVO>();
+			while(rs.next()) {
+				CategoryVO vo = new CategoryVO();
+				vo.setJob_name(rs.getString("job_name"));
+				vo.setJob_sort(rs.getInt("job_sort"));
+				
+				list.add(vo);
+			}
+		}catch(Exception e) {
+			
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		return list;
+	}
 }
