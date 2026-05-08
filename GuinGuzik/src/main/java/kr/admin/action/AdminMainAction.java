@@ -10,7 +10,7 @@ public class AdminMainAction implements Action{
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		// 관리자 메인 페이지로 이동
 		
-		return "/WEB-INF/views/admin/adminMain.jsp";
+		return "admin/adminMain.jsp";
 	}
 
 }

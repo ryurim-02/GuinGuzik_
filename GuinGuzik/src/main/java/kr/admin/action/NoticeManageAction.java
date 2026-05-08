@@ -1,16 +1,25 @@
 package kr.admin.action;
 
+import java.util.List;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import kr.controller.Action;
+import kr.notice.dao.NoticeDAO;
+import kr.notice.vo.NoticeVO;
 
 public class NoticeManageAction implements Action {
 
 	@Override
-	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+	public String execute(HttpServletRequest request,
+			HttpServletResponse response) throws Exception {
 
-		// 관리자 공지사항 목록 페이지로 이동
-		return "/WEB-INF/views/admin/noticeManage.jsp";
+		NoticeDAO dao = NoticeDAO.getInstance();
+		List<NoticeVO> list = dao.getListNotice();
+
+		request.setAttribute("list", list);
+
+		return "admin/noticeManage.jsp";
 	}
-
 }
