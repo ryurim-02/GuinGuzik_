@@ -14,8 +14,8 @@ public class RegisterUserAction implements Action{
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		//자바빈(DTO) 생성
 		MemberVO member = new MemberVO();
-		member.setUser_id(request.getParameter("id"));
-		member.setUser_name(request.getParameter("name"));
+		member.setUser_id(request.getParameter("user_id"));
+		member.setUser_name(request.getParameter("user_name"));
 		
 		System.out.println("아이디 : " + member.getUser_id());
 		System.out.println("이름 : " + member.getUser_name());
@@ -30,15 +30,15 @@ public class RegisterUserAction implements Action{
 		 */
 		String hashedPassword = 
 				 BCrypt.hashpw(
-						 request.getParameter("passwd"), 
+						 request.getParameter("user_passwd"), 
 						 BCrypt.gensalt());
 		member.setUser_passwd(hashedPassword);
 		
-		member.setUser_phone(request.getParameter("phone"));
-		member.setUser_email(request.getParameter("email"));
-		member.setUser_zipcode(request.getParameter("zipcode"));
-		member.setUser_addr1(request.getParameter("address1"));
-		member.setUser_addr2(request.getParameter("address2"));
+		member.setUser_phone(request.getParameter("user_phone"));
+		member.setUser_email(request.getParameter("user_email"));
+		member.setUser_zipcode(request.getParameter("user_zipcode"));
+		member.setUser_addr1(request.getParameter("user_addr1"));
+		member.setUser_addr2(request.getParameter("user_addr2"));
 		
 		
 		System.out.println(member.getUser_id() + "dssd");

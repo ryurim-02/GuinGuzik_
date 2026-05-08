@@ -35,7 +35,7 @@ public class MemberDAO {
 			conn.setAutoCommit(false); // 트랜잭션 시작
 
 			// 1) 시퀀스로 mem_num 채번
-			sql = "SELECT zmember_seq.NEXTVAL FROM dual";
+			sql = "SELECT USER_SEQ.NEXTVAL FROM dual";
 			pstmt = conn.prepareStatement(sql);
 			rs = pstmt.executeQuery();
 			if (rs.next()) {
@@ -44,28 +44,29 @@ public class MemberDAO {
 
 			// 2) zmember 테이블 INSERT
 			//    auth: 1=구직자, 2=기업회원
-			sql = "INSERT INTO zmember (mem_num, id, passwd, auth) VALUES (?, ?, ?, ?)";
+			sql = "INSERT INTO user_account (user_num, user_id, user_auth) VALUES (?, ?, ?)";
 			pstmt2 = conn.prepareStatement(sql);
-			cnt = 0;
 			pstmt2.setLong(++cnt, mem_num);
 			pstmt2.setString(++cnt, member.getUser_id());
-			pstmt2.setString(++cnt, member.getUser_passwd());
 			pstmt2.setInt(++cnt, 1); // 기본값 구직자(1), 기업회원은 별도 처리
 
 			pstmt2.executeUpdate();
 
 			// 3) zmember_detail 테이블 INSERT
 			sql = """
-					INSERT INTO zmember_detail
-					(mem_num, name, phone, email, zipcode, addr1, addr2, created_at)
-					VALUES (?, ?, ?, ?, ?, ?, ?, SYSDATE)
+					INSERT INTO user_detail
+					(user_num, user_id ,user_passwd, user_name, user_phone, user_email, user_birth_dt, user_zipcode, user_addr1, user_addr2, user_created_at)
+					VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?,?, SYSDATE)
 					""";
 			pstmt3 = conn.prepareStatement(sql);
 			cnt = 0;
 			pstmt3.setLong(++cnt, mem_num);
+			pstmt3.setString(++cnt, member.getUser_id());
+			pstmt3.setString(++cnt, member.getUser_passwd());
 			pstmt3.setString(++cnt, member.getUser_name());
 			pstmt3.setString(++cnt, member.getUser_phone());
 			pstmt3.setString(++cnt, member.getUser_email());
+			pstmt3.setString(++cnt, member.getUser_birth_dt());
 			pstmt3.setString(++cnt, member.getUser_zipcode());
 			pstmt3.setString(++cnt, member.getUser_addr1());
 			pstmt3.setString(++cnt, member.getUser_addr2());

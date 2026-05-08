@@ -490,7 +490,7 @@ $(function(){
         <div class="form-group">
           <label for="id">아이디 <span class="star">★</span></label>
           <div class="input-row">
-            <input type="text" id="id" name="id" maxlength="12"
+            <input type="text" id="id" name="user_id" maxlength="12"
               autocomplete="off" placeholder="영문+숫자 4~12자">
             <button type="button" class="btn-side btn-blue" id="id_check">중복체크</button>
           </div>
@@ -499,7 +499,7 @@ $(function(){
 
         <div class="form-group">
           <label for="passwd">비밀번호 <span class="star">★</span></label>
-          <input type="password" id="passwd" name="passwd" maxlength="20"
+          <input type="password" id="passwd" name="user_passwd" maxlength="20"
             placeholder="8~20자, 대문자·숫자·특수문자 포함 권장">
           <div class="pw-strength">
             <div class="pw-bar"></div>
@@ -525,21 +525,28 @@ $(function(){
 
           <div class="form-group">
             <label for="name">이름 <span class="star">★</span></label>
-            <input type="text" id="name" name="name" maxlength="10"
+            <input type="text" id="user_name" name="user_name" maxlength="10"
               placeholder="이름을 입력하세요">
             <span class="msg" id="msg_name"></span>
           </div>
 
           <div class="form-group">
             <label for="email">이메일 <span class="star">★</span></label>
-            <input type="email" id="email" name="email" maxlength="50"
+            <input type="email" id="email" name="user_email" maxlength="50"
               placeholder="example@email.com">
             <span class="msg" id="msg_email"></span>
           </div>
-
+          
+			<div class="form-group">
+            <label for="birth">생년월일 <span class="star">★</span></label>
+            <input type="email" id="birth_dt" name="user_birth_dt" maxlength="50"
+              placeholder="생년월일 입력">
+            <span class="msg" id="msg_email"></span>
+          </div>
+          
           <div class="form-group">
             <label for="phone">전화번호 <span class="star">★</span></label>
-            <input type="tel" id="phone" name="phone" maxlength="13"
+            <input type="tel" id="phone" name="user_phone" maxlength="13"
               placeholder="010-0000-0000">
             <span class="msg" id="msg_phone"></span>
           </div>
@@ -549,7 +556,7 @@ $(function(){
           <div class="form-group">
             <label for="zipcode">우편번호 <span class="star">★</span></label>
             <div class="input-row">
-              <input type="text" id="zipcode" name="zipcode" maxlength="5"
+              <input type="text" id="zipcode" name="user_zipcode" maxlength="5"
                 placeholder="우편번호" readonly>
               <button type="button" class="btn-side btn-gray"
                 onclick="execDaumPostcode('')">우편번호 찾기</button>
@@ -559,14 +566,14 @@ $(function(){
 
           <div class="form-group">
             <label for="address1">기본 주소 <span class="star">★</span></label>
-            <input type="text" id="address1" name="address1" maxlength="50"
+            <input type="text" id="address1" name="user_addr1" maxlength="50"
               placeholder="기본주소" readonly>
             <span class="msg" id="msg_address1"></span>
           </div>
 
           <div class="form-group">
             <label for="address2">나머지 주소</label>
-            <input type="text" id="address2" name="address2" maxlength="30"
+            <input type="text" id="address2" name="user_addr2" maxlength="30"
               placeholder="나머지 주소를 입력하세요">
           </div>
 
@@ -574,7 +581,7 @@ $(function(){
 
           <div class="form-group">
             <label for="job_category">관심 직무</label>
-            <select id="job_category" name="job_category">
+            <select id="job_category" name="job_num">
               <option value="" disabled selected>선택하세요</option>
               <option>IT·개발</option>
               <option>디자인</option>
@@ -589,7 +596,7 @@ $(function(){
 
           <div class="form-group">
             <label for="region_category">관심 지역</label>
-            <select id="region_category" name="region_category">
+            <select id="region_category" name="region_num">
               <option value="" disabled selected>선택하세요</option>
               <option>서울</option>
               <option>경기</option>
