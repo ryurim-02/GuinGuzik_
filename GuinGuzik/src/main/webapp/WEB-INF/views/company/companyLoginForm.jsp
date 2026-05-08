@@ -32,15 +32,13 @@
         개인회원
     </a>
 
-    <a href="${pageContext.request.contextPath}/member/companyLoginForm.do"
+    <a href="#"
        class="tab-link active">
         기업회원
     </a>
 
 </div>
-
-<form action="${pageContext.request.contextPath}/company/login.do"
-      method="post">
+<form action="companyLogin.do" method="post">
 
     <div class="login-form-group">
         <label for="company_id">아이디</label>
@@ -76,10 +74,9 @@
             </div>
 
             <!-- 로그인 버튼 -->
-            <button type="submit"
-                    class="login-submit-btn">
-                로그인
-            </button>
+            <input type="submit"
+                    class="login-submit-btn" value="로그인">
+            </input>
 
         </form>
 

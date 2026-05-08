@@ -1,4 +1,107 @@
+body{
+	background:#f3f3f5;
+	font-family:'Pretendard', sans-serif;
+}
 
+/* 전체 영역 */
+.page-wrap{
+	max-width:1100px;
+	margin:40px auto;
+	display:flex;
+	gap:30px;
+	align-items:flex-start;
+}
 
+/* 오른쪽 콘텐츠 */
+.content-area{
+	flex:1;
+}
 
+.page-title{
+	font-size:28px;
+	font-weight:bold;
+	margin-bottom:25px;
+}
 
+/* 통계 카드 */
+.status-wrap{
+	display:flex;
+	gap:25px;
+	margin-bottom:30px;
+}
+
+.status-card{
+	flex:1;
+	background:#fff;
+	border-radius:14px;
+	padding:25px;
+	text-align:center;
+	box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.status-icon{
+	font-size:28px;
+	margin-bottom:8px;
+}
+
+.status-number{
+	font-size:32px;
+	font-weight:bold;
+	color:#3b82f6;
+}
+
+.status-title{
+	color:#777;
+	font-size:15px;
+	margin-top:5px;
+}
+
+/* 정보 카드 */
+.info-card{
+	background:#fff;
+	border-radius:14px;
+	padding:30px;
+	box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.info-title{
+	font-size:20px;
+	font-weight:bold;
+	margin-bottom:25px;
+}
+
+.form-label{
+	font-weight:600;
+	margin-bottom:8px;
+}
+
+.form-control{
+	height:48px;
+	border-radius:10px;
+}
+
+.btn-area{
+	text-align:right;
+	margin-top:20px;
+}
+
+.btn-primary{
+	padding:10px 24px;
+	border-radius:10px;
+}
+/*마이페이지 회사 기본 정보 부분 수정*/
+.info-value{
+	height:48px;
+	background:#fff;
+
+	border:1px solid #dcdfe6;
+	border-radius:10px;
+
+	padding:0 14px;
+
+	display:flex;
+	align-items:center;
+
+	font-size:15px;
+	color:#333;
+}

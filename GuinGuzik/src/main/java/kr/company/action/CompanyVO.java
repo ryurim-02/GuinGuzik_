@@ -18,6 +18,42 @@ public class CompanyVO {
 	private long net_profit;		//순이익
 	private long sales_profit;		//매출이익
 	private String company_zipcode;	//회사 우편번호
+	private String company_addr1;	//회사주소1
+	private String company_addr2;	//회사주소2
+	private int job_num;			//직무 번호
+	private int region_num;			//지역 번호
+	private String company_desc;	//회사설명
+	private String approval_status;	//가입 승인 상태
+	private String company_status;	//회사 계정 스테이터스
+	private Date company_created_at; //계정 생성 날짜
+	private Date company_updated_at; //계정 수정 날짜
+	
+	
+	
+	public int getJob_num() {
+		return job_num;
+	}
+
+
+
+	public void setJob_num(int job_num) {
+		this.job_num = job_num;
+	}
+
+
+
+	public int getRegion_num() {
+		return region_num;
+	}
+
+
+
+	public void setRegion_num(int region_num) {
+		this.region_num = region_num;
+	}
+
+
+
 	public String getCompany_zipcode() {
 		return company_zipcode;
 	}
@@ -27,15 +63,6 @@ public class CompanyVO {
 	public void setCompany_zipcode(String company_zipcode) {
 		this.company_zipcode = company_zipcode;
 	}
-	private String company_addr1;	//회사주소1
-	private String company_addr2;	//회사주소2
-	private String company_desc;	//회사설명
-	private String approval_status;	//가입 승인 상태
-	private String company_status;	//회사 계정 스테이터스
-	private Date company_created_at; //계정 생성 날짜
-	private Date company_updated_at; //계정 수정 날짜
-	
-	
 	public boolean isCheckedPassword(String passwd) {
 		/*
 		 * 사용자의 계정 권한 체크(기업)

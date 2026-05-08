@@ -1,5 +1,5 @@
 package kr.board.action;
 
-public class BoardVO {
+public class PostDAO {
 
 }

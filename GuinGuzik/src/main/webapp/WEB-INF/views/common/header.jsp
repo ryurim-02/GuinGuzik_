@@ -29,12 +29,10 @@
             1:1 문의
           </a>
         </li>
-        <li>
-          <a href="#"
-             class="${activeMenu == 'notice' ? 'active' : ''}">
-            공지사항
-          </a>
-        </li>
+        <li><a
+               href="${pageContext.request.contextPath}/notice/noticeList.do"
+               class="${activeMenu == 'notice' ? 'active' : ''}"> 공지사항 </a>
+               </li>
       </ul>
     </nav>
 
