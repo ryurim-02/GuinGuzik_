@@ -12,17 +12,23 @@ public class CompanyRegisterFormAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		
+		System.out.println("CompanyRegisterFormAction 실행");
+
 		CategoryDAO dao = CategoryDAO.getCategory();
-		
-		//직무, 지역을 각각 arrayList에 담음
+
 		List<CategoryVO> jobList = dao.getJobCategory();
 		List<CategoryVO> regionList = dao.getRegionCategory();
-		
+
+		List<CategoryVO> jobMainList = dao.getJobMainCategory();
+		List<CategoryVO> regionMainList = dao.getRegionMainCategory();
+
+
 		request.setAttribute("jobList", jobList);
 		request.setAttribute("regionList", regionList);
-		
-		// 기업회원 가입 페이지로 이동
+
+		request.setAttribute("jobMainList", jobMainList);
+		request.setAttribute("regionMainList", regionMainList);
+
 		return "company/companyRegisterForm.jsp";
 	}
 

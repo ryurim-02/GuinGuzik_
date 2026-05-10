@@ -87,7 +87,7 @@
                 아이디 / 비밀번호 찾기
             </a>
 
-            <a href="${pageContext.request.contextPath}/member/registerCompanyForm.do">
+            <a href="${pageContext.request.contextPath}/company/companyRegisterForm.do">
                 회원가입
             </a>
 
