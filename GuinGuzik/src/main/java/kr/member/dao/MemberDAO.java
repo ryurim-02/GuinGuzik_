@@ -42,7 +42,7 @@ public class MemberDAO {
 				mem_num = rs.getLong(1);
 			}
 
-			// 2) zmember 테이블 INSERT
+			// 2) 테이블 INSERT
 			//    auth: 1=구직자, 2=기업회원
 			sql = "INSERT INTO user_account (user_num, user_id, user_auth) VALUES (?, ?, ?)";
 			pstmt2 = conn.prepareStatement(sql);
@@ -52,7 +52,7 @@ public class MemberDAO {
 
 			pstmt2.executeUpdate();
 
-			// 3) zmember_detail 테이블 INSERT
+			// 3) 테이블 INSERT
 			sql = """
 					INSERT INTO user_detail
 					(user_num, user_id ,user_passwd, user_name, user_phone, user_email, user_birth_dt, user_zipcode, user_addr1, user_addr2, user_created_at)
