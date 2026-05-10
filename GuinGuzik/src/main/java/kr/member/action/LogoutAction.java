@@ -11,13 +11,10 @@ public class LogoutAction implements Action {
 	public String execute(HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
 
-		// 세션 무효화
 		HttpSession session = request.getSession(false);
 		if (session != null) {
-			session.invalidate();
+			session.invalidate(); // 세션 전체 삭제
 		}
-
-		// 메인으로 이동
 		return "redirect:/main/main.do";
 	}
 }

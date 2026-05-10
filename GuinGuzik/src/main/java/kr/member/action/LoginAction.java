@@ -15,13 +15,14 @@ public class LoginAction implements Action {
 	public String execute(HttpServletRequest request,
 			HttpServletResponse response) throws Exception {
 
+		// login.jsp form의 name 속성과 일치
 		String id          = request.getParameter("id");
 		String passwd      = request.getParameter("passwd");
-		String member_type = request.getParameter("member_type"); // jobseeker / company
+		String member_type = request.getParameter("member_type");
 
 		MemberDAO dao = MemberDAO.getInstance();
 
-		// 1. 아이디로 회원 조회
+		// 1. 아이디로 회원 조회 (USER_ACCOUNT + USER_DETAIL)
 		MemberVO member = dao.checkMember(id);
 
 		// 2. 아이디 없음
@@ -30,7 +31,7 @@ public class LoginAction implements Action {
 			return "member/login.jsp";
 		}
 
-		// 3. 탈퇴 회원 (auth=0)
+		// 3. 탈퇴 회원
 		if (member.getUser_auth() == 0) {
 			request.setAttribute("login_error", "탈퇴한 회원입니다.");
 			return "member/login.jsp";
@@ -42,24 +43,21 @@ public class LoginAction implements Action {
 			return "member/login.jsp";
 		}
 
-		// 5. 세션에 회원 정보 저장
+		// 5. 세션 저장 (header.jsp의 EL 변수명과 반드시 일치해야 함)
 		HttpSession session = request.getSession();
-		session.setAttribute("user_num",  member.getUser_num());
-		session.setAttribute("user_auth", member.getUser_auth());
-		session.setAttribute("user_name", member.getUser_id()); // 이름 없으면 id로
+		session.setAttribute("user_num",  member.getUser_num());   // ${user_num}
+		session.setAttribute("user_auth", member.getUser_auth());  // ${user_auth}
+		session.setAttribute("user_name", member.getUser_name());  // ${user_name}
+		session.setAttribute("user_id",   member.getUser_id());    // ${user_id}
 
-		// 6. 권한별 이동
-		// auth: 1=구직자, 2=기업회원, 9=관리자 (프로젝트 설정에 맞게 수정)
+		// 6. 권한별 페이지 이동
+		// 0=탈퇴, 1=구직자, 2=기업, 3=기업(company_profile), 9=관리자
 		int auth = member.getUser_auth();
-
 		if (auth == 9) {
-			// 관리자
 			return "redirect:/myPage/adminMyPage.do";
-		} else if (auth == 2 || "company".equals(member_type)) {
-			// 기업회원
+		} else if (auth == 2 || auth == 3) {
 			return "redirect:/company/companyMyPage.do";
 		} else {
-			// 구직자 → 메인으로
 			return "redirect:/main/main.do";
 		}
 	}
