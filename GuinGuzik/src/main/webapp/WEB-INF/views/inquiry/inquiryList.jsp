@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <%
     request.setAttribute("activeMenu", "inquiry");
@@ -144,33 +146,54 @@
           </thead>
 
           <tbody>
-            <tr style="cursor: pointer" onclick="location.href='${pageContext.request.contextPath}/inquiryWrite.jsp'">
-              <td>3</td>
-              <td>공고 등록 관련 문의드립니다</td>
-              <td>2026.04.22</td>
-              <td>
-                <span style="color: #f59e0b; font-weight: 600">답변대기</span>
-              </td>
-            </tr>
 
-            <tr style="cursor: pointer" onclick="location.href='${pageContext.request.contextPath}/inquiryWrite.jsp'">
-              <td>2</td>
-              <td>이력서 열람 관련 질문</td>
-              <td>2026.04.20</td>
-              <td>
-                <span style="color: #22c55e; font-weight: 600">답변완료</span>
-              </td>
-            </tr>
+			  <c:if test="${empty list}">
+			    <tr>
+			      <td colspan="4" style="text-align:center;">
+			        등록된 문의 내역이 없습니다.
+			      </td>
+			    </tr>
+			  </c:if>
+			
+			  <c:forEach var="inquiry" items="${list}">
+			    <tr style="cursor:pointer"
+			        onclick="location.href='${pageContext.request.contextPath}/inquiry/inquiryDetail.do?inq_no=${inquiry.inq_no}'">
+			
+			      <td>${inquiry.inq_no}</td>
+			
+			      <td>${inquiry.inq_title}</td>
+			
+			      <td>
+			        <fmt:formatDate value="${inquiry.inq_created_at}" pattern="yyyy.MM.dd"/>
+			      </td>
+			
+			      <td>
+			        <c:choose>
+			
+			          <c:when test="${inquiry.inq_status == 'PENDING'}">
+			            <span style="color:#f59e0b; font-weight:600;">
+			              답변대기
+			            </span>
+			          </c:when>
+			
+			          <c:when test="${inquiry.inq_status == 'COMPLETE'}">
+			            <span style="color:#22c55e; font-weight:600;">
+			              답변완료
+			            </span>
+			          </c:when>
+			
+			          <c:otherwise>
+			            ${inquiry.inq_status}
+			          </c:otherwise>
+			
+			        </c:choose>
+			      </td>
+			
+			    </tr>
+			  </c:forEach>
+			
+			</tbody>          
 
-            <tr style="cursor: pointer" onclick="location.href='${pageContext.request.contextPath}/inquiryWrite.jsp'">
-              <td>1</td>
-              <td>회원가입 오류 문의</td>
-              <td>2026.04.18</td>
-              <td>
-                <span style="color: #22c55e; font-weight: 600">답변완료</span>
-              </td>
-            </tr>
-          </tbody>
         </table>
       </div>
 
