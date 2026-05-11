@@ -23,7 +23,7 @@
 		<li><a href="#"><i class="bi bi-people-fill"></i> 관심 공고</a></li>	
 		<li><a href="#"><i class="bi bi-star-fill"></i> 구직자 검색</a></li>
 		<li><a href="#"><i class="bi bi-bell-fill"></i> 알림함</a></li>
-		<li><a href="#"><i class="bi bi-chat-dots"></i> 회원정보 관리</a></li>
+		<li><a href="#"><i class="bi bi-chat-dots"></i> 문의하기</a></li>
 		<li><a href="#" class="logout"><i class="bi bi-box-arrow-right"></i> 로그아웃</a></li>
 	</ul>
 </div>
