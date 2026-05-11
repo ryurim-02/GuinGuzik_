@@ -56,7 +56,7 @@
       <c:if test="${!empty user_num && user_auth == 2}">
         <span class="user-name">${user_name}님</span>
 
-        <a href="${pageContext.request.contextPath}/member/myPage.do"
+        <a href="${pageContext.request.contextPath}/myPage/JobSeekerMyPage.do"
            class="btn btn-outline btn-sm">
           마이페이지
         </a>

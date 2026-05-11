@@ -1,0 +1,107 @@
+@charset "UTF-8";
+/* =========================
+   공통 레이아웃
+========================= */
+
+body{
+	background:#f3f3f5;
+	font-family:'Pretendard', sans-serif;
+}
+
+/* 전체 영역 */
+.page-wrap{
+	width:1200px;
+	margin:40px auto;
+	display:flex;
+	gap:30px;
+	align-items:flex-start;
+}
+
+/* =========================
+   왼쪽 사이드바
+========================= */
+
+.sidebar{
+	width:240px;
+	background:#fff;
+	border-radius:14px;
+	padding:30px 20px;
+	box-shadow:0 2px 10px rgba(0,0,0,0.08);
+	flex-shrink:0;
+}
+
+/* 회사 프로필 */
+.company-profile{
+	text-align:center;
+	margin-bottom:25px;
+}
+
+.company-profile img{
+	width:80px;
+	height:80px;
+	border-radius:50%;
+	object-fit:cover;
+	margin-bottom:10px;
+}
+
+.company-name{
+	font-size:20px;
+	font-weight:bold;
+	color:#111;
+}
+
+.company-role{
+	color:#888;
+	font-size:14px;
+}
+
+/* 구분선 */
+.sidebar hr{
+	margin:20px 0;
+	border-color:#ddd;
+}
+
+/* 메뉴 */
+.sidebar-menu{
+	list-style:none;
+	padding:0;
+	margin:0;
+}
+
+.sidebar-menu li{
+	margin-bottom:10px;
+}
+
+.sidebar-menu a{
+	display:block;
+	padding:12px 14px;
+	border-radius:10px;
+	text-decoration:none;
+	color:#333;
+	font-size:15px;
+	transition:all 0.2s ease;
+	font-weight:500;
+}
+
+/* hover */
+.sidebar-menu a:hover{
+	background:#f1f3f7;
+	color:#111;
+}
+
+/* 현재 활성 메뉴 */
+.sidebar-menu .active{
+	background:#e9eef8;
+	font-weight:bold;
+	color:#111;
+}
+
+/* 로그아웃 */
+.logout{
+	color:#e74c3c !important;
+}
+
+/* 아이콘 간격 */
+.sidebar-menu i{
+	margin-right:8px;
+}

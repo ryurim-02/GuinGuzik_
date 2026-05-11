@@ -215,173 +215,22 @@
   .footer-links a:hover { color: #fff; }
 </style>-->
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/MB.css" type="text/css">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<!-- Bootstrap Icon -->
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath }/css/MB.css">
 </head>
 <body>
+<jsp:include page="/WEB-INF/views/common/header.jsp" />
 
-<!-- ── 헤더 ── -->
-<header class="header">
-  <div class="header-logo">잡아따</div>
-  <nav class="header-nav">
-    <a href="#">채용공고</a>
-    <a href="#">1:1 문의</a>
-    <a href="#">공지사항</a>
-  </nav>
-  <div class="header-right">
-    <span class="user-name">${member.name != null ? member.name : '김구직'}님</span>
-    <button class="btn-mypage">마이페이지</button>
-    <button class="btn-bell">
-      🔔
-      <span class="badge">${unreadCount != null ? unreadCount : 3}</span>
-    </button>
-    <button class="btn-logout" onclick="location.href='logout.do'">로그아웃</button>
-  </div>
-</header>
-
-<!-- ── 본문 ── -->
-<div class="layout">
-
-  <!-- 사이드바 -->
-  <aside class="sidebar">
-    <div class="sidebar-profile">
-      <div class="sidebar-avatar">👤</div>
-      <div class="sidebar-name">${member.name != null ? member.name : '김구직'}</div>
-      <div class="sidebar-role">구직자</div>
-    </div>
-    <ul class="sidebar-menu">
-      <li class="active">
-        <a href="#"><span>🏠</span> 사용자 홈</a>
-      </li>
-      <li>
-        <a href="#"><span>📄</span> 이력서 관리</a>
-      </li>
-      <li>
-        <a href="#"><span>📋</span> 입사지원 현황</a>
-      </li>
-      <li>
-        <a href="#"><span>⭐</span> 관심 공고</a>
-      </li>
-      <li>
-        <a href="#"><span>✏️</span> 최종정보 관리</a>
-      </li>
-      <li>
-        <a href="#"><span>🔔</span> 알림함</a>
-      </li>
-      <li>
-        <a href="#"><span>💬</span> 문의하기</a>
-      </li>
-      <li class="danger">
-        <a href="logout.do"><span>🚪</span> 로그아웃</a>
-      </li>
-    </ul>
-  </aside>
-
-  <!-- 메인 -->
-  <main class="main-content">
-    <div class="page-title">마이페이지</div>
-
-    <!-- 통계 카드 -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-icon">📄</div>
-        <div class="stat-number">${resumeCount != null ? resumeCount : 2}</div>
-        <div class="stat-label">등록된 이력서</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">📋</div>
-        <div class="stat-number">${applyCount != null ? applyCount : 5}</div>
-        <div class="stat-label">지원 현황</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">⭐</div>
-        <div class="stat-number">${wishCount != null ? wishCount : 3}</div>
-        <div class="stat-label">관심 공고</div>
-      </div>
-    </div>
-
-    <!-- 최근 지원 현황 -->
-    <div class="panel">
-      <div class="panel-header">최근 지원 현황</div>
-      <table>
-        <thead>
-          <tr>
-            <th>공고명</th>
-            <th>기업</th>
-            <th>지원일</th>
-            <th>상태</th>
-          </tr>
-        </thead>
-        <tbody>
-          <c:choose>
-            <c:when test="${not empty recentApplies}">
-              <c:forEach var="apply" items="${recentApplies}">
-                <tr>
-                  <td>${apply.job_title}</td>
-                  <td>${apply.company_name}</td>
-                  <td>${apply.apply_date}</td>
-                  <td>
-                    <c:choose>
-                      <c:when test="${apply.status == '지원완료'}">
-                        <span class="status status-review">${apply.status}</span>
-                      </c:when>
-                      <c:when test="${apply.status == '검토중'}">
-                        <span class="status status-process">${apply.status}</span>
-                      </c:when>
-                      <c:when test="${apply.status == '합격'}">
-                        <span class="status status-pass">${apply.status}</span>
-                      </c:when>
-                      <c:otherwise>
-                        <span class="status status-fail">${apply.status}</span>
-                      </c:otherwise>
-                    </c:choose>
-                  </td>
-                </tr>
-              </c:forEach>
-            </c:when>
-            <c:otherwise>
-              <!-- 더미 데이터 -->
-              <tr>
-                <td>홀서빙 알바 모집</td>
-                <td>맛있는식당</td>
-                <td>2026.04.22</td>
-                <td><span class="status status-review">지원완료</span></td>
-              </tr>
-              <tr>
-                <td>주방 보조 구인</td>
-                <td>행복한밥상</td>
-                <td>2026.04.21</td>
-                <td><span class="status status-process">검토중</span></td>
-              </tr>
-              <tr>
-                <td>카페 매니저 모집</td>
-                <td>카페모닝</td>
-                <td>2026.04.20</td>
-                <td><span class="status status-pass">합격</span></td>
-              </tr>
-            </c:otherwise>
-          </c:choose>
-        </tbody>
-      </table>
-      <div class="panel-footer">
-        <a href="applyList.do">전체 보기 →</a>
-      </div>
-    </div>
-
-  </main>
+<div class="page-wrap">
+<jsp:include page="/WEB-INF/views/jobseeker/jobseekersidebar.jsp" />
 </div>
-
-<!-- ── 푸터 ── -->
-<footer class="footer">
-  <div class="footer-left">
-    <div class="footer-logo">잡아따</div>
-    <div class="footer-sub">구직자와 기업을 연결하는 채용 플랫폼</div>
-  </div>
-  <div class="footer-links">
-    <a href="#">이용약관</a>
-    <a href="#">개인정보처리방침</a>
-    <a href="#">고객센터</a>
-  </div>
-  <div>© 2026 잡아따(JobAdda). All Rights Reserved.</div>
-</footer>
-
+<jsp:include page="/WEB-INF/views/common/footer.jsp" />
 </body>
 </html>
