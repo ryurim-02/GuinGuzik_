@@ -539,8 +539,8 @@ $(function(){
           
 			<div class="form-group">
             <label for="birth">생년월일 <span class="star">★</span></label>
-            <input type="email" id="birth_dt" name="user_birth_dt" maxlength="50"
-              placeholder="생년월일 입력">
+            <input type="text" id="birth_dt" name="birth_dt" 
+  			maxlength="8" placeholder="YYYYMMDD (예: 19990101)">
             <span class="msg" id="msg_email"></span>
           </div>
           

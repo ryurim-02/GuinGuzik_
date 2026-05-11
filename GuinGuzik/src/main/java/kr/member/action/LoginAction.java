@@ -54,11 +54,13 @@ public class LoginAction implements Action {
 		// 0=탈퇴, 1=구직자, 2=기업, 3=기업(company_profile), 9=관리자
 		int auth = member.getUser_auth();
 		if (auth == 9) {
-			return "redirect:/myPage/adminMyPage.do";
-		} else if (auth == 2 || auth == 3) {
-			return "redirect:/company/companyMyPage.do";
+		    return "redirect:/myPage/adminMyPage.do";
+		} else if (auth == 3) {
+		    return "redirect:/company/companyMyPage.do";
+		} else if (auth == 2) {
+		    return "redirect:/main/main.do"; // 구직자
 		} else {
-			return "redirect:/main/main.do";
+		    return "redirect:/main/main.do";
 		}
 	}
 }

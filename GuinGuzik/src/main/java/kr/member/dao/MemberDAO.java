@@ -36,9 +36,9 @@ public class MemberDAO {
 			rs = pstmt.executeQuery();
 			if (rs.next()) user_num = rs.getLong(1);
 
-			// 2) USER_ACCOUNT INSERT (auth=1: 구직자)
+			// 2) USER_ACCOUNT INSERT (auth=2: 구직자)
 			pstmt = conn.prepareStatement(
-				"INSERT INTO USER_ACCOUNT (USER_NUM, USER_ID, USER_AUTH) VALUES (?, ?, 1)");
+				"INSERT INTO USER_ACCOUNT (USER_NUM, USER_ID, USER_AUTH) VALUES (?, ?, 2)");
 			pstmt.setLong(1, user_num);
 			pstmt.setString(2, member.getUser_id());
 			pstmt.executeUpdate();

@@ -16,25 +16,25 @@ public class RegisterUserAction implements Action {
 
 		MemberVO member = new MemberVO();
 
-		// registerUserForm.jsp 의 name 속성과 일치
-		member.setUser_id(request.getParameter("id"));
-		member.setUser_name(request.getParameter("name"));
-		member.setUser_phone(request.getParameter("phone"));
-		member.setUser_email(request.getParameter("email"));
-		member.setUser_zipcode(request.getParameter("zipcode"));
-		member.setUser_addr1(request.getParameter("address1"));
-		member.setUser_addr2(request.getParameter("address2"));
-		// 생년월일은 폼에 없으면 null로 처리됨
-		member.setUser_birth_dt(request.getParameter("birth_dt"));
+		// ── registerUserForm.jsp의 name 속성과 정확히 일치 ──
+		member.setUser_id(request.getParameter("user_id"));           // name="user_id"
+		member.setUser_name(request.getParameter("user_name"));       // name="user_name"
+		member.setUser_phone(request.getParameter("user_phone"));     // name="user_phone"
+		member.setUser_email(request.getParameter("user_email"));     // name="user_email"
+		member.setUser_zipcode(request.getParameter("user_zipcode")); // name="user_zipcode"
+		member.setUser_addr1(request.getParameter("user_addr1"));     // name="user_addr1"
+		member.setUser_addr2(request.getParameter("user_addr2"));     // name="user_addr2"
+		member.setUser_birth_dt(request.getParameter("birth_dt"));    // name="birth_dt"
 
 		// 비밀번호 BCrypt 해시
 		String hashedPassword = BCrypt.hashpw(
-				request.getParameter("passwd"),
+				request.getParameter("user_passwd"),  // name="user_passwd"
 				BCrypt.gensalt());
 		member.setUser_passwd(hashedPassword);
 
-		System.out.println("[RegisterUserAction] 아이디: " + member.getUser_id());
-		System.out.println("[RegisterUserAction] 이름: " + member.getUser_name());
+		System.out.println("[RegisterUserAction] 아이디 : " + member.getUser_id());
+		System.out.println("[RegisterUserAction] 이름   : " + member.getUser_name());
+		System.out.println("[RegisterUserAction] 이메일 : " + member.getUser_email());
 
 		MemberDAO dao = MemberDAO.getInstance();
 		dao.insertMember(member);
