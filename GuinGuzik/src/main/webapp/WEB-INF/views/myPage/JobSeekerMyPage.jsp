@@ -226,11 +226,53 @@
 	href="${pageContext.request.contextPath }/css/MB.css">
 </head>
 <body>
-<jsp:include page="/WEB-INF/views/common/header.jsp" />
+    <jsp:include page="/WEB-INF/views/common/header.jsp" />
 
-<div class="page-wrap">
-<jsp:include page="/WEB-INF/views/jobseeker/jobseekersidebar.jsp" />
-</div>
-<jsp:include page="/WEB-INF/views/common/footer.jsp" />
+    <div class="page-wrap">
+        <jsp:include page="/WEB-INF/views/jobseeker/jobseekersidebar.jsp" />
+
+        <main class="main-content">
+            <h2 class="page-title">마이페이지</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">등록된 이력서</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">지원 현황</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">관심 공고</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">최근 지원 현황</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>공고명</th>
+                            <th>기업</th>
+                            <th>지원일</th>
+                            <th>상태</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>홀서빙 알바 모집</td>
+                            <td>맛있는식당</td>
+                            <td>2026.04.22</td>
+                            <td><span class="status status-review">지원완료</span></td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <jsp:include page="/WEB-INF/views/common/footer.jsp" />
 </body>
 </html>
