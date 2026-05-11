@@ -2,12 +2,6 @@
 
 <%
     request.setAttribute("activeMenu", "inquiry");
-
-    // headerNew.jsp 테스트용 세션값
-    session.setAttribute("user_num", 1);
-    session.setAttribute("user_auth", 3);
-    session.setAttribute("user_name", "(주)좋은회사");
-
     // 알림 개수 테스트용
     request.setAttribute("notification_count", 5);
 %>
@@ -40,7 +34,7 @@
         "
       >
         <h2>💬 1:1 문의</h2>
-        <a href="${pageContext.request.contextPath}/inquiryWrite.jsp" class="btn btn-primary">문의 작성</a>
+        <a href="${pageContext.request.contextPath}/inquiry/inquiryWrite.do" class="btn btn-primary">문의 작성</a>
       </div>
 
       <!-- 자주 묻는 질문 -->
@@ -189,8 +183,6 @@
     </div>
 
     <jsp:include page="/WEB-INF/views/common/footer.jsp"/>
-
-    <script src="${pageContext.request.contextPath}/js/app.js"></script>
 
 </body>
 </html>

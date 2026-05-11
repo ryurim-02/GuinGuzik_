@@ -33,7 +33,7 @@ DB연결 전이라 form action="#"으로 둔 상태. 나중에 컨트롤러 만�
             💬 문의글 작성
         </h2>
 
-        <form action="#" method="post" id="inquiryWriteForm">
+        <form action="${pageContext.request.contextPath}/inquiry/inquiryWrite.do" method="post" id="inquiryWriteForm">
 
             <div class="inquiry-form-group">
                 <label for="title">
@@ -41,8 +41,8 @@ DB연결 전이라 form action="#"으로 둔 상태. 나중에 컨트롤러 만�
                 </label>
 
                 <input type="text"
-                       id="title"
-                       name="title"
+                       id="inq_title"
+                       name="inq_title"
                        placeholder="문의 제목을 입력하세요.">
             </div>
 
@@ -51,8 +51,8 @@ DB연결 전이라 form action="#"으로 둔 상태. 나중에 컨트롤러 만�
                     내용 <span class="required">*</span>
                 </label>
 
-                <textarea id="content"
-                          name="content"
+                <textarea id="inq_content"
+                          name="inq_content"
                           placeholder="문의 내용을 작성해주세요."></textarea>
             </div>
 

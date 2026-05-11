@@ -18,16 +18,16 @@
     <nav class="main-nav">
       <ul>
         <li>
-          <a href="#"
-             class="${activeMenu == 'posting' ? 'active' : ''}">
-            채용공고
-          </a>
+          <a href="${pageContext.request.contextPath}/job/jobList.do"
+		       class="${activeMenu == 'posting' ? 'active' : ''}">
+		    채용공고
+		  </a>
         </li>
         <li>
-          <a href="${pageContext.request.contextPath}/inquiryList.jsp"
-             class="${activeMenu == 'inquiry' ? 'active' : ''}">
-            1:1 문의
-          </a>
+          <a href="${pageContext.request.contextPath}/inquiry/inquiryList.do"
+   				class="${activeMenu == 'inquiry' ? 'active' : ''}">
+		 	 1:1 문의
+		</a>
         </li>
         <li><a
                href="${pageContext.request.contextPath}/notice/noticeList.do"
