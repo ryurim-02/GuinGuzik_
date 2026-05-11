@@ -50,11 +50,13 @@ public class LoginAction implements Action {
 		session.setAttribute("user_name", member.getUser_name());  // ${user_name}
 		session.setAttribute("user_id",   member.getUser_id());    // ${user_id}
 
+		System.out.println(member.getUser_auth());
+		
 		// 6. 권한별 페이지 이동
 		// 0=탈퇴, 1=구직자, 2=기업, 3=기업(company_profile), 9=관리자
 		int auth = member.getUser_auth();
 		if (auth == 9) {
-		    return "redirect:/myPage/adminMyPage.do";
+		    return "redirect:/main/main.do";
 		} else if (auth == 3) {
 		    return "redirect:/company/companyMyPage.do";
 		} else if (auth == 2) {

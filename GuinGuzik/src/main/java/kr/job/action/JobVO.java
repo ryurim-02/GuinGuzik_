@@ -1,5 +1,128 @@
 package kr.job.action;
 
-public class JobVO {
+import java.sql.Date;
 
+public class JobVO {
+	private long post_num;	//공고번호
+	private long company_num; //회사번호
+	private String post_title; //공고 제목
+	private int job_num;	//직무번호
+	private int region_num;	//지역번호
+	private long post_salary;	//급여
+	private int	work_start_time;	//근무시작시간
+	private int work_end_time;		//근무종료시간
+	private String benefit;			//복리후생
+	private Date start_date;		//모집시작일
+	private Date end_date;			//모집종료일
+	private String contract;		//고용형태
+	private String post_content;	//공고내용
+	private String post_status;		//공고현황
+	private String delete_reason;	//삭제 사유
+	private String is_delete;		//삭제 여부
+	private Date post_updated_at;	//공고 정보 업데이트 날짜
+	
+	public long getPost_num() {
+		return post_num;
+	}
+	public void setPost_num(long post_num) {
+		this.post_num = post_num;
+	}
+	public long getCompany_num() {
+		return company_num;
+	}
+	public void setCompany_num(long company_num) {
+		this.company_num = company_num;
+	}
+	public String getPost_title() {
+		return post_title;
+	}
+	public void setPost_title(String post_title) {
+		this.post_title = post_title;
+	}
+	public int getJob_num() {
+		return job_num;
+	}
+	public void setJob_num(int job_num) {
+		this.job_num = job_num;
+	}
+	public int getRegion_num() {
+		return region_num;
+	}
+	public void setRegion_num(int region_num) {
+		this.region_num = region_num;
+	}
+	public long getPost_salary() {
+		return post_salary;
+	}
+	public void setPost_salary(long post_salary) {
+		this.post_salary = post_salary;
+	}
+	public int getWork_start_time() {
+		return work_start_time;
+	}
+	public void setWork_start_time(int work_start_time) {
+		this.work_start_time = work_start_time;
+	}
+	public int getWork_end_time() {
+		return work_end_time;
+	}
+	public void setWork_end_time(int work_end_time) {
+		this.work_end_time = work_end_time;
+	}
+	public String getBenefit() {
+		return benefit;
+	}
+	public void setBenefit(String benefit) {
+		this.benefit = benefit;
+	}
+	public Date getStart_date() {
+		return start_date;
+	}
+	public void setStart_date(Date start_date) {
+		this.start_date = start_date;
+	}
+	public Date getEnd_date() {
+		return end_date;
+	}
+	public void setEnd_date(Date end_date) {
+		this.end_date = end_date;
+	}
+	public String getContract() {
+		return contract;
+	}
+	public void setContract(String contract) {
+		this.contract = contract;
+	}
+	public String getPost_content() {
+		return post_content;
+	}
+	public void setPost_content(String post_content) {
+		this.post_content = post_content;
+	}
+	public String getPost_status() {
+		return post_status;
+	}
+	public void setPost_status(String post_status) {
+		this.post_status = post_status;
+	}
+	public String getDelete_reason() {
+		return delete_reason;
+	}
+	public void setDelete_reason(String delete_reason) {
+		this.delete_reason = delete_reason;
+	}
+	public String getIs_delete() {
+		return is_delete;
+	}
+	public void setIs_delete(String is_delete) {
+		this.is_delete = is_delete;
+	}
+	public Date getPost_updated_at() {
+		return post_updated_at;
+	}
+	public void setPost_updated_at(Date post_updated_at) {
+		this.post_updated_at = post_updated_at;
+	}
+	
+	
 }
