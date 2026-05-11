@@ -2,6 +2,7 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -21,9 +22,8 @@
 <body>
 	<jsp:include page="/WEB-INF/views/common/header.jsp" />
 	<div class="page-wrap">
-		<!--  -->
+		<c:set var="menu" value="home" scope="request"/>
 		<jsp:include page="companySidebar.jsp" />
-
 
 		<!-- 메인 콘텐츠 -->
 		<div class="content-area">

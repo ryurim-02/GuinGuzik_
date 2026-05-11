@@ -39,11 +39,10 @@ public class CompanyRegisterAction implements Action{
 		CompanyDAO dao = CompanyDAO.companyInstance();
 		dao.companyRegister(company);
 		
-		request.setAttribute("result_title", "회원 가입 완료");
-		request.setAttribute("result_msg", "회원 가입이 완료되었습니다.");
-		request.setAttribute("result_url", request.getContextPath()+"/main/main.do");
+		request.setAttribute("notice_msg", "공고 등록이 완료되었습니다.");
+		request.setAttribute("notice_url",request.getContextPath() + "/company/companyMypage.do");
 		
-		return "common/result_view.jsp";
+		return "common/alert_view.jsp";
 	}
 
 }

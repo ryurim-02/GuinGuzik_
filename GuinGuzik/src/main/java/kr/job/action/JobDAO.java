@@ -19,7 +19,7 @@ public class JobDAO {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		String sql = null;
-		
+		int cnt = 0;
 		try {
 			conn = DBUtil.getConnection();
 			sql = """
@@ -28,6 +28,22 @@ public class JobDAO {
 										  benefit,start_date,end_date,contract,post_content)
 					VALUES (job_post_seq.nextval,?,?,?,?,?,?,?,?,?,?,?,?)
 					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(++cnt, job.getCompany_num());
+			pstmt.setString(++cnt, job.getPost_title());
+			pstmt.setInt(++cnt, job.getJob_num());
+			pstmt.setInt(++cnt, job.getRegion_num());
+			pstmt.setLong(++cnt, job.getPost_salary());
+			pstmt.setInt(++cnt, job.getWork_start_time());
+			pstmt.setInt(++cnt, job.getWork_end_time());
+			pstmt.setString(++cnt, job.getBenefit());
+			pstmt.setDate(++cnt, job.getStart_date());
+			pstmt.setDate(++cnt, job.getEnd_date());
+			pstmt.setString(++cnt, job.getContract());
+			pstmt.setString(++cnt, job.getPost_content());
+			
+			pstmt.executeUpdate();
+			
 		}catch(Exception e) {
 			throw new Exception(e);
 		}finally {

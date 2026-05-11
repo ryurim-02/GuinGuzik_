@@ -119,9 +119,7 @@
 				<input type="text" id="etcInput1" placeholder="직접입력">
 			</div>
 			</li>
-
-
-
+			
 		<li>
 			<label>지역 카테고리</label>
 

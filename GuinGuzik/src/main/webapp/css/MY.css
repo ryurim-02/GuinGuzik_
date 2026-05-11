@@ -105,3 +105,85 @@ body{
 	font-size:15px;
 	color:#333;
 }
+
+/* 채용공고 등록 */
+.recruit-title{
+	font-size:28px;
+	font-weight:700;
+	margin-bottom:20px;
+	color:#222;
+}
+
+.recruit-card{
+	background:#fff;
+	border-radius:18px;
+	padding:30px;
+	box-shadow:0 2px 12px rgba(0,0,0,0.08);
+}
+
+.required::after{
+	content:'*';
+	color:#ef4444;
+	margin-left:2px;
+}
+
+.form-select{
+	height:48px;
+	border-radius:10px;
+}
+
+.salary-wrap{
+	display:flex;
+	align-items:center;
+	gap:10px;
+}
+
+.salary-type{
+	width:120px;
+	flex-shrink:0;
+}
+
+.salary-unit{
+	font-size:15px;
+	color:#555;
+	white-space:nowrap;
+}
+
+.work-time-wrap{
+	display:flex;
+	align-items:center;
+	gap:10px;
+}
+
+.time-divider{
+	font-size:18px;
+	font-weight:600;
+	color:#666;
+}
+
+.recruit-textarea{
+	height:140px !important;
+	resize:none;
+	padding-top:14px;
+}
+
+.recruit-btn-wrap{
+	display:flex;
+	justify-content:flex-end;
+	gap:10px;
+	margin-top:25px;
+}
+
+.recruit-btn{
+	width:160px;
+	height:48px;
+	border-radius:10px;
+	font-weight:600;
+}
+
+.cancel-btn{
+	width:120px;
+	height:48px;
+	border-radius:10px;
+	font-weight:600;
+}
