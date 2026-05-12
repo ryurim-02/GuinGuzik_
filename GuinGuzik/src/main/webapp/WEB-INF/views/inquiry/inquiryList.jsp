@@ -134,18 +134,18 @@
         </div>
       </div>
     
-      <c:choose>
-			<c:when test="${sessionScope.user_auth == 9}">
-				<h3 style="margin-bottom: 16px">📝 전체 문의 내역</h3>
-			</c:when>
+	  <c:choose>
+		  <c:when test="${sessionScope.user_auth == 9}">
+			  <h3 id="inquiry-list" style="margin-bottom: 16px">📝 전체 문의 내역</h3>
+		  </c:when>
 	
-			<c:otherwise>
-				<h3 style="margin-bottom: 16px">📝 내 문의 내역</h3>
-			</c:otherwise>
+		  <c:otherwise>
+			  <h3 id="inquiry-list" style="margin-bottom: 16px">📝 내 문의 내역</h3>
+		  </c:otherwise>
 	  </c:choose>
 
-      <div class="table-container">
-        <table>
+      <div class="table-container inquiry-list-box">
+  		<table class="inquiry-list-table">	
           <thead>
             <tr>
               <th>번호</th>
@@ -227,15 +227,56 @@
         </table>
       </div>
 
-      <div class="pagination">
-        <a href="#">&lt;</a>
-        <span class="active">1</span>
-        <a href="#">&gt;</a>
-      </div>
+	  <div class="pagination">
+
+			<c:choose>
+				<c:when test="${pageNum > 1}">
+					<a href="${pageContext.request.contextPath}/inquiry/inquiryList.do?pageNum=${pageNum - 1}">&lt;</a>
+				</c:when>
+				<c:otherwise>
+					<span class="disabled">&lt;</span>
+				</c:otherwise>
+			</c:choose>
+		
+			<c:forEach var="i" begin="1" end="${pageCount}">
+				<c:choose>
+					<c:when test="${i == pageNum}">
+						<span class="active">${i}</span>
+					</c:when>
+					<c:otherwise>
+						<a href="${pageContext.request.contextPath}/inquiry/inquiryList.do?pageNum=${i}">${i}</a>
+					</c:otherwise>
+				</c:choose>
+			</c:forEach>
+		
+			<c:choose>
+				<c:when test="${pageNum < pageCount}">
+					<a href="${pageContext.request.contextPath}/inquiry/inquiryList.do?pageNum=${pageNum + 1}">&gt;</a>
+				</c:when>
+				<c:otherwise>
+					<span class="disabled">&gt;</span>
+				</c:otherwise>
+			</c:choose>
+		
+		</div>
 
     </div>
 
     <jsp:include page="/WEB-INF/views/common/footer.jsp"/>
+<script>
+  document.querySelectorAll(".pagination a").forEach(function(link) {
+    link.addEventListener("click", function() {
+      sessionStorage.setItem("scrollY", window.scrollY);
+    });
+  });
 
+  window.addEventListener("load", function() {
+    const scrollY = sessionStorage.getItem("scrollY");
+    if (scrollY !== null) {
+      window.scrollTo(0, parseInt(scrollY));
+      sessionStorage.removeItem("scrollY");
+    }
+  });
+</script>
 </body>
 </html>

@@ -17,7 +17,6 @@ public class InquiryListAction implements Action {
 
 		HttpSession session = request.getSession();
 
-		// user_num, user_auth가 Long/Integer 어떤 타입이어도 처리 가능하게 Number로 받음
 		Number userNumObj = (Number)session.getAttribute("user_num");
 		Number userAuthObj = (Number)session.getAttribute("user_auth");
 
@@ -30,18 +29,44 @@ public class InquiryListAction implements Action {
 		int user_num = userNumObj.intValue();
 		int user_auth = userAuthObj.intValue();
 
-		InquiryDAO dao = InquiryDAO.getInstance();
-		List<InquiryVO> list = null;
+		// 현재 페이지 번호
+		int pageNum = 1;
 
-		// 관리자면 전체 문의 조회
-		if(user_auth == 9) {
-			list = dao.getListAll();
-		} else {
-			// 기업/구직자는 본인 문의만 조회
-			list = dao.getListByUser(user_num);
+		if(request.getParameter("pageNum") != null) {
+			pageNum = Integer.parseInt(request.getParameter("pageNum"));
 		}
 
+		// 기업/구직자: 5개, 관리자: 10개
+		int rowCount = 5;
+
+		if(user_auth == 9) {
+			rowCount = 10;
+		}
+
+		int start = (pageNum - 1) * rowCount + 1;
+		int end = pageNum * rowCount;
+
+		InquiryDAO dao = InquiryDAO.getInstance();
+
+		int count = 0;
+		List<InquiryVO> list = null;
+
+		if(user_auth == 9) {
+			// 관리자 전체 문의 조회
+			count = dao.getCountAll();
+			list = dao.getListAll(start, end);
+		} else {
+			// 기업/구직자는 본인 문의만 조회
+			count = dao.getCountByUser(user_num);
+			list = dao.getListByUser(user_num, start, end);
+		}
+
+		int pageCount = (int)Math.ceil((double)count / rowCount);
+
 		request.setAttribute("list", list);
+		request.setAttribute("count", count);
+		request.setAttribute("pageNum", pageNum);
+		request.setAttribute("pageCount", pageCount);
 
 		return "inquiry/inquiryList.jsp";
 	}

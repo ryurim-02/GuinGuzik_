@@ -1095,20 +1095,50 @@ tr:hover td {
   text-align: center;
 }
 
-/* 1:1 문의 페이지 하단 여백 */
-.main-content {
-  min-height: calc(100vh - 220px);
-  padding-bottom: 80px;
-}
-
-/* 푸터 높이 줄이기 */
-.footer {
-  padding: 24px 20px;
-  margin-top: 40px;
-}
-
-/* 페이징이 footer에 붙지 않게 */
+/* ===== 1:1 문의 목록 페이징 ===== */
 .pagination {
   margin-top: 30px;
   margin-bottom: 40px;
+}
+
+.pagination .disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: #fff;
+  color: #9ca3af;
+}
+
+/* 문의 목록 카드 전체 높이 고정 */
+.inquiry-list-box {
+  min-height: 360px;
+}
+
+/* 문의 테이블 행 높이 고정 */
+.inquiry-list-table tbody tr {
+  height: 54px;
+}
+
+/* 문의 테이블 컬럼 너비 고정 */
+.inquiry-list-table {
+  table-layout: fixed;
+}
+
+.inquiry-list-table th:nth-child(1),
+.inquiry-list-table td:nth-child(1) {
+  width: 80px;
+}
+
+.inquiry-list-table th:nth-child(2),
+.inquiry-list-table td:nth-child(2) {
+  width: 45%;
+}
+
+.inquiry-list-table th:nth-child(3),
+.inquiry-list-table td:nth-child(3) {
+  width: 180px;
+}
+
+.inquiry-list-table th:nth-child(4),
+.inquiry-list-table td:nth-child(4) {
+  width: 160px;
 }
