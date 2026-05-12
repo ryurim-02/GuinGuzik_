@@ -187,3 +187,224 @@ body{
 	border-radius:10px;
 	font-weight:600;
 }
+
+/* =========================
+   메인페이지
+========================= */
+
+.main-container{
+	width:1200px;
+	margin:40px auto;
+}
+
+/* 검색 영역 */
+.main-search-box{
+	background:linear-gradient(135deg,#2563eb,#1d4ed8);
+	border-radius:20px;
+	padding:50px;
+	box-shadow:0 6px 20px rgba(0,0,0,0.12);
+
+	text-align:center;
+	color:#fff;
+
+	margin-bottom:50px;
+}
+
+.main-search-title{
+	font-size:38px;
+	font-weight:700;
+	margin-bottom:12px;
+}
+
+.main-search-sub{
+	font-size:16px;
+	color:#dbeafe;
+	margin-bottom:35px;
+}
+
+.main-search-form{
+	display:flex;
+	gap:15px;
+	justify-content:center;
+	align-items:center;
+}
+
+.main-search-select{
+	width:180px;
+	height:52px;
+
+	border:none;
+	border-radius:10px;
+
+	padding:0 12px;
+	font-size:15px;
+}
+
+.main-search-input{
+	width:500px;
+	height:52px;
+
+	border:none;
+	border-radius:10px;
+
+	padding:0 18px;
+	font-size:15px;
+}
+
+.main-search-btn{
+	width:120px;
+	height:52px;
+
+	border:none;
+	border-radius:10px;
+
+	background:#111827;
+	color:#fff;
+
+	font-size:15px;
+	font-weight:600;
+
+	transition:0.2s;
+}
+
+.main-search-btn:hover{
+	background:#000;
+}
+
+/* 섹션 타이틀 */
+.main-section-title{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+
+	margin-bottom:20px;
+}
+
+.main-section-title span{
+	font-size:26px;
+	font-weight:700;
+	color:#222;
+}
+
+/* 전체 공고 버튼 */
+.main-more-btn{
+	border:none;
+	background:#2563eb;
+	color:#fff;
+
+	padding:10px 18px;
+
+	border-radius:10px;
+
+	font-size:14px;
+	font-weight:600;
+
+	transition:0.2s;
+}
+
+.main-more-btn:hover{
+	background:#1d4ed8;
+}
+
+/* 공고 리스트 */
+.main-job-list{
+	display:grid;
+	grid-template-columns:1fr 1fr;
+	gap:24px;
+}
+
+/* 공고 카드 */
+.main-job-card{
+	background:#fff;
+	border-radius:18px;
+	padding:28px;
+
+	box-shadow:0 4px 14px rgba(0,0,0,0.08);
+
+	transition:0.2s;
+	cursor:pointer;
+}
+
+.main-job-card:hover{
+	transform:translateY(-4px);
+	box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* 상태 */
+.main-job-status{
+	display:inline-block;
+
+	padding:6px 14px;
+
+	border-radius:20px;
+
+	font-size:13px;
+	font-weight:700;
+
+	margin-bottom:18px;
+}
+
+.main-status-open{
+	background:#dcfce7;
+	color:#166534;
+}
+
+.main-status-close{
+	background:#e5e7eb;
+	color:#6b7280;
+}
+
+/* 제목 */
+.main-job-title{
+	font-size:24px;
+	font-weight:700;
+	color:#111827;
+
+	margin-bottom:18px;
+}
+
+/* 급여 */
+.main-job-salary{
+	font-size:30px;
+	font-weight:800;
+	color:#2563eb;
+
+	margin-bottom:20px;
+}
+
+/* 정보 */
+.main-job-info{
+	font-size:15px;
+	color:#444;
+
+	margin-bottom:14px;
+	line-height:1.8;
+}
+
+/* 날짜 */
+.main-job-date{
+	font-size:14px;
+	color:#888;
+}
+
+/* 반응형 */
+@media(max-width:1200px){
+
+	.main-container{
+		width:95%;
+	}
+
+	.main-search-form{
+		flex-direction:column;
+	}
+
+	.main-search-select,
+	.main-search-input,
+	.main-search-btn{
+		width:100%;
+	}
+
+	.main-job-list{
+		grid-template-columns:1fr;
+	}
+}

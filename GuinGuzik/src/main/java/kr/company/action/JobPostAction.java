@@ -50,11 +50,10 @@ public class JobPostAction implements Action{
 		
 		dao.insertJobPost(job);
 		
-		request.setAttribute("result_title", "공고 등록 완료");
-		request.setAttribute("result_msg", "공고 등록이 완료되었습니다.");
-		request.setAttribute("result_url", request.getContextPath()+"/main/main.do");
+		request.setAttribute("notice_msg", "공고 등록 완료");
+		request.setAttribute("notice_url", request.getContextPath()+"/company/companyMypage.do");
 		
-		return "common/result_view.jsp";
+		return "common/alert_view.jsp";
 	}
 
 }

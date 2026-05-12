@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 
 <!DOCTYPE html>
 <html>
@@ -30,31 +30,40 @@ $(function(){
 	// 모집 종료일 최소 날짜
 	$('#enddate').attr('min', today);
 	
+	// 처음엔 소분류 선택 비활성화
+	$('#subJobCategory').prop('disabled', true);
+	$('#subRegionCategory').prop('disabled', true);
 	
 	/* 직무 카테고리 */
 	$('#mainJobCategory').change(function(){
 
-		let sort = $(this).val();
+	let sort = $(this).val();
 
-		$('#subJobCategory option').hide();
-		$('#subJobCategory option:first').show();
+	// 소분류 활성화
+	$('#subJobCategory').prop('disabled', false);
 
-		$('#subJobCategory option[data-sort="' + sort + '"]').show();
+	$('#subJobCategory option').hide();
+	$('#subJobCategory option:first').show();
 
-		$('#subJobCategory').val('');
+	$('#subJobCategory option[data-sort="' + sort + '"]').show();
+
+	$('#subJobCategory').val('');
 	});
-
+	
 	/* 지역 카테고리 */
 	$('#mainRegionCategory').change(function(){
 
-		let sort = $(this).val();
+	let sort = $(this).val();
 
-		$('#subRegionCategory option').hide();
-		$('#subRegionCategory option:first').show();
+	// 소분류 활성화
+	$('#subRegionCategory').prop('disabled', false);
 
-		$('#subRegionCategory option[data-sort="' + sort + '"]').show();
+	$('#subRegionCategory option').hide();
+	$('#subRegionCategory option:first').show();
 
-		$('#subRegionCategory').val('');
+	$('#subRegionCategory option[data-sort="' + sort + '"]').show();
+
+	$('#subRegionCategory').val('');
 	});
 
 
@@ -205,258 +214,182 @@ $(function(){
 </script>
 </head>
 <body>
-		<jsp:include page="/WEB-INF/views/common/header.jsp" />
-		<div class="page-wrap">
-		<c:set var="menu" value="jobpost" scope="request"/>
+	<jsp:include page="/WEB-INF/views/common/header.jsp" />
+	<div class="page-wrap">
+		<c:set var="menu" value="jobpost" scope="request" />
 		<jsp:include page="companySidebar.jsp" />
 
-<div class="content-area">
+		<div class="content-area">
 
-	<h2 class="recruit-title">
-		<i class="bi bi-pencil-square"></i> 채용공고 등록
-	</h2>
+			<h2 class="recruit-title">
+				<i class="bi bi-pencil-square"></i> 채용공고 등록
+			</h2>
 
-	<div class="recruit-card">
+			<div class="recruit-card">
 
-		<form action="${pageContext.request.contextPath}/company/jobPost.do"
-			  id="postform"
-			  method="post">
+				<form action="${pageContext.request.contextPath}/company/jobPost.do"
+					id="postform" method="post">
 
-			<!-- 공고 제목 -->
-			<div class="mb-3">
-				<label class="form-label required" for="post_title">
-					공고 제목
-				</label>
+					<!-- 공고 제목 -->
+					<div class="mb-3">
+						<label class="form-label required" for="post_title"> 공고 제목
+						</label> <input type="text" class="form-control" id="post_title"
+							name="post_title" placeholder="채용 공고 제목을 입력하세요">
+					</div>
 
-				<input type="text"
-					   class="form-control"
-					   id="post_title"
-					   name="post_title"
-					   placeholder="채용 공고 제목을 입력하세요">
-			</div>
+					<!-- 직무 / 고용형태 -->
+					<div class="row">
+						<div class="col-md-6 mb-3">
+							<label class="form-label required"> 직무 </label>
 
-			<!-- 직무 / 고용형태 -->
-			<div class="row">
-				<div class="col-md-6 mb-3">
-					<label class="form-label required">
-						직무
-					</label>
+							<!-- 직무 대분류 -->
+							<select id="mainJobCategory" name="job_sort"
+								class="form-select mb-2">
 
-					<select id="subJobCategory"
-							name="job_num"
+								<option value="">직무 대분류 선택</option>
+
+								<c:forEach var="jobMain" items="${jobMainList}">
+									<option value="${jobMain.job_sort}">
+										${jobMain.job_name}</option>
+								</c:forEach>
+							</select>
+
+							<!-- 직무 소분류 -->
+							<select id="subJobCategory" name="job_num" class="form-select">
+
+								<option value="">직무 소분류 선택</option>
+
+								<c:forEach var="job" items="${jobList}">
+									<option value="${job.job_num}" data-sort="${job.job_sort}"
+										style="display: none;">${job.job_details_name}</option>
+								</c:forEach>
+							</select>
+						</div>
+
+						<div class="col-md-6 mb-3">
+							<label class="form-label required" for="contract"> 고용형태 </label>
+
+							<select id="contract" name="contract" class="form-select">
+
+								<option value="CHOOSE" selected disabled>선택하세요</option>
+
+								<option value="PERMANENT">정규직</option>
+
+								<option value="CONTRACT">계약직</option>
+
+								<option value="PART-TIME">아르바이트</option>
+							</select>
+						</div>
+					</div>
+
+					<!-- 지역 -->
+					<div class="mb-3">
+						<label class="form-label required"> 근무지역 </label>
+
+						<!-- 지역 대분류 -->
+						<select id="mainRegionCategory" name="region_sort"
+							class="form-select mb-2">
+
+							<option value="">지역 대분류 선택</option>
+
+							<c:forEach var="regionMain" items="${regionMainList}">
+								<option value="${regionMain.region_sort}">
+									${regionMain.region_name}</option>
+							</c:forEach>
+						</select>
+
+						<!-- 지역 소분류 -->
+						<select id="subRegionCategory" name="region_num"
 							class="form-select">
 
-						<option value="">
-							선택하세요
-						</option>
+							<option value="">지역 소분류 선택</option>
 
-						<c:forEach var="job" items="${jobList}">
-							<option value="${job.job_num}"
-									data-sort="${job.job_sort}"
-									style="display:none;">
-								${job.job_details_name}
-							</option>
-						</c:forEach>
-					</select>
-
-					<!-- 숨김 유지 -->
-					<select id="mainJobCategory"
-							name="job_sort"
-							style="display:none;">
-
-						<c:forEach var="jobMain" items="${jobMainList}">
-							<option value="${jobMain.job_sort}">
-								${jobMain.job_name}
-							</option>
-						</c:forEach>
-					</select>
-				</div>
-
-				<div class="col-md-6 mb-3">
-					<label class="form-label required" for="contract">
-						고용형태
-					</label>
-
-					<select id="contract"
-							name="contract"
-							class="form-select">
-
-						<option value="CHOOSE" selected disabled>
-							선택하세요
-						</option>
-
-						<option value="PERMANENT">
-							정규직
-						</option>
-
-						<option value="CONTRACT">
-							계약직
-						</option>
-
-						<option value="PART-TIME">
-							아르바이트
-						</option>
-					</select>
-				</div>
-			</div>
-
-			<!-- 지역 -->
-			<div class="mb-3">
-				<label class="form-label required">
-					근무지역
-				</label>
-
-				<select id="subRegionCategory"
-						name="region_num"
-						class="form-select">
-
-					<option value="">
-						선택하세요
-					</option>
-
-					<c:forEach var="region" items="${regionList}">
-						<option value="${region.region_num}"
-								data-sort="${region.region_sort}"
-								style="display:none;">
-							${region.region_details_name}
-						</option>
-					</c:forEach>
-				</select>
-
-				<!-- 숨김 유지 -->
-				<select id="mainRegionCategory"
-						name="region_sort"
-						style="display:none;">
-
-					<c:forEach var="regionMain" items="${regionMainList}">
-						<option value="${regionMain.region_sort}">
-							${regionMain.region_name}
-						</option>
-					</c:forEach>
-				</select>
-			</div>
-
-			<!-- 급여 / 근무시간 -->
-			<div class="row">
-
-				<div class="col-md-6 mb-3">
-					<label class="form-label required">
-						급여
-					</label>
-
-					<div class="salary-wrap">
-
-						<input type="number"
-							   class="form-control"
-							   id="post_salary"
-							   name="post_salary"
-							   min="0"
-							   max="999999999"
-							   placeholder="숫자만 입력">
-
-						<span class="salary-unit">원</span>
+							<c:forEach var="region" items="${regionList}">
+								<option value="${region.region_num}"
+									data-sort="${region.region_sort}" style="display: none;">
+									${region.region_details_name}</option>
+							</c:forEach>
+						</select>
 					</div>
-				</div>
 
-				<div class="col-md-6 mb-3">
-					<label class="form-label">
-						근무시간
-					</label>
+					<!-- 급여 / 근무시간 -->
+					<div class="row">
 
-					<div class="work-time-wrap">
+						<div class="col-md-6 mb-3">
+							<label class="form-label required"> 급여 </label>
 
-						<input type="number"
-							   class="form-control"
-							   id="work_start_time"
-							   name="work_start_time"
-							   min="0"
-							   max="23"
-							   placeholder="시작">
+							<div class="salary-wrap">
 
-						<span class="time-divider">~</span>
+								<input type="number" class="form-control" id="post_salary"
+									name="post_salary" min="0" max="999999999" placeholder="숫자만 입력">
 
-						<input type="number"
-							   class="form-control"
-							   id="work_end_time"
-							   name="work_end_time"
-							   min="0"
-							   max="23"
-							   placeholder="종료">
+								<span class="salary-unit">원</span>
+							</div>
+						</div>
+
+						<div class="col-md-6 mb-3">
+							<label class="form-label"> 근무시간 </label>
+
+							<div class="work-time-wrap">
+
+								<input type="number" class="form-control" id="work_start_time"
+									name="work_start_time" min="0" max="23" placeholder="시작">
+
+								<span class="time-divider">~</span> <input type="number"
+									class="form-control" id="work_end_time" name="work_end_time"
+									min="0" max="23" placeholder="종료">
+							</div>
+						</div>
+
 					</div>
-				</div>
+
+					<!-- 복리후생 -->
+					<div class="mb-3">
+						<label class="form-label"> 복리후생 </label> <input type="text"
+							class="form-control" id="benefit" name="benefit"
+							placeholder="예 : 식사제공, 교통비 지원">
+					</div>
+
+					<!-- 모집 기간 -->
+					<div class="row">
+
+						<div class="col-md-6 mb-3">
+							<label class="form-label required"> 모집 시작일 </label> <input
+								type="date" class="form-control" id="startdate" name="startdate">
+						</div>
+
+						<div class="col-md-6 mb-3">
+							<label class="form-label required"> 모집 종료일 </label> <input
+								type="date" class="form-control" id="enddate" name="enddate">
+						</div>
+
+					</div>
+
+					<!-- 상세내용 -->
+					<div class="mb-4">
+						<label class="form-label required"> 상세 내용 </label>
+
+						<textarea class="form-control recruit-textarea" id="post_content"
+							name="post_content" placeholder="채용 공고의 상세 내용을 작성해주세요"></textarea>
+					</div>
+
+					<!-- 버튼 -->
+					<div class="recruit-btn-wrap">
+						<input type="submit" class="btn btn-primary recruit-btn"
+							value="등록">
+					</div>
+
+				</form>
 
 			</div>
 
-			<!-- 복리후생 -->
-			<div class="mb-3">
-				<label class="form-label">
-					복리후생
-				</label>
-
-				<input type="text"
-					   class="form-control"
-					   id="benefit"
-					   name="benefit"
-					   placeholder="예 : 식사제공, 교통비 지원">
-			</div>
-
-			<!-- 모집 기간 -->
-			<div class="row">
-
-				<div class="col-md-6 mb-3">
-					<label class="form-label required">
-						모집 시작일
-					</label>
-
-					<input type="date"
-						   class="form-control"
-						   id="startdate"
-						   name="startdate">
-				</div>
-
-				<div class="col-md-6 mb-3">
-					<label class="form-label required">
-						모집 종료일
-					</label>
-
-					<input type="date"
-						   class="form-control"
-						   id="enddate"
-						   name="enddate">
-				</div>
-
-			</div>
-
-			<!-- 상세내용 -->
-			<div class="mb-4">
-				<label class="form-label required">
-					상세 내용
-				</label>
-
-				<textarea class="form-control recruit-textarea"
-						  id="post_content"
-						  name="post_content"
-						  placeholder="채용 공고의 상세 내용을 작성해주세요"></textarea>
-			</div>
-
-			<!-- 버튼 -->
-			<div class="recruit-btn-wrap">
-				<input type="submit"
-					   class="btn btn-primary recruit-btn"
-					   value="등록">
-			</div>
-
-		</form>
-
-	</div>
-
-</div>
+		</div>
 
 	</div>
 	<jsp:include page="/WEB-INF/views/common/footer.jsp" />
-	
-	
-	
+
+
+
 
 </body>
 </html>

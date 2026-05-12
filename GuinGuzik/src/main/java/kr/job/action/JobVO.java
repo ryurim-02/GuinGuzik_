@@ -21,6 +21,45 @@ public class JobVO {
 	private String is_delete;		//삭제 여부
 	private Date post_updated_at;	//공고 정보 업데이트 날짜
 	
+	private String company_name;	//회사이름
+	private String job_name;		//직무이름
+	private String job_details_name;	//직무상세
+	
+	private String region_name;		//지역이름
+	private String region_details_name;	//지역상세
+	
+	
+	
+	public String getJob_name() {
+		return job_name;
+	}
+	public void setJob_name(String job_name) {
+		this.job_name = job_name;
+	}
+	public String getJob_details_name() {
+		return job_details_name;
+	}
+	public void setJob_details_name(String job_details_name) {
+		this.job_details_name = job_details_name;
+	}
+	public String getRegion_name() {
+		return region_name;
+	}
+	public void setRegion_name(String region_name) {
+		this.region_name = region_name;
+	}
+	public String getRegion_details_name() {
+		return region_details_name;
+	}
+	public void setRegion_details_name(String region_details_name) {
+		this.region_details_name = region_details_name;
+	}
+	public String getCompany_name() {
+		return company_name;
+	}
+	public void setCompany_name(String company_name) {
+		this.company_name = company_name;
+	}
 	public long getPost_num() {
 		return post_num;
 	}

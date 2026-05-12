@@ -2,6 +2,9 @@ package kr.job.action;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 import kr.util.DBUtil;
 
@@ -51,6 +54,107 @@ public class JobDAO {
 		}
 	}
 	//공고 수정
-	//공고 조회
-	
+	//공고 삭제(논리 삭제)
+	//공고글 목록
+	public List<JobVO> getJobList(int start, int end, String keyfield, String keyword) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int cnt = 0;
+		String sql = null;
+		String sub_sql = "";
+		List<JobVO> list = null;
+		ResultSet rs = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			//키필드에 따른 키워드 검색 처리
+			if(keyword != null && !"".equals(keyword)) {
+
+				if(keyfield.equals("1")) {
+					sub_sql += " AND jp.post_title LIKE '%' || ? || '%'";
+				}
+
+				else if(keyfield.equals("2")) {
+					sub_sql += " AND cp.company_name LIKE '%' || ? || '%'";
+				}
+
+				else if("3".equals(keyfield)) {
+					sub_sql += """
+					 AND (
+					 	jc.job_name LIKE '%' || ? || '%'
+					 	OR jc.job_details_name LIKE '%' || ? || '%'
+					 )
+					""";
+				}
+
+				else if("4".equals(keyfield)) {
+					sub_sql += """
+					 AND (
+					 	rc.region_name LIKE '%' || ? || '%'
+					 	OR rc.region_details_name LIKE '%' || ? || '%'
+					 )
+					""";
+				}
+			}
+			
+			sql = """
+					SELECT jp.*, cp.company_name,
+					jc.job_name, jc.job_details_name,
+					rc.region_name, rc.region_details_name
+					FROM job_post jp
+					JOIN company_profile cp
+					ON jp.company_num = cp.company_num
+					JOIN job_category jc
+					ON jp.job_num = jc.job_num
+					JOIN region_category rc
+					ON jp.region_num = rc.region_num 
+					WHERE jp.post_status IN ('APPROVED','CLOSE') """
+					+ sub_sql + """
+					 ORDER BY jp.post_num DESC
+					OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
+							""";
+			pstmt = conn.prepareStatement(sql);
+			if(keyword != null && !"".equals(keyword)) {
+				pstmt.setString(++cnt, keyword);
+				if("3".equals(keyfield) || "4".equals(keyfield)) {
+					pstmt.setString(++cnt, keyword);
+				}
+			}
+			pstmt.setInt(++cnt, start - 1);//건너뛸 개수
+			pstmt.setInt(++cnt, end - start + 1);//가져올 개수
+			
+			rs = pstmt.executeQuery();
+			list = new ArrayList<JobVO>();
+			while(rs.next()) {
+				JobVO job = new JobVO();
+				job.setPost_status(rs.getString("post_status"));
+				job.setPost_title(rs.getString("post_title"));
+				job.setPost_salary(rs.getLong("post_salary"));
+				job.setCompany_name(rs.getString("company_name"));
+				job.setJob_name(rs.getString("job_name"));
+				job.setJob_details_name(rs.getString("job_details_name"));
+				job.setRegion_name(rs.getString("region_name"));
+				job.setRegion_details_name(rs.getString("region_details_name"));
+				job.setContract(rs.getString("contract"));
+				job.setStart_date(rs.getDate("start_date"));	//모집 시작일
+				job.setEnd_date(rs.getDate("end_date"));		//모집 종료일
+				job.setWork_start_time(rs.getInt("work_start_time"));	//근무 시작일
+				job.setWork_end_time(rs.getInt("work_end_time"));		//근무 종료일
+				job.setBenefit(rs.getString("benefit"));
+				job.setPost_content(rs.getString("post_content"));
+				
+				list.add(job);
+			}
+
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		return list;
+	}
+	//공고 상세조회
+	//공고 검색조회
 }
