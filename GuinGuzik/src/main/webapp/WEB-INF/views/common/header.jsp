@@ -112,7 +112,7 @@
       <c:if test="${!empty user_num && user_auth == 9}">
         <span class="user-name">관리자님</span>
 
-        <a href="${pageContext.request.contextPath}/member/adminList.do"
+        <a href="${pageContext.request.contextPath}/admin/adminMain.do"
            class="btn btn-outline btn-sm">
           관리자
         </a>

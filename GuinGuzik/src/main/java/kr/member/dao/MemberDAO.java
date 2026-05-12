@@ -358,4 +358,65 @@ public class MemberDAO {
 		}
 	}
 	
+	
+	// 관리자 - 회원 목록
+	public List<MemberVO> getAdminMemberList(String keyfield, String keyword) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MemberVO> list = new ArrayList<MemberVO>();
+		String sql = null;
+		boolean isSearch = false;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			sql = "SELECT d.user_num, d.user_id, a.user_auth, "
+				+ "d.user_name, d.user_email, d.user_phone, d.user_created_at "
+				+ "FROM user_detail d "
+				+ "JOIN user_account a ON d.user_num = a.user_num ";
+
+			if (keyword != null && !"".equals(keyword.trim())) {
+				if ("id".equals(keyfield)) {
+					sql += "WHERE d.user_id LIKE ? ";
+					isSearch = true;
+				} else if ("name".equals(keyfield)) {
+					sql += "WHERE d.user_name LIKE ? ";
+					isSearch = true;
+				} else if ("email".equals(keyfield)) {
+					sql += "WHERE d.user_email LIKE ? ";
+					isSearch = true;
+				}
+			}
+
+			sql += "ORDER BY d.user_num DESC";
+
+			pstmt = conn.prepareStatement(sql);
+
+			if (isSearch) {
+				pstmt.setString(1, "%" + keyword.trim() + "%");
+			}
+
+			rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				MemberVO member = new MemberVO();
+
+				member.setUser_num(rs.getLong("user_num"));
+				member.setUser_id(rs.getString("user_id"));
+				member.setUser_auth(rs.getInt("user_auth"));
+				member.setUser_name(rs.getString("user_name"));
+				member.setUser_email(rs.getString("user_email"));
+				member.setUser_phone(rs.getString("user_phone"));
+				member.setUser_created_at(rs.getDate("user_created_at"));
+
+				list.add(member);
+			}
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return list;
+	}
+	
 }
