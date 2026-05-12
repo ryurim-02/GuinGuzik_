@@ -238,3 +238,18 @@ CREATE TABLE company_bookmark(
  constraint company_bookmark_fk2 foreign key (user_num) references user_account (user_num)
 );
 create sequence company_bookmark_seq;
+
+CREATE TABLE experience(
+    exp_num number not null,
+    user_num number not null,
+    job_num number not null,
+    exp_company_name varchar2(100),
+    exp_start_date date,
+    exp_end_date date,
+    exp_desc clob,
+    constraint exp_pk primary key (exp_num),
+    constraint exp_fk1 foreign key (user_num) references user_account (user_num),
+    constraint exp_fk2 foreign key (job_num) references job_category (job_num)
+);
+create sequence exp_seq;
+
