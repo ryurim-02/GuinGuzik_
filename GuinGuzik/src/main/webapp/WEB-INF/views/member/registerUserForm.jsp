@@ -580,35 +580,63 @@ $(function(){
           <div class="section-divider">관심 설정</div>
 
           <div class="form-group">
-            <label for="job_category">관심 직무</label>
-            <select id="job_category" name="job_num">
-              <option value="" disabled selected>선택하세요</option>
-              <option>IT·개발</option>
-              <option>디자인</option>
-              <option>마케팅·광고</option>
-              <option>영업</option>
-              <option>경영·사무</option>
-              <option>서비스</option>
-              <option>생산·제조</option>
-              <option>교육</option>
-            </select>
-          </div>
+            <label>직무 카테고리</label>
 
-          <div class="form-group">
-            <label for="region_category">관심 지역</label>
-            <select id="region_category" name="region_num">
-              <option value="" disabled selected>선택하세요</option>
-              <option>서울</option>
-              <option>경기</option>
-              <option>인천</option>
-              <option>부산</option>
-              <option>대구</option>
-              <option>광주</option>
-              <option>대전</option>
-              <option>울산</option>
-              <option>세종</option>
-            </select>
-          </div>
+			<!-- 직무 대분류 -->
+			<select id="mainJobCategory">
+				<option value="">대분류 선택</option>
+
+				<c:forEach var="jobMain" items="${jobMainList}">
+					<option value="${jobMain.job_sort}">
+						${jobMain.job_name}
+					</option>
+				</c:forEach>
+			</select>
+
+			<!-- 직무 소분류 -->
+			<select id="subJobCategory">
+				<option value="">소분류 선택</option>
+
+				<c:forEach var="job" items="${jobList}">
+					<option value="${job.job_num}"
+							data-sort="${job.job_sort}"
+							style="display:none;">
+						${job.job_details_name}
+					</option>
+				</c:forEach>
+			</select>
+
+			<div id="etcBox1" style="display:none">
+				<input type="text" id="etcInput1" placeholder="직접입력">
+			</div>
+			</li>
+			
+		<li>
+			<label>지역 카테고리</label>
+
+			<!-- 지역 대분류 -->
+			<select id="mainRegionCategory">
+				<option value="">대분류 선택</option>
+
+				<c:forEach var="regionMain" items="${regionMainList}">
+					<option value="${regionMain.region_sort}">
+						${regionMain.region_name}
+					</option>
+				</c:forEach>
+			</select>
+
+			<!-- 지역 소분류 -->
+			<select id="subRegionCategory">
+				<option value="">소분류 선택</option>
+
+				<c:forEach var="region" items="${regionList}">
+					<option value="${region.region_num}"
+							data-sort="${region.region_sort}"
+							style="display:none;">
+						${region.region_details_name}
+					</option>
+				</c:forEach>
+			</select>
         </div><!-- /jobseeker-fields -->
 
         <!-- ══════════════════════════

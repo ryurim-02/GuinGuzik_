@@ -40,3 +40,266 @@ body {
 .footer .footer-links { display: flex; gap: 20px; }
 .footer .footer-links a { color: #aaa; text-decoration: none; }
 .footer .footer-links a:hover { color: #fff; }
+
+/*이력서*/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { text-decoration: none; color: inherit; }
+body {
+  display: flex; flex-direction: column; min-height: 100vh;
+  background: #f0f2f5;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  font-size: 14px;
+}
+
+/* 폼 카드 */
+.form-wrap {
+  flex: 1;
+  max-width: 700px; width: 100%;
+  margin: 80px auto 40px;
+  padding: 0 16px;
+}
+.form-card {
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 36px 40px 40px;
+}
+.form-card-title {
+  font-size: 18px; font-weight: 700; color: #222;
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* 폼 그룹 */
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: #555; margin-bottom: 6px;
+}
+.form-group label .req { color: #2c5fff; margin-left: 2px; }
+.form-group input[type=text],
+.form-group input[type=date],
+.form-group select,
+.form-group textarea {
+  width: 100%; border: 1.5px solid #ddd; border-radius: 7px;
+  padding: 10px 14px; font-size: 13px; color: #333;
+  font-family: inherit; outline: none; transition: border-color 0.15s;
+  background: #fff;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: #2c5fff; }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #ccc; }
+.form-group textarea { resize: vertical; height: 100px; }
+.form-group select { color: #444; }
+
+/* 섹션 제목 */
+.section-title {
+  font-size: 13px; font-weight: 700; color: #2c5fff;
+  border-bottom: 1px solid #e8edff;
+  padding-bottom: 6px; margin: 24px 0 16px;
+}
+
+/* 경력 박스 */
+.career-box {
+  border: 1.5px solid #e8e8e8; border-radius: 8px;
+  padding: 16px; margin-bottom: 10px;
+  position: relative; background: #fafafa;
+}
+.career-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 10px;
+}
+.career-row.full { grid-template-columns: 1fr; }
+.btn-remove-career {
+  position: absolute; top: 12px; right: 12px;
+  background: none; border: none; color: #ccc;
+  font-size: 18px; cursor: pointer;
+  transition: color 0.15s;
+}
+.btn-remove-career:hover { color: #e03c3c; }
+
+/* 경력 추가 버튼 */
+.btn-add-career {
+  width: 100%; background: #fff; border: 1.5px dashed #2c5fff;
+  color: #2c5fff; border-radius: 7px; padding: 10px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: all 0.15s; margin-top: 4px;
+}
+.btn-add-career:hover { background: #f0f4ff; }
+
+/* 공개 설정 */
+.radio-group { display: flex; gap: 20px; margin-top: 4px; }
+.radio-group label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: #444; cursor: pointer; font-weight: normal;
+}
+input[type=radio] { accent-color: #2c5fff; width: 15px; height: 15px; }
+
+/* 하단 버튼 */
+.form-actions {
+  display: flex; gap: 10px; justify-content: center;
+  margin-top: 28px; padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+.btn-save {
+  background: #2c5fff; color: #fff; border: none;
+  border-radius: 7px; padding: 12px 40px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  font-family: inherit; transition: background 0.15s;
+}
+.btn-save:hover { background: #1a4ae8; }
+.btn-cancel {
+  background: #fff; color: #888;
+  border: 1.5px solid #ddd; border-radius: 7px;
+  padding: 12px 30px; font-size: 15px; cursor: pointer;
+  font-family: inherit; transition: all 0.15s;
+}
+.btn-cancel:hover { background: #f5f5f5; }
+
+/* 푸터 */
+.jb-footer {
+  flex-shrink: 0; background: #2a2f3a; color: #aaa;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px;
+}
+.jb-footer .f-logo { font-weight: 700; color: #fff; font-size: 14px; }
+.jb-footer .f-sub  { font-size: 11px; color: #777; margin-top: 2px; }
+.jb-footer .f-links { display: flex; gap: 16px; }
+.jb-footer .f-links a { color: #aaa; }
+/**/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { text-decoration: none; color: inherit; }
+body {
+  display: flex; flex-direction: column; min-height: 100vh;
+  background: #f0f2f5;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  font-size: 14px;
+}
+.wrap {
+  flex: 1; display: flex;
+  max-width: 1100px; width: 100%;
+  margin: 72px auto 40px;
+  padding: 0 16px; gap: 20px;
+  align-items: flex-start;
+}
+
+/* 사이드바 */
+.jb-sidebar {
+  width: 180px; flex-shrink: 0;
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  overflow: hidden; height: fit-content;
+}
+.jb-profile {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 24px 16px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.jb-avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #e8edff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: #2c5fff; margin-bottom: 10px;
+}
+.jb-name { font-size: 14px; font-weight: 700; color: #222; }
+.jb-role { font-size: 12px; color: #999; margin-top: 2px; }
+.jb-menu { list-style: none; padding: 6px 0; margin: 0; }
+.jb-menu li a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px; font-size: 13px; color: #555;
+  border-left: 3px solid transparent; transition: all 0.15s;
+}
+.jb-menu li a:hover, .jb-menu li.active a {
+  background: #f0f4ff; color: #2c5fff; border-left-color: #2c5fff;
+}
+.jb-menu li.logout-item a { color: #e03c3c; }
+.jb-menu li.logout-item a:hover { background: #fff5f5; border-left-color: #e03c3c; }
+
+/* 메인 */
+.jb-main { flex: 1; min-width: 0; }
+.main-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.main-title { font-size: 18px; font-weight: 700; color: #222; display: flex; align-items: center; gap: 8px; }
+.btn-write {
+  background: #2c5fff; color: #fff;
+  border: none; border-radius: 6px;
+  padding: 8px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+  display: flex; align-items: center; gap: 6px;
+  transition: background 0.15s;
+}
+.btn-write:hover { background: #1a4ae8; }
+
+/* 이력서 카드 */
+.resume-card {
+  background: #fff; border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: box-shadow 0.15s;
+}
+.resume-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.resume-info { flex: 1; }
+.resume-title-text {
+  font-size: 15px; font-weight: 700; color: #222;
+  margin-bottom: 6px; cursor: pointer;
+}
+.resume-title-text:hover { color: #2c5fff; }
+.resume-meta {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; color: #888;
+}
+.badge-public {
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 11px; font-weight: 600;
+  background: #eef2ff; color: #2c5fff;
+}
+.badge-private {
+  padding: 2px 8px; border-radius: 99px;
+  font-size: 11px; font-weight: 600;
+  background: #f5f5f5; color: #999;
+}
+.resume-btns { display: flex; gap: 8px; flex-shrink: 0; }
+.btn-edit {
+  background: #fff; border: 1px solid #2c5fff; color: #2c5fff;
+  border-radius: 5px; padding: 6px 14px; font-size: 12px;
+  font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
+}
+.btn-edit:hover { background: #2c5fff; color: #fff; }
+.btn-del {
+  background: #e03c3c; border: none; color: #fff;
+  border-radius: 5px; padding: 6px 14px; font-size: 12px;
+  font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: background 0.15s;
+}
+.btn-del:hover { background: #c72c2c; }
+
+/* 빈 상태 */
+.empty-state {
+  background: #fff; border-radius: 10px;
+  padding: 60px 20px; text-align: center;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; }
+.empty-state p { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+
+/* 푸터 */
+.jb-footer {
+  flex-shrink: 0; background: #2a2f3a; color: #aaa;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px;
+}
+.jb-footer .f-logo { font-weight: 700; color: #fff; font-size: 14px; }
+.jb-footer .f-sub  { font-size: 11px; color: #777; margin-top: 2px; }
+.jb-footer .f-links { display: flex; gap: 16px; }
+.jb-footer .f-links a { color: #aaa; }
+.jb-footer .f-links a:hover { color: #fff; }

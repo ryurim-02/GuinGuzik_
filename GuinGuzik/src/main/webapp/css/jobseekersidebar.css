@@ -1,107 +1,65 @@
-@charset "UTF-8";
-/* =========================
-   공통 레이아웃
-========================= */
-
-body{
-	background:#f3f3f5;
-	font-family:'Pretendard', sans-serif;
+/* ── 사이드바 ── */
+.jb-sidebar {
+  width: 180px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+  overflow: hidden;
+  height: fit-content;
 }
 
-/* 전체 영역 */
-.page-wrap{
-	width:1200px;
-	margin:40px auto;
-	display:flex;
-	gap:30px;
-	align-items:flex-start;
+.jb-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 16px;
 }
-
-/* =========================
-   왼쪽 사이드바
-========================= */
-
-.sidebar{
-	width:240px;
-	background:#fff;
-	border-radius:14px;
-	padding:30px 20px;
-	box-shadow:0 2px 10px rgba(0,0,0,0.08);
-	flex-shrink:0;
+.jb-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e8edff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 10px;
 }
-
-/* 회사 프로필 */
-.company-profile{
-	text-align:center;
-	margin-bottom:25px;
+.jb-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+.jb-name { font-size: 15px; font-weight: 700; color: #222; }
+.jb-role { font-size: 12px; color: #999; margin-top: 2px; }
 
-.company-profile img{
-	width:80px;
-	height:80px;
-	border-radius:50%;
-	object-fit:cover;
-	margin-bottom:10px;
+.jb-menu {
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
 }
-
-.company-name{
-	font-size:20px;
-	font-weight:bold;
-	color:#111;
+.jb-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 13px;
+  color: #555;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all 0.15s;
 }
-
-.company-role{
-	color:#888;
-	font-size:14px;
+.jb-menu li a:hover,
+.jb-menu li.active a {
+  background: #f0f4ff;
+  color: #2c5fff;
+  border-left-color: #2c5fff;
 }
-
-/* 구분선 */
-.sidebar hr{
-	margin:20px 0;
-	border-color:#ddd;
+.jb-menu li.logout-item a {
+  color: #e03c3c;
 }
-
-/* 메뉴 */
-.sidebar-menu{
-	list-style:none;
-	padding:0;
-	margin:0;
-}
-
-.sidebar-menu li{
-	margin-bottom:10px;
-}
-
-.sidebar-menu a{
-	display:block;
-	padding:12px 14px;
-	border-radius:10px;
-	text-decoration:none;
-	color:#333;
-	font-size:15px;
-	transition:all 0.2s ease;
-	font-weight:500;
-}
-
-/* hover */
-.sidebar-menu a:hover{
-	background:#f1f3f7;
-	color:#111;
-}
-
-/* 현재 활성 메뉴 */
-.sidebar-menu .active{
-	background:#e9eef8;
-	font-weight:bold;
-	color:#111;
-}
-
-/* 로그아웃 */
-.logout{
-	color:#e74c3c !important;
-}
-
-/* 아이콘 간격 */
-.sidebar-menu i{
-	margin-right:8px;
+.jb-menu li.logout-item a:hover {
+  background: #fff5f5;
+  border-left-color: #e03c3c;
 }

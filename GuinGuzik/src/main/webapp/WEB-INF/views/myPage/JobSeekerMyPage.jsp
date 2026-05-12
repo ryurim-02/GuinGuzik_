@@ -1,232 +1,155 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>잡아따 - 마이페이지</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/MB.css" type="text/css">
-<!-- Bootstrap -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<!-- Bootstrap Icons -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
 a { text-decoration: none; color: inherit; }
 
-/* ── 사이드바 ── */
-.sidebar {
-  width: 180px;
-  flex-shrink: 0;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  padding: 24px 0;
-  height: fit-content;
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f0f2f5;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  font-size: 14px;
+  color: #333;
 }
-.sidebar-profile {
-  text-align: center;
-  padding: 0 16px 20px;
-  border-bottom: 1px solid #f0f0f0;
-  margin-bottom: 8px;
-}
-.sidebar-avatar {
-  width: 64px; height: 64px;
-  border-radius: 50%;
-  background: #e8edff;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 10px;
-  overflow: hidden;
-}
-.sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.sidebar-avatar .default-icon { font-size: 32px; color: #2c5fff; }
-.sidebar-name { font-size: 15px; font-weight: 700; color: #222; }
-.sidebar-role { font-size: 12px; color: #999; margin-top: 2px; }
 
-.sidebar-menu { list-style: none; padding: 0; margin: 0; }
-.sidebar-menu li a {
-  display: flex; align-items: center; gap: 10px;
-  padding: 11px 20px;
-  font-size: 13px; color: #555;
-  border-left: 3px solid transparent;
-  transition: all 0.15s;
+/* 헤더 아래 전체 레이아웃 */
+.wrap {
+  flex: 1;
+  display: flex;
+  max-width: 1100px;
+  width: 100%;
+  margin: 72px auto 40px; /* 헤더높이+여백 */
+  padding: 0 16px;
+  gap: 20px;
+  align-items: flex-start;
 }
-.sidebar-menu li a:hover,
-.sidebar-menu li.active a {
-  background: #f0f4ff; color: #2c5fff;
-  border-left-color: #2c5fff;
-}
-.sidebar-menu li.danger a { color: #e03c3c; }
-.sidebar-menu li.danger a:hover { background: #fff5f5; border-left-color: #e03c3c; }
 
-/* ── 메인 ── */
-.main-content { flex: 1; padding-left: 28px; }
-.page-title { font-size: 20px; font-weight: 700; color: #222; margin-bottom: 20px; }
+/* 메인 */
+.jb-main   { flex: 1; min-width: 0; }
+.jb-title  { font-size: 19px; font-weight: 700; color: #222; margin-bottom: 18px; }
 
-/* ── 통계 카드 ── */
-.stats-grid {
+/* 통계 카드 */
+.stat-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 .stat-card {
   background: #fff;
   border-radius: 12px;
-  padding: 24px 20px;
+  padding: 24px 16px;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  transition: transform 0.15s;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
   cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
-.stat-card:hover { transform: translateY(-2px); }
-.stat-icon { font-size: 28px; margin-bottom: 8px; }
-.stat-number { font-size: 30px; font-weight: 700; color: #2c5fff; line-height: 1; margin-bottom: 6px; }
-.stat-label { font-size: 13px; color: #888; }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+.stat-icon  { font-size: 26px; margin-bottom: 8px; }
+.stat-num   { font-size: 30px; font-weight: 700; color: #2c5fff; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 12px; color: #888; }
 
-/* ── 패널 ── */
+/* 패널 */
 .panel {
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
   overflow: hidden;
-  margin-bottom: 20px;
 }
-.panel-header {
-  padding: 16px 20px;
+.panel-head {
+  padding: 15px 20px;
   border-bottom: 1px solid #f0f0f0;
-  font-size: 15px; font-weight: 600; color: #333;
+  font-size: 14px; font-weight: 600; color: #333;
 }
 .panel table { width: 100%; border-collapse: collapse; }
 .panel table th {
-  padding: 11px 16px;
-  text-align: left; font-size: 12px; color: #999;
-  font-weight: 500; background: #fafafa;
-  border-bottom: 1px solid #f0f0f0;
+  padding: 10px 16px; text-align: left;
+  font-size: 12px; color: #aaa; font-weight: 500;
+  background: #fafafa; border-bottom: 1px solid #f0f0f0;
 }
 .panel table td {
-  padding: 12px 16px;
-  font-size: 13px; color: #444;
+  padding: 12px 16px; font-size: 13px; color: #444;
   border-bottom: 1px solid #f7f7f7;
 }
 .panel table tr:last-child td { border-bottom: none; }
 .panel table tr:hover td { background: #fafcff; }
+.empty-msg { text-align: center; color: #bbb; padding: 30px 0 !important; }
 
 /* 상태 뱃지 */
-.status { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; display: inline-block; }
-.status-review  { color: #2c5fff; background: #eef2ff; }
-.status-process { color: #d97706; background: #fffbeb; }
-.status-pass    { color: #16a34a; background: #f0fdf4; }
-.status-fail    { color: #dc2626; background: #fef2f2; }
+.s-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; display: inline-block; }
+.s-review  { background: #eef2ff; color: #2c5fff; }
+.s-process { background: #fffbeb; color: #d97706; }
+.s-pass    { background: #f0fdf4; color: #16a34a; }
+.s-fail    { background: #fef2f2; color: #dc2626; }
 
-/* 전체 보기 */
-.panel-footer {
-  text-align: right; padding: 11px 20px;
-  border-top: 1px solid #f0f0f0;
+/* 더보기 */
+.panel-foot { text-align: right; padding: 10px 20px; border-top: 1px solid #f0f0f0; }
+.panel-foot a { font-size: 13px; color: #2c5fff; }
+.panel-foot a:hover { text-decoration: underline; }
+
+/* 푸터 */
+.jb-footer {
+  flex-shrink: 0;
+  background: #2a2f3a; color: #aaa;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px;
 }
-.panel-footer a { font-size: 13px; color: #2c5fff; }
-.panel-footer a:hover { text-decoration: underline; }
-
-/* 빈 데이터 */
-.empty-row td { text-align: center; color: #bbb; padding: 28px !important; }
+.jb-footer .f-logo { font-weight: 700; color: #fff; font-size: 14px; }
+.jb-footer .f-sub  { font-size: 11px; color: #777; margin-top: 2px; }
+.jb-footer .f-links { display: flex; gap: 16px; }
+.jb-footer .f-links a { color: #aaa; }
+.jb-footer .f-links a:hover { color: #fff; }
 </style>
 </head>
 <body>
+
   <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
-  <div class="page-wrap">
+  <div class="wrap">
 
-    <!-- ── 사이드바 ── -->
-    <aside class="sidebar">
-      <div class="sidebar-profile">
-        <div class="sidebar-avatar">
-          <i class="bi bi-person-fill default-icon"></i>
-        </div>
-        <div class="sidebar-name">
-          <c:choose>
-            <c:when test="${not empty member.user_name}">${member.user_name}</c:when>
-            <c:otherwise>${sessionScope.user_id}</c:otherwise>
-          </c:choose>
-        </div>
-        <div class="sidebar-role">구직자</div>
-      </div>
-      <ul class="sidebar-menu">
-        <li class="active">
-          <a href="${pageContext.request.contextPath}/myPage/JobSeekerMyPage.do">
-            <i class="bi bi-house-fill"></i> 사용자 홈
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="bi bi-file-earmark-text"></i> 이력서 관리
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="bi bi-clipboard-check"></i> 입사지원 현황
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="bi bi-star"></i> 관심 공고
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="bi bi-pencil-square"></i> 최종정보 관리
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="bi bi-bell"></i> 알림함
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <i class="bi bi-chat-dots"></i> 문의하기
-          </a>
-        </li>
-        <li class="danger">
-          <a href="${pageContext.request.contextPath}/member/logout.do">
-            <i class="bi bi-box-arrow-right"></i> 로그아웃
-          </a>
-        </li>
-      </ul>
-    </aside>
+    <%-- 사이드바 include --%>
+    <jsp:include page="/WEB-INF/views/jobseeker/jobseekersidebar.jsp"/>
 
-    <!-- ── 메인 ── -->
-    <main class="main-content">
-      <div class="page-title">마이페이지</div>
+    <%-- 메인 콘텐츠 --%>
+    <main class="jb-main">
+      <div class="jb-title">마이페이지</div>
 
-      <!-- 통계 카드 -->
-      <div class="stats-grid">
+      <%-- 통계 카드 --%>
+      <div class="stat-row">
         <div class="stat-card" onclick="location.href='#'">
           <div class="stat-icon">📄</div>
-          <div class="stat-number">${resumeCount != null ? resumeCount : 0}</div>
+          <div class="stat-num">${resumeCount != null ? resumeCount : 0}</div>
           <div class="stat-label">등록된 이력서</div>
         </div>
         <div class="stat-card" onclick="location.href='#'">
           <div class="stat-icon">📋</div>
-          <div class="stat-number">${applyCount != null ? applyCount : 0}</div>
+          <div class="stat-num">${applyCount != null ? applyCount : 0}</div>
           <div class="stat-label">지원 현황</div>
         </div>
         <div class="stat-card" onclick="location.href='#'">
           <div class="stat-icon">⭐</div>
-          <div class="stat-number">${wishCount != null ? wishCount : 0}</div>
+          <div class="stat-num">${wishCount != null ? wishCount : 0}</div>
           <div class="stat-label">관심 공고</div>
         </div>
       </div>
 
-      <!-- 최근 지원 현황 -->
+      <%-- 최근 지원 현황 --%>
       <div class="panel">
-        <div class="panel-header">최근 지원 현황</div>
+        <div class="panel-head">최근 지원 현황</div>
         <table>
           <thead>
             <tr>
-              <th>공고명</th>
-              <th>기업</th>
-              <th>지원일</th>
-              <th>상태</th>
+              <th>공고명</th><th>기업</th><th>지원일</th><th>상태</th>
             </tr>
           </thead>
           <tbody>
@@ -239,40 +162,40 @@ a { text-decoration: none; color: inherit; }
                     <td>${apply.apply_date}</td>
                     <td>
                       <c:choose>
-                        <c:when test="${apply.status == '지원완료'}">
-                          <span class="status status-review">${apply.status}</span>
-                        </c:when>
-                        <c:when test="${apply.status == '검토중'}">
-                          <span class="status status-process">${apply.status}</span>
-                        </c:when>
-                        <c:when test="${apply.status == '합격'}">
-                          <span class="status status-pass">${apply.status}</span>
-                        </c:when>
-                        <c:otherwise>
-                          <span class="status status-fail">${apply.status}</span>
-                        </c:otherwise>
+                        <c:when test="${apply.status == '지원완료'}"><span class="s-badge s-review">지원완료</span></c:when>
+                        <c:when test="${apply.status == '검토중'}"><span class="s-badge s-process">검토중</span></c:when>
+                        <c:when test="${apply.status == '합격'}"><span class="s-badge s-pass">합격</span></c:when>
+                        <c:otherwise><span class="s-badge s-fail">${apply.status}</span></c:otherwise>
                       </c:choose>
                     </td>
                   </tr>
                 </c:forEach>
               </c:when>
               <c:otherwise>
-                <tr class="empty-row">
-                  <td colspan="4">아직 지원한 공고가 없습니다.</td>
-                </tr>
+                <tr><td colspan="4" class="empty-msg">아직 지원한 공고가 없습니다.</td></tr>
               </c:otherwise>
             </c:choose>
           </tbody>
         </table>
-        <div class="panel-footer">
-          <a href="#">전체 보기 →</a>
-        </div>
+        <div class="panel-foot"><a href="#">전체 보기 →</a></div>
       </div>
-
     </main>
+
   </div>
 
-  <jsp:include page="/WEB-INF/views/common/footer.jsp"/>
+  <footer class="jb-footer">
+    <div>
+      <div class="f-logo">잡아따</div>
+      <div class="f-sub">구직자와 기업을 연결하는 채용 플랫폼</div>
+    </div>
+    <div class="f-links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">고객센터</a>
+    </div>
+    <div>© 2026 잡아따(JobAdda). All Rights Reserved.</div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
