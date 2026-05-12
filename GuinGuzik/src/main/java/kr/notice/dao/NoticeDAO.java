@@ -58,14 +58,12 @@ public class NoticeDAO {
 
 			sql = "SELECT * FROM notice";
 
-			if (keyword != null && !"".equals(keyword.trim())) {
-				if ("1".equals(keyfield)) {
-					sql += " WHERE nt_title LIKE ?";
-					isSearch = true;
-				} else if ("2".equals(keyfield)) {
-					sql += " WHERE nt_content LIKE ?";
-					isSearch = true;
-				}
+			if ("1".equals(keyfield) || "title".equals(keyfield)) {
+				sql += " WHERE nt_title LIKE ?";
+				isSearch = true;
+			} else if ("2".equals(keyfield) || "content".equals(keyfield)) {
+				sql += " WHERE nt_content LIKE ?";
+				isSearch = true;
 			}
 
 			sql += " ORDER BY nt_no DESC";
