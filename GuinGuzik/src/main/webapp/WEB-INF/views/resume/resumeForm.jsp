@@ -19,7 +19,7 @@
       <div class="form-card-title">
         <i class="bi bi-file-earmark-person" style="color:#2c5fff;"></i>
         ${resume != null ? '이력서 수정' : '이력서 작성'}
-      </div>
+      </div> 
 
       <form id="resumeForm"
             action="${pageContext.request.contextPath}/resume/resumeSave.do"

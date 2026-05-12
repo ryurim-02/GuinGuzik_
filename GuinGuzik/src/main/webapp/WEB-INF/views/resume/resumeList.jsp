@@ -106,7 +106,7 @@
       <div class="f-logo">잡아따</div>
       <div class="f-sub">구직자와 기업을 연결하는 채용 플랫폼</div>
     </div>
-    <div class="f-links">
+    <div class="f-links"> 
       <a href="#">이용약관</a>
       <a href="#">개인정보처리방침</a>
       <a href="#">고객센터</a>
