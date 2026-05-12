@@ -303,3 +303,30 @@ body {
 .jb-footer .f-links { display: flex; gap: 16px; }
 .jb-footer .f-links a { color: #aaa; }
 .jb-footer .f-links a:hover { color: #fff; }
+/* 전체 레이아웃 감싸는 컨테이너 */
+.wrap {
+    display: flex;             /* 가로 배치의 핵심 */
+    align-items: flex-start;   /* 콘텐츠가 위쪽 정렬되도록 */
+    max-width: 1200px;         /* 너무 퍼지지 않게 적절한 너비 설정 */
+    margin: 0 auto;            /* 중앙 정렬 */
+    gap: 20px;                 /* 사이드바와 콘텐츠 사이 간격 */
+    padding: 20px;
+}
+
+/* 사이드바 너비 고정 */
+.jb-sidebar {
+    width: 250px;
+    flex-shrink: 0;            /* 너비가 줄어들지 않게 고정 */
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+/* 메인 콘텐츠가 남은 공간을 다 차지하게 설정 */
+.jb-content {
+    flex-grow: 1;              /* 남은 가로 공간을 모두 사용 */
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}

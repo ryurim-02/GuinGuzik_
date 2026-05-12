@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -381,7 +382,33 @@ $(function(){
 	      $('#biz_num').addClass('error');
 	    }
 	  });
+		
+	  /* 직무 카테고리 */
+	  $('#mainJobCategory').change(function(){
 
+	  	let sort = $(this).val();
+
+	  	$('#subJobCategory option').hide();
+	  	$('#subJobCategory option:first').show();
+
+	  	$('#subJobCategory option[data-sort="' + sort + '"]').show();
+
+	  	$('#subJobCategory').val('');
+	  });
+
+	  /* 지역 카테고리 */
+	  $('#mainRegionCategory').change(function(){
+
+	  	let sort = $(this).val();
+
+	  	$('#subRegionCategory option').hide();
+	  	$('#subRegionCategory option:first').show();
+
+	  	$('#subRegionCategory option[data-sort="' + sort + '"]').show();
+
+	  	$('#subRegionCategory').val('');
+	  });
+	  
 	  /* ══════════════════════════════
 	     약관 및 기타 유효성
 	  ══════════════════════════════ */
