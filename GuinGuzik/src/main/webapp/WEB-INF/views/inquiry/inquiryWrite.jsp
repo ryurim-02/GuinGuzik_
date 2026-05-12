@@ -61,7 +61,7 @@ DB연결 전이라 form action="#"으로 둔 상태. 나중에 컨트롤러 만�
                     등록
                 </button>
 
-                <a href="${pageContext.request.contextPath}/inquiryList.jsp"
+                <a href="${pageContext.request.contextPath}/inquiry/inquiryList.do"
                    class="btn btn-outline inquiry-cancel-btn">
                     취소
                 </a>

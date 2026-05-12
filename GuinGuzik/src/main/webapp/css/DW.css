@@ -1094,3 +1094,21 @@ tr:hover td {
 
   text-align: center;
 }
+
+/* 1:1 문의 페이지 하단 여백 */
+.main-content {
+  min-height: calc(100vh - 220px);
+  padding-bottom: 80px;
+}
+
+/* 푸터 높이 줄이기 */
+.footer {
+  padding: 24px 20px;
+  margin-top: 40px;
+}
+
+/* 페이징이 footer에 붙지 않게 */
+.pagination {
+  margin-top: 30px;
+  margin-bottom: 40px;
+}

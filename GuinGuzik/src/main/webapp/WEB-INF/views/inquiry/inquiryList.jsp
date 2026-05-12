@@ -16,7 +16,8 @@
 
     <title>1:1 문의 - 잡아따</title>
 
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/DW.css">
+	<link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
 </head>
@@ -36,7 +37,9 @@
         "
       >
         <h2>💬 1:1 문의</h2>
-        <a href="${pageContext.request.contextPath}/inquiry/inquiryWrite.do" class="btn btn-primary">문의 작성</a>
+        <c:if test="${sessionScope.user_auth != 9}">
+			<a href="${pageContext.request.contextPath}/inquiry/inquiryWrite.do" class="btn btn-primary">문의 작성</a>
+		</c:if>
       </div>
 
       <!-- 자주 묻는 질문 -->
@@ -162,10 +165,30 @@
 			    </tr>
 			  </c:if>
 			
+			  
 			  <c:forEach var="inquiry" items="${list}">
-			    <tr style="cursor:pointer"
-			        onclick="location.href='${pageContext.request.contextPath}/inquiry/inquiryDetail.do?inq_no=${inquiry.inq_no}'">
-			
+
+					<c:choose>
+				
+						<%-- 관리자면 답변 페이지 이동 --%>
+						<c:when test="${sessionScope.user_auth == 9}">
+							<tr style="cursor:pointer"
+								onclick="location.href='${pageContext.request.contextPath}/inquiry/inquiryAnswerForm.do?inq_no=${inquiry.inq_no}'">
+						</c:when>
+				
+						<%-- 일반회원 + 답변대기면 수정 페이지 이동 --%>
+						<c:when test="${inquiry.inq_status == 'PENDING'}">
+							<tr style="cursor:pointer"
+								onclick="location.href='${pageContext.request.contextPath}/inquiry/inquiryUpdateForm.do?inq_no=${inquiry.inq_no}'">
+						</c:when>
+				
+						<%-- 답변완료면 상세 조회 페이지 이동 --%>
+						<c:otherwise>
+							<tr style="cursor:pointer"
+								onclick="location.href='${pageContext.request.contextPath}/inquiry/inquiryDetail.do?inq_no=${inquiry.inq_no}'">
+						</c:otherwise>
+				
+					</c:choose>
 			      <td>${inquiry.inq_no}</td>
 			
 			      <td>${inquiry.inq_title}</td>
