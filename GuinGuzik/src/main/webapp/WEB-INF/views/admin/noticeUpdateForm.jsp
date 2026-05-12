@@ -1,30 +1,57 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+    pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>공지 수정</title>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/adminNotice.css">
 </head>
 <body>
 
-	<h2>공지 수정 페이지</h2>
+<div class="page-wrapper">
 
-	<form action="${pageContext.request.contextPath}/admin/noticeUpdate.do" method="post">
-		<input type="hidden" name="nt_no" value="${notice.nt_no}">
+	<jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
-		제목<br>
-		<input type="text" name="nt_title" value="${notice.nt_title}"><br><br>
+	<main class="admin-notice-page">
+		<section class="notice-form-container">
 
-		내용<br>
-		<textarea name="nt_content" rows="10" cols="50">${notice.nt_content}</textarea><br><br>
+			<div class="detail-top">
+				<h2>공지사항 수정</h2>
+				<!-- <p>공지사항 제목과 내용을 수정할 수 있습니다.</p> -->
+			</div>
 
-		<input type="submit" value="수정">
-	</form>
+			<form action="noticeUpdate.do" method="post" class="notice-form">
+				<input type="hidden" name="nt_no" value="${notice.nt_no}">
 
-	<a href="${pageContext.request.contextPath}/admin/noticeDetail.do?nt_no=${notice.nt_no}">
-		상세
-	</a>
+				<div class="form-row">
+					<label for="nt_title">제목</label>
+					<input type="text" id="nt_title" name="nt_title"
+						value="${notice.nt_title}" required>
+				</div>
+
+				<div class="form-row">
+					<label for="nt_content">내용</label>
+					<textarea id="nt_content" name="nt_content" required>${notice.nt_content}</textarea>
+				</div>
+
+				<div class="form-btn-box">
+					<input type="submit" value="수정 완료" class="form-btn submit">
+					<input type="button" value="상세" class="form-btn cancel"
+						onclick="location.href='noticeDetail.do?nt_no=${notice.nt_no}'">
+					<input type="button" value="목록" class="form-btn list"
+						onclick="location.href='noticeManage.do'">
+				</div>
+			</form>
+
+		</section>
+	</main>
+
+	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
+
+</div>
 
 </body>
 </html>

@@ -51,17 +51,20 @@ public class NoticeDAO {
 		List<NoticeVO> list = null;
 		String sql = null;
 		int cnt = 0;
+		boolean isSearch = false;
 
 		try {
 			conn = DBUtil.getConnection();
 
 			sql = "SELECT * FROM notice";
 
-			if (keyword != null && !"".equals(keyword)) {
-				if ("title".equals(keyfield)) {
+			if (keyword != null && !"".equals(keyword.trim())) {
+				if ("1".equals(keyfield)) {
 					sql += " WHERE nt_title LIKE ?";
-				} else if ("content".equals(keyfield)) {
+					isSearch = true;
+				} else if ("2".equals(keyfield)) {
 					sql += " WHERE nt_content LIKE ?";
+					isSearch = true;
 				}
 			}
 
@@ -69,8 +72,8 @@ public class NoticeDAO {
 
 			pstmt = conn.prepareStatement(sql);
 
-			if (keyword != null && !"".equals(keyword)) {
-				pstmt.setString(++cnt, "%" + keyword + "%");
+			if (isSearch) {
+				pstmt.setString(++cnt, "%" + keyword.trim() + "%");
 			}
 
 			rs = pstmt.executeQuery();

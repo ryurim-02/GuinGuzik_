@@ -5,41 +5,52 @@
 <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
-<!-- header 시작 -->
+
 <header class="header">
   <div class="header-inner">
 
-    <!-- 로고 -->
     <div class="logo">
       <a href="${pageContext.request.contextPath}/main/main.do">잡아따</a>
     </div>
 
-    <!-- 메인 메뉴 -->
     <nav class="main-nav">
       <ul>
         <li>
           <a href="${pageContext.request.contextPath}/job/jobList.do"
-		       class="${activeMenu == 'posting' ? 'active' : ''}">
-		    채용공고
-		  </a>
+             class="${activeMenu == 'posting' ? 'active' : ''}">
+            채용공고
+          </a>
         </li>
+
         <li>
           <a href="${pageContext.request.contextPath}/inquiry/inquiryList.do"
-   				class="${activeMenu == 'inquiry' ? 'active' : ''}">
-		 	 1:1 문의
-		</a>
+             class="${activeMenu == 'inquiry' ? 'active' : ''}">
+            1:1 문의
+          </a>
         </li>
-        <li><a
-               href="${pageContext.request.contextPath}/notice/noticeList.do"
-               class="${activeMenu == 'notice' ? 'active' : ''}"> 공지사항 </a>
-               </li>
+
+        <li>
+          <c:choose>
+            <c:when test="${!empty user_num && user_auth == 9}">
+              <a href="${pageContext.request.contextPath}/admin/noticeManage.do"
+                 class="${activeMenu == 'notice' ? 'active' : ''}">
+                공지사항
+              </a>
+            </c:when>
+
+            <c:otherwise>
+              <a href="${pageContext.request.contextPath}/notice/noticeList.do"
+                 class="${activeMenu == 'notice' ? 'active' : ''}">
+                공지사항
+              </a>
+            </c:otherwise>
+          </c:choose>
+        </li>
       </ul>
     </nav>
 
-    <!-- 사용자 메뉴 -->
     <div class="user-menu">
 
-      <!-- 비로그인 -->
       <c:if test="${empty user_num}">
         <a href="${pageContext.request.contextPath}/member/loginForm.do"
            class="btn btn-outline">
@@ -52,7 +63,6 @@
         </a>
       </c:if>
 
-      <!-- 구직자 로그인 -->
       <c:if test="${!empty user_num && user_auth == 2}">
         <span class="user-name">${user_name}님</span>
 
@@ -61,34 +71,7 @@
           마이페이지
         </a>
 
-        
-		<button type="button" class="notification-btn" id="notificationBtn"
-			aria-label="알림">
-			<span class="material-symbols-outlined">notifications</span>
-
-			<c:if test="${notification_count > 0}">
-				<span class="notification-badge">${notification_count}</span>
-			</c:if>
-		</button>
-
-				<a href="${pageContext.request.contextPath}/member/logout.do"
-           class="btn btn-secondary btn-sm">
-          로그아웃
-        </a>
-      </c:if>
-
-      <!-- 기업 로그인 -->
-      <c:if test="${!empty user_num && user_auth == 3}">
-        <span class="user-name">${user_name}님</span>
-
-        <a href="${pageContext.request.contextPath }/company/companyMypage.do"
-           class="btn btn-outline btn-sm">
-          기업관리
-        </a>
-
-        <button type="button"
-                class="notification-btn"
-                id="notificationBtn"
+        <button type="button" class="notification-btn" id="notificationBtn"
                 aria-label="알림">
           <span class="material-symbols-outlined">notifications</span>
 
@@ -103,7 +86,29 @@
         </a>
       </c:if>
 
-      <!-- 관리자 로그인 -->
+      <c:if test="${!empty user_num && user_auth == 3}">
+        <span class="user-name">${user_name}님</span>
+
+        <a href="${pageContext.request.contextPath}/company/companyMypage.do"
+           class="btn btn-outline btn-sm">
+          기업관리
+        </a>
+
+        <button type="button" class="notification-btn" id="notificationBtn"
+                aria-label="알림">
+          <span class="material-symbols-outlined">notifications</span>
+
+          <c:if test="${notification_count > 0}">
+            <span class="notification-badge">${notification_count}</span>
+          </c:if>
+        </button>
+
+        <a href="${pageContext.request.contextPath}/member/logout.do"
+           class="btn btn-secondary btn-sm">
+          로그아웃
+        </a>
+      </c:if>
+
       <c:if test="${!empty user_num && user_auth == 9}">
         <span class="user-name">관리자님</span>
 
@@ -121,4 +126,3 @@
     </div>
   </div>
 </header>
-<!-- header 끝 -->

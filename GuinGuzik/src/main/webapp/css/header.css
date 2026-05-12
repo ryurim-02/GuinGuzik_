@@ -20,7 +20,7 @@ body {
   min-height: 100vh;
   position: relative;
 
-  padding-bottom: 72px;
+  /*padding-bottom: 72px;*/
 }
 a {
   text-decoration: none;
