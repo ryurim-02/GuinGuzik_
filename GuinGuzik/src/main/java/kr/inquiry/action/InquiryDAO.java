@@ -86,4 +86,45 @@ public class InquiryDAO {
 
         return list;
     }
+    
+    // 관리자용 전체 문의 목록 조회
+    public List<InquiryVO> getListAll() throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        List<InquiryVO> list = new ArrayList<>();
+
+        String sql = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            sql = "SELECT * FROM inquiry "
+                + "ORDER BY inq_no DESC";
+
+            pstmt = conn.prepareStatement(sql);
+            rs = pstmt.executeQuery();
+
+            while(rs.next()) {
+                InquiryVO inquiry = new InquiryVO();
+
+                inquiry.setInq_no(rs.getInt("inq_no"));
+                inquiry.setUser_num(rs.getInt("user_num"));
+                inquiry.setInq_title(rs.getString("inq_title"));
+                inquiry.setInq_content(rs.getString("inq_content"));
+                inquiry.setInq_status(rs.getString("inq_status"));
+                inquiry.setAns_content(rs.getString("ans_content"));
+                inquiry.setAns_admin_num(rs.getInt("ans_admin_num"));
+                inquiry.setAns_at(rs.getDate("ans_at"));
+                inquiry.setInq_created_at(rs.getDate("inq_created_at"));
+
+                list.add(inquiry);
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return list;
+    }
 }

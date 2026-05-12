@@ -130,9 +130,16 @@
           </div>
         </div>
       </div>
-
-      <!-- 내 문의 목록 -->
-      <h3 style="margin-bottom: 16px">📝 내 문의 내역</h3>
+    
+      <c:choose>
+			<c:when test="${sessionScope.user_auth == 9}">
+				<h3 style="margin-bottom: 16px">📝 전체 문의 내역</h3>
+			</c:when>
+	
+			<c:otherwise>
+				<h3 style="margin-bottom: 16px">📝 내 문의 내역</h3>
+			</c:otherwise>
+	  </c:choose>
 
       <div class="table-container">
         <table>
