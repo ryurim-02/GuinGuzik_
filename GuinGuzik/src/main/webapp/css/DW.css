@@ -1142,3 +1142,150 @@ tr:hover td {
 .inquiry-list-table td:nth-child(4) {
   width: 160px;
 }
+/* ===== 계정찾기 ===== */
+
+.find-account-page {
+  padding: 80px 20px;
+}
+
+.find-account-container {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 38px 48px 34px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.find-account-title {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 22px;
+  color: #111827;
+}
+
+.find-main-tab {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.find-main-tab-btn {
+  flex: 1;
+  height: 46px;
+  border: 1px solid #dbe3f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.find-main-tab-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.find-sub-tab {
+  display: flex;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 28px;
+}
+
+.find-sub-tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0 0 12px;
+  color: #cbd5e1;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.find-sub-tab-btn.active {
+  color: #111827;
+  border-bottom-color: #3b82f6;
+}
+
+.find-form {
+  display: none;
+}
+
+.find-form.active {
+  display: block;
+}
+
+/* 계정찾기 - 이메일 인증 */
+.find-email-row {
+  display: flex;
+  gap: 8px;
+}
+
+.find-email-row input {
+  flex: 1;
+}
+
+.find-small-btn {
+  width: 120px;
+  height: 46px;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  background: #fff;
+  color: #3b82f6;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.find-small-btn:hover {
+  background: #eff6ff;
+}
+
+/* 계정찾기 - 비밀번호 재설정 */
+.password-reset-box {
+  display: none;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.find-bottom-menu {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.find-bottom-menu a {
+  font-size: 13px;
+  color: #3b82f6;
+}
+/* 계정찾기 - 결과 박스 */
+.find-result-box {
+	display: none;
+	margin-top: 20px;
+	padding: 18px;
+	border-radius: 10px;
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1e3a8a;
+	text-align: center;
+	line-height: 1.6;
+}
+
+.find-result-box strong {
+	font-size: 20px;
+	font-weight: 800;
+	color: #2563eb;
+}
+

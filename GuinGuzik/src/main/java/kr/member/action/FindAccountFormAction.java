@@ -11,7 +11,7 @@ public class FindAccountFormAction implements Action{
 		
 		// 아이디/비밀번호 찾기 페이지로 이동
 		
-		return "/WEB-INF/views/member/findAccountForm.jsp";
+		return "member/findAccountForm.jsp";
 	}
 
 }

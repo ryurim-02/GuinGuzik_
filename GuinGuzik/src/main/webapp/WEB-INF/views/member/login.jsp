@@ -89,9 +89,9 @@
         <!-- 하단 링크 -->
         <div class="login-bottom-menu">
 
-            <a href="#">
-                아이디 / 비밀번호 찾기
-            </a>
+            <a href="${pageContext.request.contextPath}/member/findAccountForm.do">
+    			아이디 / 비밀번호 찾기
+			</a>
 
             <a href="${pageContext.request.contextPath}/member/registerUserForm.do">
                 회원가입

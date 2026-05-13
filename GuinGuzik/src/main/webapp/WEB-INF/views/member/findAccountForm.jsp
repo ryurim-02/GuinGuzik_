@@ -1,16 +1,381 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+
+<%
+    request.setAttribute("activeMenu", "");
+%>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>아이디/비밀번호 찾기</title>
+<title>계정찾기 - 잡아따</title>
+
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/DW.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css" type="text/css">
 </head>
+
 <body>
 
-	<h2>아이디/비밀번호 찾기 페이지</h2>
+<jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
-	<a href="${pageContext.request.contextPath}/member/loginForm.do">로그인 페이지로</a>
+<div class="find-account-page">
+
+	<div class="find-account-container">
+
+		<h2 class="find-account-title">계정찾기</h2>
+
+		<!-- 1차 탭 : 회원유형 -->
+		<div class="find-main-tab">
+			<button type="button" class="find-main-tab-btn active" data-member="user">구직자</button>
+			<button type="button" class="find-main-tab-btn" data-member="company">기업회원</button>
+		</div>
+
+		<!-- 2차 탭 : 아이디/비밀번호 -->
+		<div class="find-sub-tab">
+			<button type="button" class="find-sub-tab-btn active" data-type="id">아이디 찾기</button>
+			<button type="button" class="find-sub-tab-btn" data-type="pw">비밀번호 찾기</button>
+		</div>
+
+		<!-- 구직자 아이디 찾기 -->
+		<form class="find-form active" id="user-id-form" method="post">
+
+			<div class="login-form-group">
+				<label for="user_id_email">이메일</label>
+
+				<div class="find-email-row">
+					<input type="text" id="user_id_email" name="email"
+					       placeholder="가입한 이메일을 입력하세요.">
+
+					<button type="button" class="find-small-btn" id="sendUserIdCodeBtn">
+						인증코드 발송
+					</button>
+				</div>
+			</div>
+
+			<div class="login-form-group">
+				<label for="user_id_code">인증코드</label>
+				<input type="text" id="user_id_code" name="authCode"
+				       placeholder="이메일로 받은 인증코드를 입력하세요.">
+			</div>
+
+			<div class="find-code-check-row">
+
+				<button type="button"
+				        class="login-submit-btn"
+				        id="findUserIdBtn">
+					인증 확인
+				</button>
+			
+			</div>
+			
+			<div class="find-result-box" id="userIdResultBox">
+				회원님의 아이디는
+				<strong id="userIdResultText"></strong>
+				입니다.
+			</div>
+
+		</form>
+
+		<!-- 구직자 비밀번호 찾기 -->
+		<form class="find-form" id="user-pw-form" method="post">
+
+			<div class="login-form-group">
+				<label for="user_pw_id">아이디</label>
+				<input type="text" id="user_pw_id" name="id"
+				       placeholder="아이디를 입력하세요.">
+			</div>
+
+			<div class="login-form-group">
+				<label for="user_pw_email">이메일</label>
+
+				<div class="find-email-row">
+					<input type="text" id="user_pw_email" name="email"
+					       placeholder="가입한 이메일을 입력하세요.">
+
+					<button type="button" class="find-small-btn" id="sendUserPwCodeBtn">
+						인증코드 발송
+					</button>
+				</div>
+			</div>
+
+			<div class="login-form-group">
+				<label for="user_pw_code">인증코드</label>
+				<input type="text" id="user_pw_code" name="authCode"
+				       placeholder="이메일로 받은 인증코드를 입력하세요.">
+			</div>
+
+			<button type="button" class="login-submit-btn" id="checkUserPwCodeBtn">
+				인증 확인
+			</button>
+
+			<div class="password-reset-box" id="userPwResetBox">
+
+				<div class="login-form-group">
+					<label for="user_new_pw">새 비밀번호</label>
+					<input type="password" id="user_new_pw" name="newPassword"
+					       placeholder="새 비밀번호를 입력하세요.">
+				</div>
+
+				<div class="login-form-group">
+					<label for="user_new_pw_check">새 비밀번호 확인</label>
+					<input type="password" id="user_new_pw_check"
+					       placeholder="새 비밀번호를 한 번 더 입력하세요.">
+				</div>
+
+				<button type="button" class="login-submit-btn" id="resetUserPwBtn">
+					비밀번호 변경
+				</button>
+
+			</div>
+
+		</form>
+
+		<!-- 기업회원 아이디 찾기 -->
+		<form class="find-form" id="company-id-form"
+		      action="${pageContext.request.contextPath}/member/findCompanyId.do"
+		      method="post">
+		
+			<div class="login-form-group">
+				<label for="company_id_manager_name">담당자명</label>
+				<input type="text" id="company_id_manager_name" name="managerName"
+				       placeholder="가입한 담당자명을 입력하세요.">
+			</div>
+		
+			<div class="login-form-group">
+				<label for="company_id_biznum">사업자등록번호</label>
+				<input type="text" id="company_id_biznum" name="businessNum"
+				       placeholder="사업자등록번호를 입력하세요.">
+			</div>
+		
+			<button type="submit" class="login-submit-btn">
+				아이디 찾기
+			</button>
+		</form>
+		
+		<!-- 기업회원 비밀번호 찾기 -->
+		<form class="find-form" id="company-pw-form"
+		      action="${pageContext.request.contextPath}/member/checkCompanyForPw.do"
+		      method="post">
+		
+			<div class="login-form-group">
+				<label for="company_pw_id">아이디</label>
+				<input type="text" id="company_pw_id" name="id"
+				       placeholder="아이디를 입력하세요.">
+			</div>
+		
+			<div class="login-form-group">
+				<label for="company_pw_manager_name">담당자명</label>
+				<input type="text" id="company_pw_manager_name" name="managerName"
+				       placeholder="가입한 담당자명을 입력하세요.">
+			</div>
+		
+			<div class="login-form-group">
+				<label for="company_pw_biznum">사업자등록번호</label>
+				<input type="text" id="company_pw_biznum" name="businessNum"
+				       placeholder="사업자등록번호를 입력하세요.">
+			</div>
+		
+			<button type="submit" class="login-submit-btn">
+				비밀번호 찾기
+			</button>
+		</form>
+
+		<div class="find-bottom-menu">
+			<a href="${pageContext.request.contextPath}/member/loginForm.do">로그인으로 돌아가기</a>
+			<a href="${pageContext.request.contextPath}/member/registerUserForm.do">회원가입</a>
+		</div>
+
+	</div>
+
+</div>
+
+<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
+
+<script>
+	window.onload = function() {
+
+		const mainTabs = document.querySelectorAll('.find-main-tab-btn');
+		const subTabs = document.querySelectorAll('.find-sub-tab-btn');
+		const forms = document.querySelectorAll('.find-form');
+
+		let selectedMember = 'user';
+		let selectedType = 'id';
+
+		function showForm() {
+			forms.forEach(function(form) {
+				form.classList.remove('active');
+			});
+
+			const targetForm = document.getElementById(selectedMember + '-' + selectedType + '-form');
+			targetForm.classList.add('active');
+		}
+
+		mainTabs.forEach(function(tab) {
+			tab.onclick = function() {
+				mainTabs.forEach(function(btn) {
+					btn.classList.remove('active');
+				});
+
+				this.classList.add('active');
+				selectedMember = this.dataset.member;
+
+				showForm();
+			};
+		});
+
+		subTabs.forEach(function(tab) {
+			tab.onclick = function() {
+				subTabs.forEach(function(btn) {
+					btn.classList.remove('active');
+				});
+
+				this.classList.add('active');
+				selectedType = this.dataset.type;
+
+				showForm();
+			};
+		});
+
+		/* 구직자 아이디 찾기 */
+		document.getElementById('sendUserIdCodeBtn').onclick = function() {
+			const email = document.getElementById('user_id_email').value.trim();
+		
+			if(email === '') {
+				alert('이메일을 입력해주세요.');
+				return;
+			}
+		
+			fetch('${pageContext.request.contextPath}/member/sendUserIdAuthCode.do', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body: 'email=' + encodeURIComponent(email)
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(param) {
+				if(param.result === 'success') {
+					alert('인증코드가 발송되었습니다.');
+				}else if(param.result === 'emptyEmail') {
+					alert('이메일을 입력해주세요.');
+				}else{
+					alert('메일 발송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+				}
+			})
+			.catch(function() {
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
+		};
+
+		document.getElementById('findUserIdBtn').onclick = function() {
+
+			const code = document.getElementById('user_id_code').value.trim();
+
+			if(code === '') {
+				alert('인증코드를 입력해주세요.');
+				return;
+			}
+
+			fetch('${pageContext.request.contextPath}/member/checkUserIdAuthCode.do', {
+				method : 'POST',
+				headers : {
+					'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body : 'authCode=' + encodeURIComponent(code)
+			})
+			.then(function(response){
+				return response.json();
+			})
+			.then(function(param){
+
+				if(param.result === 'success'){
+
+					const resultBox =
+							document.getElementById('userIdResultBox');
+
+					const resultText =
+							document.getElementById('userIdResultText');
+
+					// 임시 테스트 아이디
+					resultText.textContent = 'user01';
+
+					resultBox.style.display = 'block';
+
+				}else{
+
+					alert('인증코드가 올바르지 않습니다.');
+				}
+			})
+			.catch(function(){
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
+		};
+
+		/* 구직자 비밀번호 찾기 */
+		const userPwResetBox = document.getElementById('userPwResetBox');
+
+		document.getElementById('sendUserPwCodeBtn').onclick = function() {
+			const id = document.getElementById('user_pw_id').value.trim();
+			const email = document.getElementById('user_pw_email').value.trim();
+
+			if(id === '') {
+				alert('아이디를 입력해주세요.');
+				return;
+			}
+
+			if(email === '') {
+				alert('이메일을 입력해주세요.');
+				return;
+			}
+
+			alert('인증코드가 발송되었습니다.');
+		};
+
+		document.getElementById('checkUserPwCodeBtn').onclick = function() {
+			const code = document.getElementById('user_pw_code').value.trim();
+
+			if(code === '') {
+				alert('인증코드를 입력해주세요.');
+				return;
+			}
+
+			// 임시 테스트용 인증코드
+			if(code === '123456') {
+				alert('이메일 인증이 완료되었습니다.');
+				userPwResetBox.style.display = 'block';
+			}else{
+				alert('인증코드가 올바르지 않습니다.');
+				userPwResetBox.style.display = 'none';
+			}
+		};
+
+		document.getElementById('resetUserPwBtn').onclick = function() {
+			const pw = document.getElementById('user_new_pw').value.trim();
+			const pwCheck = document.getElementById('user_new_pw_check').value.trim();
+
+			if(pw === '') {
+				alert('새 비밀번호를 입력해주세요.');
+				return;
+			}
+
+			if(pwCheck === '') {
+				alert('새 비밀번호 확인을 입력해주세요.');
+				return;
+			}
+
+			if(pw !== pwCheck) {
+				alert('비밀번호가 일치하지 않습니다.');
+				return;
+			}
+
+			alert('비밀번호가 변경되었습니다.');
+		};
+
+	};
+</script>
 
 </body>
 </html>

@@ -10,7 +10,7 @@ public class FindCompanyIdAction implements Action {
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
 		// 기업회원 아이디 찾기 처리 후 아이디/비밀번호 찾기 페이지로 이동
-		return "/WEB-INF/views/member/findAccountForm.jsp";
+		return "member/findAccountForm.jsp";
 	}
 
 }
