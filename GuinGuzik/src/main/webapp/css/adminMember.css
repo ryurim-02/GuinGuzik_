@@ -133,6 +133,7 @@ body {
 
 .btn-detail,
 .btn-stop,
+.btn-delete,
 .btn-active {
 	border: none;
 	border-radius: 7px;
@@ -160,6 +161,13 @@ body {
 	background: #475569;
 }
 
+.btn-delete  {
+	background: #dd524c;
+}
+
+.btn-delete:hover {
+	background: #ca3a31;
+}
 .btn-active {
 	background: #22c55e;
 }

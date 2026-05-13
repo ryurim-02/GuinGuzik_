@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 
 <%
     request.setAttribute("activeMenu", "");
@@ -26,7 +27,6 @@
 
         <h2 class="login-title">로그인</h2>
 
-        <!-- 회원 유형 탭 -->
         <div class="login-tab">
 
 		    <a href="${pageContext.request.contextPath}/member/loginForm.do"
@@ -41,7 +41,20 @@
 		
 		</div>
 
-        <!-- 로그인 폼 -->
+        <c:if test="${not empty login_error}">
+            <div style="
+                margin-bottom:16px;
+                padding:12px;
+                border-radius:8px;
+                background:#fee2e2;
+                color:#dc2626;
+                font-size:14px;
+                text-align:center;
+                font-weight:bold;">
+                ${login_error}
+            </div>
+        </c:if>
+
         <form action="${pageContext.request.contextPath}/member/login.do"
               method="post">
 
@@ -63,7 +76,6 @@
                        placeholder="비밀번호를 입력하세요.">
             </div>
 
-            <!-- 체크 영역 -->
             <div class="login-check-wrap">
 
                 <label class="check-label">
@@ -78,7 +90,6 @@
 
             </div>
 
-            <!-- 로그인 버튼 -->
             <button type="submit"
                     class="login-submit-btn">
                 로그인
@@ -86,7 +97,6 @@
 
         </form>
 
-        <!-- 하단 링크 -->
         <div class="login-bottom-menu">
 
             <a href="${pageContext.request.contextPath}/member/findAccountForm.do">

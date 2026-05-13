@@ -20,6 +20,21 @@ public class MemberVO {
    private int job_num;
    private int region_num;
    private Date user_update_at;
+   private int stop_type;
+   private Date stop_end_date;
+   
+   public int getStop_type() {
+	return stop_type;
+}
+   public void setStop_type(int stop_type) {
+	this.stop_type = stop_type;
+   }
+   public Date getStop_end_date() {
+	return stop_end_date;
+   }
+   public void setStop_end_date(Date stop_end_date) {
+	this.stop_end_date = stop_end_date;
+   }
    public long getUser_num() {
       return user_num;
    }
