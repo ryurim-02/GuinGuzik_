@@ -114,7 +114,7 @@
           onclick="
             this.querySelector('.faq-answer').style.display =
               this.querySelector('.faq-answer').style.display === 'block'
-                ? 'none'
+                ? 'none' 
                 : 'block'
           "
         >
