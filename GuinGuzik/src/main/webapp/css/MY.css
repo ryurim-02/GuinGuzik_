@@ -330,6 +330,11 @@ body{
 	grid-template-columns:1fr 1fr;
 	gap:24px;
 }
+.main-job-link{
+	text-decoration:none;
+	color:inherit;
+	display:block;
+}
 
 /* 공고 카드 */
 .main-job-card{

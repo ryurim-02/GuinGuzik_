@@ -55,6 +55,97 @@ public class JobDAO {
 	}
 	//공고 수정
 	//공고 삭제(논리 삭제)
+	//공고 개수 반환
+	public int getJobCount(String keyfield, String keyword)
+	        throws Exception {
+
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+
+	    String sql = null;
+	    String sub_sql = "";
+
+	    int cnt = 0;
+	    int count = 0;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        if(keyword != null && !"".equals(keyword)) {
+
+	            if("1".equals(keyfield)) {
+	                sub_sql +=
+	                    " AND jp.post_title LIKE '%' || ? || '%'";
+	            }
+
+	            else if("2".equals(keyfield)) {
+	                sub_sql +=
+	                    " AND cp.company_name LIKE '%' || ? || '%'";
+	            }
+
+	            else if("3".equals(keyfield)) {
+	                sub_sql += """
+	                    AND (
+	                        jc.job_name LIKE '%' || ? || '%'
+	                        OR jc.job_details_name LIKE '%' || ? || '%'
+	                    )
+	                    """;
+	            }
+
+	            else if("4".equals(keyfield)) {
+	                sub_sql += """
+	                    AND (
+	                        rc.region_name LIKE '%' || ? || '%'
+	                        OR rc.region_details_name LIKE '%' || ? || '%'
+	                    )
+	                    """;
+	            }
+	        }
+
+	        sql = """
+	            SELECT COUNT(*)
+	            FROM job_post jp
+	            JOIN company_profile cp
+	            ON jp.company_num = cp.company_num
+
+	            JOIN job_category jc
+	            ON jp.job_num = jc.job_num
+
+	            JOIN region_category rc
+	            ON jp.region_num = rc.region_num
+
+	            WHERE jp.post_status IN ('APPROVED','CLOSE')
+	            """
+	            + sub_sql;
+
+	        pstmt = conn.prepareStatement(sql);
+
+	        if(keyword != null && !"".equals(keyword)) {
+
+	            pstmt.setString(++cnt, keyword);
+
+	            if("3".equals(keyfield) || "4".equals(keyfield)) {
+
+	                pstmt.setString(++cnt, keyword);
+	            }
+	        }
+
+	        rs = pstmt.executeQuery();
+
+	        if(rs.next()) {
+	            count = rs.getInt(1);
+	        }
+
+	    } catch(Exception e) {
+	        throw new Exception(e);
+
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return count;
+	}
 	//공고글 목록
 	public List<JobVO> getJobList(int start, int end, String keyfield, String keyword) throws Exception {
 		Connection conn = null;
@@ -128,6 +219,7 @@ public class JobDAO {
 			list = new ArrayList<JobVO>();
 			while(rs.next()) {
 				JobVO job = new JobVO();
+				job.setPost_num(rs.getLong("post_num"));
 				job.setPost_status(rs.getString("post_status"));
 				job.setPost_title(rs.getString("post_title"));
 				job.setPost_salary(rs.getLong("post_salary"));
@@ -156,5 +248,56 @@ public class JobDAO {
 		return list;
 	}
 	//공고 상세조회
+	public JobVO jobdetail (long post_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		JobVO job = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			sql = "SELECT * FROM job_post JOIN company_profile USING (company_num) WHERE post_num = ?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, post_num);
+			
+			rs = pstmt.executeQuery();
+			
+			if(rs.next()) {
+				job = new JobVO();
+				job.setPost_title(rs.getString("post_title"));
+				job.setPost_salary(rs.getLong("post_salary"));
+				job.setJob_name(rs.getString("job_name"));
+				job.setJob_details_name(rs.getString("job_details_name"));
+				job.setRegion_name(rs.getString("region_name"));
+				job.setRegion_details_name(rs.getString("region_details_name"));
+				job.setPost_content(rs.getString("post_content"));
+				job.setStart_date(rs.getDate("start_date"));
+				job.setEnd_date(rs.getDate("end_date"));
+				job.setWork_start_time(rs.getInt("work_start_time"));
+				job.setWork_end_time(rs.getInt("work_end_time"));
+				job.setBenefit(rs.getString("benefit"));
+				job.setEmp_count(rs.getInt("emp_count"));
+				job.setCeo_name(rs.getString("ceo_name"));
+				job.setRep_name(rs.getString("rep_name"));
+				job.setCompany_zipcode(rs.getString("company_zipcode"));
+				job.setCompany_addr1(rs.getString("company_addr1"));
+				job.setCompany_addr2(rs.getString("company_addr2"));
+				job.setCompany_desc(rs.getString("company_desc"));
+				job.setCompany_name(rs.getString("company_name"));
+				job.setPost_num(rs.getLong("post_num"));
+				job.setContract(rs.getString("contract"));
+				job.setFounded_Date(rs.getDate("founded_date"));
+				
+			}
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		
+		return job;
+	}
 	//공고 검색조회
 }

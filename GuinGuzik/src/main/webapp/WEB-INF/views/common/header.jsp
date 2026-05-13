@@ -16,7 +16,7 @@
     <nav class="main-nav">
       <ul>
         <li>
-          <a href="${pageContext.request.contextPath}/job/jobList.do"
+          <a href="${pageContext.request.contextPath}/company/jobList.do"
              class="${activeMenu == 'posting' ? 'active' : ''}">
             채용공고
           </a>

@@ -24,12 +24,72 @@ public class JobVO {
 	private String company_name;	//회사이름
 	private String job_name;		//직무이름
 	private String job_details_name;	//직무상세
+	private int emp_count;			//재직인원
+	private Date founded_Date;		//설립일
+	private String company_zipcode;	//회사 우편번호
+	private String company_addr1;	//회사주소1
+	private String company_addr2;	//회사주소2
+	private String company_desc;	//회사설명
+	private String ceo_name;		//대표자 이름
+	private String rep_name;		//담당자 이름
+	private long net_profit;		//순이익
+	private long sales_profit;		//매출이익
+	private String biz_reg_no;		//사업자 번호
 	
 	private String region_name;		//지역이름
 	private String region_details_name;	//지역상세
 	
 	
 	
+	
+	public int getEmp_count() {
+		return emp_count;
+	}
+	public void setEmp_count(int emp_count) {
+		this.emp_count = emp_count;
+	}
+	public Date getFounded_Date() {
+		return founded_Date;
+	}
+	public void setFounded_Date(Date founded_Date) {
+		this.founded_Date = founded_Date;
+	}
+	public String getCompany_zipcode() {
+		return company_zipcode;
+	}
+	public void setCompany_zipcode(String company_zipcode) {
+		this.company_zipcode = company_zipcode;
+	}
+	public String getCompany_addr1() {
+		return company_addr1;
+	}
+	public void setCompany_addr1(String company_addr1) {
+		this.company_addr1 = company_addr1;
+	}
+	public String getCompany_addr2() {
+		return company_addr2;
+	}
+	public void setCompany_addr2(String company_addr2) {
+		this.company_addr2 = company_addr2;
+	}
+	public String getCompany_desc() {
+		return company_desc;
+	}
+	public void setCompany_desc(String company_desc) {
+		this.company_desc = company_desc;
+	}
+	public String getCeo_name() {
+		return ceo_name;
+	}
+	public void setCeo_name(String ceo_name) {
+		this.ceo_name = ceo_name;
+	}
+	public String getRep_name() {
+		return rep_name;
+	}
+	public void setRep_name(String rep_name) {
+		this.rep_name = rep_name;
+	}
 	public String getJob_name() {
 		return job_name;
 	}

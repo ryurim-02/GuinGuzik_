@@ -20,11 +20,6 @@ type="text/css">
 	href="${pageContext.request.contextPath }/css/MY.css"
 	type="text/css">
 
-
-<link rel="stylesheet"
-	href="${pageContext.request.contextPath}/css/footer.css"
-	type="text/css">
-
 </head>
 
 <body>
@@ -47,7 +42,7 @@ type="text/css">
 			</div>
 
 			<form class="main-search-form"
-				  action="${pageContext.request.contextPath}/company/jobPostList.do"
+				  action="${pageContext.request.contextPath}/company/jobList.do"
 				  method="get">
 
 				<select name="keyfield"
@@ -98,10 +93,12 @@ type="text/css">
 			</button>
 
 		</div>
-
+		
+		<a href="${pageContext.request.contextPath }/jobDetail.do?post_num=${job.post_num}"
+            class="main-job-link">
 		<!-- 공고 카드 리스트 -->
 		<div class="main-job-list">
-
+			
 			<c:forEach var="job" items="${list}">
 
 	<div class="main-job-card">
@@ -156,10 +153,10 @@ type="text/css">
 
 	</div>
 
-</c:forEach>
+			</c:forEach>
 
 		</div>
-
+		</a>
 	</div>
 
 	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
