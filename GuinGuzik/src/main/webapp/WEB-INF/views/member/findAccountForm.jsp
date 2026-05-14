@@ -330,7 +330,28 @@
 				return;
 			}
 
-			alert('인증코드가 발송되었습니다.');
+			fetch('${pageContext.request.contextPath}/member/sendUserPwAuthCode.do', {
+				method : 'POST',
+				headers : {
+					'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body : 'id=' + encodeURIComponent(id) + '&email=' + encodeURIComponent(email)
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(param) {
+				if(param.result === 'success') {
+					alert('인증코드가 발송되었습니다.');
+				}else if(param.result === 'notFound') {
+					alert('아이디와 이메일이 일치하는 회원이 없습니다.');
+				}else {
+					alert('메일 발송에 실패했습니다.');
+				}
+			})
+			.catch(function() {
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
 		};
 
 		document.getElementById('checkUserPwCodeBtn').onclick = function() {
@@ -341,14 +362,28 @@
 				return;
 			}
 
-			// 임시 테스트용 인증코드
-			if(code === '123456') {
-				alert('이메일 인증이 완료되었습니다.');
-				userPwResetBox.style.display = 'block';
-			}else{
-				alert('인증코드가 올바르지 않습니다.');
-				userPwResetBox.style.display = 'none';
-			}
+			fetch('${pageContext.request.contextPath}/member/checkUserPwAuthCode.do', {
+				method : 'POST',
+				headers : {
+					'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body : 'authCode=' + encodeURIComponent(code)
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(param) {
+				if(param.result === 'success') {
+					alert('이메일 인증이 완료되었습니다.');
+					userPwResetBox.style.display = 'block';
+				}else {
+					alert('인증코드가 올바르지 않습니다.');
+					userPwResetBox.style.display = 'none';
+				}
+			})
+			.catch(function() {
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
 		};
 
 		document.getElementById('resetUserPwBtn').onclick = function() {
@@ -370,7 +405,29 @@
 				return;
 			}
 
-			alert('비밀번호가 변경되었습니다.');
+			fetch('${pageContext.request.contextPath}/member/resetUserPwAjax.do', {
+				method : 'POST',
+				headers : {
+					'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body : 'newPassword=' + encodeURIComponent(pw)
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(param) {
+				if(param.result === 'success') {
+					alert('비밀번호가 변경되었습니다. 다시 로그인해주세요.');
+					location.href = '${pageContext.request.contextPath}/member/loginForm.do';
+				}else if(param.result === 'notVerified') {
+					alert('이메일 인증을 먼저 완료해주세요.');
+				}else {
+					alert('비밀번호 변경에 실패했습니다.');
+				}
+			})
+			.catch(function() {
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
 		};
 
 	};

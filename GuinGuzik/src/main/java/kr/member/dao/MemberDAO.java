@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import org.mindrot.jbcrypt.BCrypt;
 
 import kr.util.DBUtil;
 
@@ -258,6 +259,58 @@ public class MemberDAO {
 		}
 
 		return userId;
+	}
+	// ══════════════════════════════════════════
+	// 아이디와 이메일이 일치하는 구직자 확인
+	// ══════════════════════════════════════════
+	public boolean checkUserIdAndEmail(String id, String email) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		boolean result = false;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String sql = "SELECT USER_ID FROM USER_DETAIL WHERE USER_ID=? AND USER_EMAIL=?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, id);
+			pstmt.setString(2, email);
+
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				result = true;
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return result;
+	}
+	// ══════════════════════════════════════════
+	// 구직자 비밀번호 변경
+	// ══════════════════════════════════════════
+	public void updateUserPassword(String id, String password) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+
+			String sql = "UPDATE USER_DETAIL SET USER_PASSWD=? WHERE USER_ID=?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, hashedPassword);
+			pstmt.setString(2, id);
+
+			pstmt.executeUpdate();
+
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
 	}
 
 	// ══════════════════════════════════════════
