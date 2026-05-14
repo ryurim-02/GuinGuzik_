@@ -91,7 +91,9 @@
 				<jsp:include page="/WEB-INF/views/admin/adminSidebar.jsp" />
 
 				<section class="admin-member-content">
-					<h2>👥 회원 관리</h2>
+					<h2>
+						<i class="bi bi-people-fill"></i> 회원 관리
+					</h2>
 
 					<form
 						action="${pageContext.request.contextPath}/admin/memberManage.do"

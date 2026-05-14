@@ -31,7 +31,7 @@
     </li>
 
     <li class="${activeMenu == 'company' ? 'active' : ''}">
-      <a href="#">
+      <a href="${pageContext.request.contextPath}/admin/adminCompanyManage.do">
         <i class="bi bi-building-fill"></i> 기업 관리
       </a>
     </li>

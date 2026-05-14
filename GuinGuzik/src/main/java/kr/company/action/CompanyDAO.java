@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import org.mindrot.jbcrypt.BCrypt;
+import java.util.ArrayList;
+import java.util.List;
 
 import kr.util.DBUtil;
 
@@ -335,6 +337,180 @@ public class CompanyDAO {
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setString(1, hashedPassword);
 			pstmt.setString(2, companyId);
+
+			pstmt.executeUpdate();
+
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	
+	
+	//림
+	// 가입 신청/승인/반려 기업 수
+	public int getAdminCompanyCount(String keyfield, String keyword, String approval_status) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		boolean isSearch = false;
+		int count = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			sql = "SELECT COUNT(*) FROM company_profile "
+			    + "WHERE approval_status = ? ";
+
+			if (keyword != null && !"".equals(keyword.trim())) {
+				if ("company_name".equals(keyfield)) {
+					sql += "AND company_name LIKE ? ";
+					isSearch = true;
+				} else if ("rep_name".equals(keyfield)) {
+					sql += "AND rep_name LIKE ? ";
+					isSearch = true;
+				} else if ("biz_reg_no".equals(keyfield)) {
+					sql += "AND biz_reg_no LIKE ? ";
+					isSearch = true;
+				} else if ("ceo_name".equals(keyfield)) {
+					sql += "AND ceo_name LIKE ? ";
+					isSearch = true;
+				}
+			}
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, approval_status);
+
+			if (isSearch) {
+				pstmt.setString(2, "%" + keyword.trim() + "%");
+			}
+
+			rs = pstmt.executeQuery();
+
+			if (rs.next()) {
+				count = rs.getInt(1);
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return count;
+	}
+
+	// 가입 신청/승인/반려 기업 목록
+	public List<CompanyVO> getAdminCompanyList(int start, int end,
+			String keyfield, String keyword, String approval_status) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<CompanyVO> list = new ArrayList<CompanyVO>();
+		String sql = null;
+		boolean isSearch = false;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			sql = "SELECT company_num, company_id, company_name, biz_reg_no, "
+			    + "ceo_name, rep_name, approval_status, company_status, company_created_at "
+			    + "FROM company_profile "
+			    + "WHERE approval_status = ? ";
+
+			if (keyword != null && !"".equals(keyword.trim())) {
+				if ("company_name".equals(keyfield)) {
+					sql += "AND company_name LIKE ? ";
+					isSearch = true;
+				} else if ("rep_name".equals(keyfield)) {
+					sql += "AND rep_name LIKE ? ";
+					isSearch = true;
+				} else if ("biz_reg_no".equals(keyfield)) {
+					sql += "AND biz_reg_no LIKE ? ";
+					isSearch = true;
+				} else if ("ceo_name".equals(keyfield)) {
+					sql += "AND ceo_name LIKE ? ";
+					isSearch = true;
+				}
+			}
+
+			sql += "ORDER BY company_num DESC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+
+			pstmt = conn.prepareStatement(sql);
+
+			int cnt = 0;
+			pstmt.setString(++cnt, approval_status);
+
+			if (isSearch) {
+				pstmt.setString(++cnt, "%" + keyword.trim() + "%");
+			}
+
+			pstmt.setInt(++cnt, start - 1);
+			pstmt.setInt(++cnt, end - start + 1);
+
+			rs = pstmt.executeQuery();
+
+			while (rs.next()) {
+				CompanyVO company = new CompanyVO();
+
+				company.setUser_num(rs.getLong("company_num"));
+				company.setCompany_id(rs.getString("company_id"));
+				company.setCompany_name(rs.getString("company_name"));
+				company.setBiz_reg_no(rs.getString("biz_reg_no"));
+				company.setCeo_name(rs.getString("ceo_name"));
+				company.setRep_name(rs.getString("rep_name"));
+				company.setApproval_status(rs.getString("approval_status"));
+				company.setCompany_status(rs.getString("company_status"));
+				company.setCompany_created_at(rs.getDate("company_created_at"));
+
+				list.add(company);
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return list;
+	}
+
+	// 관리자 - 승인/반려 처리
+	public void updateApprovalStatus(long company_num, String approval_status) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			pstmt = conn.prepareStatement(
+				"UPDATE company_profile "
+			  + "SET approval_status = ?, company_updated_at = SYSDATE "
+			  + "WHERE company_num = ?"
+			);
+
+			pstmt.setString(1, approval_status);
+			pstmt.setLong(2, company_num);
+
+			pstmt.executeUpdate();
+
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+
+	// 관리자 - 기업 상태 변경
+	public void updateCompanyStatus(long company_num, String company_status) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			pstmt = conn.prepareStatement(
+				"UPDATE company_profile "
+			  + "SET company_status = ?, company_updated_at = SYSDATE "
+			  + "WHERE company_num = ?"
+			);
+
+			pstmt.setString(1, company_status);
+			pstmt.setLong(2, company_num);
 
 			pstmt.executeUpdate();
 
