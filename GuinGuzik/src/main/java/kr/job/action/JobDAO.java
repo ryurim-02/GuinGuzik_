@@ -146,7 +146,7 @@ public class JobDAO {
 
 	    return count;
 	}
-	//공고글 목록
+	//기본 공고글 목록
 	public List<JobVO> getJobList(int start, int end, String keyfield, String keyword) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
@@ -247,6 +247,129 @@ public class JobDAO {
 		
 		return list;
 	}
+	//독립적인 키필드를 통한 세분화 검색
+	public List<JobVO> getJobSearchList(int start, int end, String keyword, int job_num, int region_num, String contract, String sort) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<JobVO> list = null;
+		
+		String sql =null;
+		String sub_sql = "";
+		String order_sql = "";
+		
+		int cnt = 0;
+		
+		try {
+			conn = DBUtil.getConnection();
+			//검색 필터
+			//직무
+			if(job_num > 0) {
+				sub_sql += " AND jp.job_num = ?";
+			}
+			//지역
+			if(region_num > 0) {
+				sub_sql += " AND jp.region_num = ?";
+			}
+			
+			//고용 방식
+			if(contract != null && !"".equals(contract) && !"ALL".equals(contract)) {
+				sub_sql += " AND jp.contract = ?";
+			}
+			
+			//제목 검색
+			if(keyword != null && !"".equals(keyword.trim())) {
+				sub_sql += " AND jp.post_title LIKE '%' || ? || '%'";
+			}
+			
+			//정렬 검색
+			//기본 최신순
+			order_sql = " ORDER BY jp.post_num DESC";
+			
+			//급여 높은순
+			if("salary".equals(sort)) {
+				order_sql = " ORDER BY jp.post_salary DESC";
+			}
+			//마감 임박순
+			else if("deadline".equals(sort)) {
+				order_sql = " ORDER BY jp.end_date ASC";
+			}
+			
+			sql = """
+					SELECT jp.*, cp.company_name, jc.job_name, jc.job_details_name,rc.region_name,rc.region_details.name
+					FROM job_post jp
+					JOIN company_profile cp
+					ON jp.company_num = cp.company_num
+					JOIN job_category jc
+					ON jp.job_num = jc.job_num
+					JOIN region_category rc
+					ON jp.region_num = rc.region_num
+					WHERE jp.post_status IN ('APPROVED', 'CLOSE')
+					""" + sub_sql + order_sql + 
+					"""
+						OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
+							""";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			//pstmt 바인딩
+			//직무
+			if(job_num > 0) {
+				pstmt.setInt(++cnt, job_num);
+			}
+			//지역
+			if(region_num > 0) {
+				pstmt.setInt(++cnt, region_num);
+			}
+			
+			//고용 방식
+			if(contract != null && !"".equals(contract) && !"ALL".equals(contract)) {
+				pstmt.setString(++cnt, contract);
+			}
+			
+			//제목 검색
+			if(keyword != null && !"".equals(keyword.trim())) {
+				pstmt.setString(++cnt, keyword);
+			}
+			
+			//페이지 바인딩
+			pstmt.setInt(++cnt, start - 1);
+			pstmt.setInt(++cnt, end - start + 1);
+			
+			rs = pstmt.executeQuery();
+			list = new ArrayList<JobVO>();
+			while(rs.next()) {
+				JobVO job = new JobVO();
+
+				job.setPost_num(rs.getLong("post_num"));
+				job.setPost_status(rs.getString("post_status"));
+				job.setPost_title(rs.getString("post_title"));
+				job.setPost_salary(rs.getLong("post_salary"));
+				job.setCompany_name(rs.getString("company_name"));
+				job.setJob_name(rs.getString("job_name"));
+				job.setJob_details_name(rs.getString("job_details_name"));
+				job.setRegion_name(rs.getString("region_name"));
+				job.setRegion_details_name(rs.getString("region_details_name"));
+				job.setContract(rs.getString("contract"));
+				job.setStart_date(rs.getDate("start_date"));
+				job.setEnd_date(rs.getDate("end_date"));
+				job.setWork_start_time(rs.getInt("work_start_time"));
+				job.setWork_end_time(rs.getInt("work_end_time"));
+				job.setBenefit(rs.getString("benefit"));
+				job.setPost_content(rs.getString("post_content"));
+
+				list.add(job);
+			}
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		return list;
+	}
+	
 	//공고 상세조회
 	public JobVO jobdetail (long post_num) throws Exception{
 		Connection conn = null;

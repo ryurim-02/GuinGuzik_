@@ -83,7 +83,7 @@
         <!-- 하단 메뉴 -->
         <div class="login-bottom-menu">
 
-            <a href="#">
+            <a href="${pageContext.request.contextPath}/member/findAccountForm.do">
                 아이디 / 비밀번호 찾기
             </a>
 

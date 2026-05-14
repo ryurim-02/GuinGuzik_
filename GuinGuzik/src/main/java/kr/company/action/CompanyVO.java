@@ -63,7 +63,7 @@ public class CompanyVO {
 	public void setCompany_zipcode(String company_zipcode) {
 		this.company_zipcode = company_zipcode;
 	}
-	public boolean isCheckedPassword(String passwd) {
+	public boolean isCheckedPassword(String userPasswd) {
 		/*
 		 * 사용자의 계정 권한 체크(기업)
 		 * 0 : 정지
@@ -73,7 +73,7 @@ public class CompanyVO {
 		 * 9 : 관리자
 		 * 
 		 */
-		if(user_auth == 3 && company_passwd.equals(passwd)) {
+		if(user_auth == 3 && BCrypt.checkpw(userPasswd, company_passwd)) {
 			
 			return true;
 		}

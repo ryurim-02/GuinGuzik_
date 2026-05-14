@@ -22,8 +22,9 @@
 <body>
 <jsp:include page="/WEB-INF/views/common/header.jsp" />
 	<div>
-	<h2 class="registerFormTitle">기업 회원가입</h2>
+	
 		<form action="companyRegister.do" id="registerForm">
+		<h2 id="registerFormTitle">기업 회원가입</h2>
 		<ul>
 			<li>
 				<label for="company_id">아이디*</label>

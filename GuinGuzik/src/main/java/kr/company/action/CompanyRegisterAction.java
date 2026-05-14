@@ -2,6 +2,8 @@ package kr.company.action;
 
 import java.sql.Date;
 
+import org.mindrot.jbcrypt.BCrypt;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
@@ -15,8 +17,10 @@ public class CompanyRegisterAction implements Action{
 		CompanyVO company = new CompanyVO();
 		
 		//회원가입 폼에서 데이터 받아 오기
+		String hashedPassword = BCrypt.hashpw(request.getParameter("passwd"), BCrypt.gensalt());
+		
 		company.setCompany_id(request.getParameter("company_id"));
-		company.setCompany_passwd(request.getParameter("company_passwd"));
+		company.setCompany_passwd(hashedPassword);
 		company.setCompany_name(request.getParameter("company_name"));
 		company.setBiz_reg_no(request.getParameter("company_biz_reg_no"));
 		company.setRep_name(request.getParameter("company_rep_name"));
