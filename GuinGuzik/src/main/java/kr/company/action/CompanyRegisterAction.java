@@ -17,7 +17,7 @@ public class CompanyRegisterAction implements Action{
 		CompanyVO company = new CompanyVO();
 		
 		//회원가입 폼에서 데이터 받아 오기
-		String hashedPassword = BCrypt.hashpw(request.getParameter("passwd"), BCrypt.gensalt());
+		String hashedPassword = BCrypt.hashpw(request.getParameter("company_passwd"), BCrypt.gensalt());
 		
 		company.setCompany_id(request.getParameter("company_id"));
 		company.setCompany_passwd(hashedPassword);
@@ -43,7 +43,7 @@ public class CompanyRegisterAction implements Action{
 		CompanyDAO dao = CompanyDAO.companyInstance();
 		dao.companyRegister(company);
 		
-		request.setAttribute("notice_msg", "공고 등록이 완료되었습니다.");
+		request.setAttribute("notice_msg", "회원 가입이 완료되었습니다.");
 		request.setAttribute("notice_url",request.getContextPath() + "/company/companyMypage.do");
 		
 		return "common/alert_view.jsp";
