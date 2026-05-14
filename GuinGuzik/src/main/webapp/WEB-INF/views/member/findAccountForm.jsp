@@ -293,16 +293,15 @@
 
 				if(param.result === 'success'){
 
-					const resultBox =
-							document.getElementById('userIdResultBox');
+					const resultBox = document.getElementById('userIdResultBox');
+					const resultText = document.getElementById('userIdResultText');
 
-					const resultText =
-							document.getElementById('userIdResultText');
-
-					// 임시 테스트 아이디
-					resultText.textContent = 'user01';
-
+					resultText.textContent = param.userId;
 					resultBox.style.display = 'block';
+
+				}else if(param.result === 'notFound'){
+
+					alert('해당 이메일로 가입된 아이디가 없습니다.');
 
 				}else{
 

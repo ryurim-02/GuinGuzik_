@@ -225,6 +225,40 @@ public class MemberDAO {
 			DBUtil.executeClose(null, pstmt, conn);
 		}
 	}
+	// ══════════════════════════════════════════
+	// 이메일로 구직자 아이디 찾기
+	// ══════════════════════════════════════════
+	public String findUserIdByEmail(String email) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String userId = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			pstmt = conn.prepareStatement("""
+					SELECT USER_ID
+					FROM USER_DETAIL
+					WHERE USER_EMAIL = ?
+					""");
+
+			pstmt.setString(1, email);
+
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				userId = rs.getString("USER_ID");
+			}
+
+		} catch(Exception e) {
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return userId;
+	}
 
 	// ══════════════════════════════════════════
 	// 회원 탈퇴
