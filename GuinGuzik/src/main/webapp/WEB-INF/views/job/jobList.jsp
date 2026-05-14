@@ -31,51 +31,142 @@ type="text/css">
 	<div class="main-container">
 
 		<!-- 검색 영역 -->
-		<div class="main-search-box">
+<div class="job-search-box">
 
-			<div class="main-search-title">
-				당신에게 딱 맞는 일자리를 찾아보세요
-			</div>
+	<div class="job-search-title">
+		채용공고 검색
+	</div>
 
-			<div class="main-search-sub">
-				수많은 채용 공고 중 나에게 맞는 공고를 검색해보세요
-			</div>
+	<div class="job-search-sub">
+		조건에 맞는 채용공고를 검색해보세요
+	</div>
 
-			<form class="main-search-form"
-				  action="${pageContext.request.contextPath}/company/jobList.do"
-				  method="get">
+	<form class="job-search-form"
+		  action="${pageContext.request.contextPath}/company/jobList.do"
+		  method="get">
 
-				<select name="keyfield"
-						class="main-search-select">
+		<!-- 1줄 -->
+		<div class="job-filter-row">
 
-					<option value="1">
-						제목
+			<!-- 직무 -->
+			<select name="job_num"
+					class="job-filter-select">
+
+				<option value="0">
+					직무 전체
+				</option>
+
+				<c:forEach var="jobMain" items="${jobMainList}">
+
+					<option value="${jobMain.job_num}">
+						${jobMain.job_name}
 					</option>
 
-					<option value="2">
-						회사
+				</c:forEach>
+
+			</select>
+
+			<!-- 직무 소분류 -->
+			<select name="job_detail_num"
+					class="job-filter-select">
+
+				<option value="0">
+					직무 소분류
+				</option>
+
+			</select>
+
+			<!-- 지역 -->
+			<select name="region_num"
+					class="job-filter-select">
+
+				<option value="0">
+					지역 전체
+				</option>
+
+				<c:forEach var="regionMain"
+						   items="${regionMainList}">
+
+					<option value="${regionMain.region_num}">
+						${regionMain.region_name}
 					</option>
 
-					<option value="3">
-						직무
-					</option>
+				</c:forEach>
 
-					<option value="4">
-						지역
-					</option>
-				</select>
+			</select>
 
-				<input type="text"
-					   name="keyword"
-					   class="main-search-input"
-					   placeholder="검색어를 입력하세요 (회사명, 지역, 직무 등)">
+			<!-- 지역 소분류 -->
+			<select name="region_detail_num"
+					class="job-filter-select">
 
-				<input type="submit"
-					   class="main-search-btn"
-					   value="검색">
-			</form>
+				<option value="0">
+					지역 소분류
+				</option>
+
+			</select>
+
+			<!-- 고용형태 -->
+			<select name="contract"
+					class="job-filter-select">
+
+				<option value="ALL">
+					고용형태 전체
+				</option>
+
+				<option value="PERMANENT">
+					정규직
+				</option>
+
+				<option value="CONTRACT">
+					계약직
+				</option>
+
+				<option value="PARTTIME">
+					아르바이트
+				</option>
+
+			</select>
+
+			<!-- 정렬 -->
+			<select name="sort"
+					class="job-filter-select">
+
+				<option value="latest">
+					최신순
+				</option>
+
+				<option value="salary">
+					급여 높은순
+				</option>
+
+				<option value="deadline">
+					마감 임박순
+				</option>
+
+			</select>
 
 		</div>
+
+		<!-- 2줄 -->
+		<div class="job-keyword-row">
+
+			<input type="text"
+				   name="keyword"
+				   class="job-keyword-input"
+				   placeholder="공고 제목 검색">
+
+			<button type="submit"
+					class="job-search-btn">
+
+				<i class="bi bi-search"></i>
+				검색
+			</button>
+
+		</div>
+
+	</form>
+
+</div>
 
 		<!-- 채용 공고 -->
 		<div class="main-section-title">

@@ -247,6 +247,97 @@ public class JobDAO {
 		
 		return list;
 	}
+	//아래 서치리스트 메서드 활용을 위한 뉴 카운트 메서드
+	public int getJobSearchCount(String keyword,int job_num, int region_num, String contract) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		String sub_sql = "";
+		int count = 0;
+		int cnt = 0;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			if(job_num > 0) {
+				sub_sql += " AND jp.job_num = ? ";
+			}
+
+			if(region_num > 0) {
+				sub_sql += " AND jp.region_num = ? ";
+			}
+
+			if(contract != null &&
+					!"".equals(contract) &&
+					!"ALL".equals(contract)) {
+
+				sub_sql += " AND jp.contract = ? ";
+			}
+
+			if(keyword != null &&
+				!"".equals(keyword.trim())) {
+
+				sub_sql += """
+					AND jp.post_title
+					LIKE '%' || ? || '%'
+				""";
+			}
+			
+			sql = """
+					SELECT COUNT(*)
+
+					FROM job_post jp
+
+					JOIN company_profile cp
+					ON jp.company_num = cp.company_num
+
+					JOIN job_category jc
+					ON jp.job_num = jc.job_num
+
+					JOIN region_category rc
+					ON jp.region_num = rc.region_num
+
+					WHERE jp.post_status
+					IN ('APPROVED','CLOSE')
+				"""
+				+ sub_sql;
+			pstmt = conn.prepareStatement(sql);
+			
+			if(job_num > 0) {
+				pstmt.setInt(++cnt, job_num);
+			}
+			//지역
+			if(region_num > 0) {
+				pstmt.setInt(++cnt, region_num);
+			}
+			
+			//고용 방식
+			if(contract != null && !"".equals(contract) && !"ALL".equals(contract)) {
+				pstmt.setString(++cnt, contract);
+			}
+			
+			//제목 검색
+			if(keyword != null && !"".equals(keyword.trim())) {
+				pstmt.setString(++cnt, keyword);
+			}
+			
+			rs = pstmt.executeQuery();
+			
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		return count;
+	}
+	
+	
 	//독립적인 키필드를 통한 세분화 검색
 	public List<JobVO> getJobSearchList(int start, int end, String keyword, int job_num, int region_num, String contract, String sort) throws Exception{
 		Connection conn = null;
