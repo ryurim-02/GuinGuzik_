@@ -12,11 +12,15 @@ import javax.mail.internet.MimeMessage;
 
 public class MailUtil {
 
-	private static final String GMAIL_ID = "dongwoon1999@gmail.com";
-	private static final String GMAIL_PASSWORD = "eotbpgblzmkzeamm";
+	private static final String GMAIL_ID = System.getenv("GMAIL_ID");
+	private static final String GMAIL_PASSWORD = System.getenv("GMAIL_APP_PASSWORD");
 
 	public static void sendAuthCode(String toEmail, String authCode) throws Exception {
-
+		
+		if (GMAIL_ID == null || GMAIL_PASSWORD == null) {
+			throw new IllegalStateException("Gmail 환경변수가 설정되지 않았습니다.");
+		}
+		
 		Properties props = new Properties();
 
 		props.put("mail.smtp.host", "smtp.gmail.com");
