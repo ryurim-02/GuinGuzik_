@@ -5,814 +5,234 @@
 <head>
 <meta charset="UTF-8">
 <title>회원 가입 - 잡아따</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css" type="text/css">
-<script type="text/javascript" src="${pageContext.request.contextPath}/js/jquery-3.7.1.min.js"></script>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/MB.css?v=1.9" type="text/css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
-
-<!--  <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #f4f6f9; font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; font-size: 14px; }
-
-.page-main { min-height: 100vh; display: flex; flex-direction: column; }
-.content-main {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 40px 16px 60px;
-}
-
-/* ── 카드 ── */
-.register-card {
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  padding: 36px 40px 40px;
-  width: 100%;
-  max-width: 500px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-}
-.register-card h4 {
-  text-align: center;
-  font-size: 20px;
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 24px;
-}
-
-/* ── 회원 유형 탭 ── */
-.type-tabs {
-  display: flex;
-  margin-bottom: 24px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  overflow: hidden;
-}
-.type-tab {
-  flex: 1;
-  padding: 10px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #888;
-  cursor: pointer;
-  background: #fafafa;
-  border: none;
-  font-family: inherit;
-  transition: all 0.15s;
-}
-.type-tab.active {
-  background: #2c5fff;
-  color: #fff;
-}
-.type-tab:first-child { border-right: 1px solid #ddd; }
-
-/* ── 폼 공통 ── */
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-bottom: 14px;
-}
-.form-group label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #555;
-}
-.form-group label .star {
-  color: #2c5fff;
-  margin-left: 2px;
-}
-.form-group input[type=text],
-.form-group input[type=password],
-.form-group input[type=email],
-.form-group input[type=tel],
-.form-group select {
-  width: 100%;
-  border: 1px solid #d0d0d0;
-  border-radius: 5px;
-  padding: 9px 12px;
-  font-size: 13px;
-  color: #333;
-  font-family: inherit;
-  background: #fff;
-  outline: none;
-  transition: border-color 0.15s;
-}
-.form-group input:focus,
-.form-group select:focus { border-color: #2c5fff; }
-.form-group input.error { border-color: #e03c3c; }
-.form-group input.success { border-color: #16a34a; }
-.form-group input::placeholder { color: #bbb; font-size: 12px; }
-
-/* ── 인풋 + 버튼 나란히 ── */
-.input-row { display: flex; gap: 8px; align-items: flex-start; }
-.input-row input { flex: 1; }
-.btn-side {
-  flex-shrink: 0;
-  padding: 9px 14px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  font-family: inherit;
-  transition: all 0.15s;
-}
-.btn-blue { background: #fff; border: 1px solid #2c5fff; color: #2c5fff; }
-.btn-blue:hover { background: #2c5fff; color: #fff; }
-.btn-gray { background: #fff; border: 1px solid #aaa; color: #555; }
-.btn-gray:hover { background: #f0f0f0; }
-
-/* ── 메시지 ── */
-.msg {
-  font-size: 11px;
-  min-height: 14px;
-  margin-top: 2px;
-}
-.msg.error { color: #e03c3c; }
-.msg.success { color: #16a34a; }
-.msg.info { color: #888; }
-
-/* ── 비밀번호 강도 ── */
-.pw-strength { display: flex; gap: 4px; margin-top: 4px; }
-.pw-bar {
-  height: 4px;
-  flex: 1;
-  border-radius: 99px;
-  background: #e0e0e0;
-  transition: background 0.2s;
-}
-.pw-bar.weak { background: #e03c3c; }
-.pw-bar.medium { background: #f59e0b; }
-.pw-bar.strong { background: #16a34a; }
-.pw-label { font-size: 11px; color: #888; margin-top: 2px; }
-
-/* ── 구분선 ── */
-.section-divider {
-  font-size: 12px;
-  font-weight: 600;
-  color: #2c5fff;
-  border-bottom: 1px solid #e8edff;
-  padding-bottom: 6px;
-  margin: 20px 0 16px;
-}
-
-/* ── 체크박스 약관 ── */
-.terms-box {
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  background: #fafafa;
-}
-.terms-all {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #333;
-  margin-bottom: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e8e8e8;
-  cursor: pointer;
-}
-.terms-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-.terms-item label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #555;
-  cursor: pointer;
-}
-.terms-item a {
-  font-size: 11px;
-  color: #2c5fff;
-  text-decoration: underline;
-}
-input[type=checkbox] { accent-color: #2c5fff; width: 15px; height: 15px; }
-
-/* ── 제출 버튼 ── */
-.btn-register {
-  width: 100%;
-  background: #2c5fff;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 13px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: inherit;
-  margin-top: 8px;
-  transition: background 0.15s;
-}
-.btn-register:hover { background: #1a4ae8; }
-.btn-register:disabled { background: #aaa; cursor: not-allowed; }
-
-.login-link {
-  text-align: center;
-  margin-top: 14px;
-  font-size: 13px;
-  color: #888;
-}
-.login-link a { color: #2c5fff; font-weight: 600; }
-
-/* ── 숨김 ── */
-.hidden { display: none; }
-</style>-->
-
-<script>
-$(function(){
-
-	  /* ══════════════════════════════
-	     탭 전환 (구직자 ↔ 기업회원)
-	  ══════════════════════════════ */
-	  $('.type-tab').click(function(){
-	    $('.type-tab').removeClass('active');
-	    $(this).addClass('active');
-	    var type = $(this).data('type');
-	    if(type === 'jobseeker'){
-	      $('#jobseeker-fields').show();
-	      $('#company-fields').hide();
-	      $('#member_type').val('jobseeker');
-	    } else {
-	      $('#jobseeker-fields').hide();
-	      $('#company-fields').show();
-	      $('#member_type').val('company');
-	    }
-	    // 메시지 초기화
-	    $('.msg').text('').removeClass('error success info');
-	    idChecked = 0;
-	    bizChecked = 0;
-	  });
-
-	  /* ══════════════════════════════
-	     아이디 중복 체크 (네트워크 오류 방지용 로그 추가)
-	  ══════════════════════════════ */
-	  var idChecked = 0;
-
-	  $('#id_check').click(function(){
-	    var id = $('#id').val().trim();
-	    if(!/^[A-Za-z0-9]{4,12}$/.test(id)){
-	      showMsg('msg_id','영문+숫자 4~12자로 입력하세요','error');
-	      $('#id').addClass('error').focus();
-	      return;
-	    }
-	    $.ajax({
-	      url: '${pageContext.request.contextPath}/member/checkId.do', 
-	      type:'post',
-	      data:{id:id}, 
-	      dataType:'json',
-	      success:function(param){
-	        if(param.result=='notFound'){
-	          idChecked = 1;
-	          showMsg('msg_id','사용 가능한 아이디입니다','success');
-	          $('#id').removeClass('error').addClass('success');
-	        } else if(param.result=='duplicated'){
-	          idChecked = 0;
-	          showMsg('msg_id','이미 사용중인 아이디입니다','error');
-	          $('#id').val('').removeClass('success').addClass('error').focus();
-	        }
-	      },
-	      error:function(xhr, status, error){ 
-	        console.error("Status: " + status + ", Error: " + error);
-	        alert('아이디 중복 체크 중 네트워크 오류가 발생했습니다. (서버 URL이나 컨트롤러를 확인하세요)'); 
-	      }
-	    });
-	  });
-
-	  $('#id').on('input', function(){
-	    idChecked = 0;
-	    $('#id').removeClass('error success');
-	    showMsg('msg_id','','');
-	  });
-
-	  /* ══════════════════════════════
-	     비밀번호 강도 체크 (중복 eq(0) 오타 수정 완료)
-	  ══════════════════════════════ */
-	  $('#passwd').on('input', function(){
-	    var pw = $(this).val();
-	    var strength = 0;
-	    if(pw.length >= 8) strength++;
-	    if(/[A-Z]/.test(pw)) strength++;
-	    if(/[0-9]/.test(pw)) strength++;
-	    if(/[^A-Za-z0-9]/.test(pw)) strength++;
-
-	    $('.pw-bar').removeClass('weak medium strong');
-	    if(pw.length === 0){
-	      $('.pw-label').text('');
-	      return;
-	    }
-	    if(strength <= 1){
-	      $('.pw-bar').eq(0).addClass('weak');
-	      $('.pw-label').text('약함').css('color','#e03c3c');
-	    } else if(strength <= 2){
-	      $('.pw-bar').eq(0).addClass('medium'); // .eq(0).eq(0) 오타 수정
-	      $('.pw-bar').eq(1).addClass('medium');
-	      $('.pw-label').text('보통').css('color','#f59e0b');
-	    } else {
-	      $('.pw-bar').addClass('strong');
-	      $('.pw-label').text('강함').css('color','#16a34a');
-	    }
-	    checkPwConfirm();
-	  });
-
-	  $('#passwd_confirm').on('input', checkPwConfirm);
-
-	  function checkPwConfirm(){
-	    var pw = $('#passwd').val();
-	    var confirm = $('#passwd_confirm').val();
-	    if(confirm.length === 0){ showMsg('msg_passwd_confirm','',''); return; }
-	    if(pw === confirm){
-	      showMsg('msg_passwd_confirm','비밀번호가 일치합니다','success');
-	      $('#passwd_confirm').removeClass('error').addClass('success');
-	    } else {
-	      showMsg('msg_passwd_confirm','비밀번호가 일치하지 않습니다','error');
-	      $('#passwd_confirm').removeClass('success').addClass('error');
-	    }
-	  }
-
-	  /* ══════════════════════════════
-	     전화번호 및 사업자번호 자동 하이픈
-	  ══════════════════════════════ */
-	  $('#phone, #company_phone').on('input', function(){
-	    var val = $(this).val().replace(/[^0-9]/g,'');
-	    if(val.length <= 3) $(this).val(val);
-	    else if(val.length <= 7) $(this).val(val.slice(0,3)+'-'+val.slice(3));
-	    else $(this).val(val.slice(0,3)+'-'+val.slice(3,7)+'-'+val.slice(7,11));
-	  });
-
-	  var bizChecked = 0;
-	  $('#biz_num').on('input', function(){
-	    bizChecked = 0;
-	    var val = $(this).val().replace(/[^0-9]/g,'');
-	    if(val.length <= 3) $(this).val(val);
-	    else if(val.length <= 5) $(this).val(val.slice(0,3)+'-'+val.slice(3));
-	    else $(this).val(val.slice(0,3)+'-'+val.slice(3,5)+'-'+val.slice(5,10));
-	    showMsg('msg_biz_num','','');
-	  });
-
-	  $('#biz_check').click(function(){
-	    var biz = $('#biz_num').val().replace(/-/g,'');
-	    if(!/^[0-9]{10}$/.test(biz)){
-	      showMsg('msg_biz_num','사업자등록번호 10자리를 입력하세요','error');
-	      return;
-	    }
-	    var key = [1,3,7,1,3,7,1,3,5];
-	    var sum = 0;
-	    for(var i=0; i<9; i++) sum += key[i] * parseInt(biz[i]);
-	    sum += Math.floor((5 * parseInt(biz[8])) / 10);
-	    var valid = (10 - (sum % 10)) % 10 == parseInt(biz[9]);
-	    
-	    if(valid){
-	      bizChecked = 1;
-	      showMsg('msg_biz_num','유효한 사업자등록번호입니다','success');
-	      $('#biz_num').removeClass('error').addClass('success');
-	    } else {
-	      bizChecked = 0;
-	      showMsg('msg_biz_num','유효하지 않은 사업자등록번호입니다','error');
-	      $('#biz_num').addClass('error');
-	    }
-	  });
-		
-	  /* 직무 카테고리 */
-	  $('#mainJobCategory').change(function(){
-
-	  	let sort = $(this).val();
-
-	  	$('#subJobCategory option').hide();
-	  	$('#subJobCategory option:first').show();
-
-	  	$('#subJobCategory option[data-sort="' + sort + '"]').show();
-
-	  	$('#subJobCategory').val('');
-	  });
-
-	  /* 지역 카테고리 */
-	  $('#mainRegionCategory').change(function(){
-
-	  	let sort = $(this).val();
-
-	  	$('#subRegionCategory option').hide();
-	  	$('#subRegionCategory option:first').show();
-
-	  	$('#subRegionCategory option[data-sort="' + sort + '"]').show();
-
-	  	$('#subRegionCategory').val('');
-	  });
-	  
-	  /* ══════════════════════════════
-	     약관 및 기타 유효성
-	  ══════════════════════════════ */
-	  $('#terms_all').change(function(){
-	    $('.terms-single').prop('checked', $(this).prop('checked'));
-	  });
-	  $('.terms-single').change(function(){
-	    var allChecked = $('.terms-single').length === $('.terms-single:checked').length;
-	    $('#terms_all').prop('checked', allChecked);
-	  });
-
-	  /* ══════════════════════════════
-	     폼 제출 유효성 검증 (무반응 해결)
-	  ══════════════════════════════ */
-	  $('#register_form').submit(function(e){
-	    var type = $('#member_type').val();
-
-	    // 아이디 체크
-	    if($('#id').val().trim() === ''){
-	      alert('아이디를 입력하세요'); $('#id').focus(); return false;
-	    }
-	    if(idChecked === 0){
-	      alert('아이디 중복 체크를 완료해주세요'); return false;
-	    }
-
-	    // 비밀번호 체크
-	    if($('#passwd').val().length < 8){
-	      alert('비밀번호는 8자 이상이어야 합니다'); $('#passwd').focus(); return false;
-	    }
-	    if($('#passwd').val() !== $('#passwd_confirm').val()){
-	      alert('비밀번호가 서로 일치하지 않습니다'); $('#passwd_confirm').focus(); return false;
-	    }
-
-	    // 회원 유형별 필수값 체크
-	    if(type === 'jobseeker'){
-	      if($('#name').val().trim() === ''){ alert('이름을 입력하세요'); return false; }
-	      if($('#email').val().trim() === ''){ alert('이메일을 입력하세요'); return false; }
-	      if($('#phone').val().trim() === ''){ alert('전화번호를 입력하세요'); return false; }
-	      if($('#zipcode').val().trim() === ''){ alert('주소를 검색해주세요'); return false; }
-	    } else {
-	      if($('#company_name').val().trim() === ''){ alert('회사명을 입력하세요'); return false; }
-	      if(bizChecked === 0){ alert('사업자등록번호 확인을 완료해주세요'); return false; }
-	      if($('#manager_name').val().trim() === ''){ alert('담당자명을 입력하세요'); return false; }
-	      if($('#company_email').val().trim() === ''){ alert('회사 이메일을 입력하세요'); return false; }
-	    }
-
-	    // 약관 필수 체크
-	    if(!$('#terms1').prop('checked') || !$('#terms2').prop('checked')){
-	      alert('필수 약관에 모두 동의하셔야 합니다.');
-	      return false;
-	    }
-
-	    // 여기까지 오면 정상 제출
-	    return true; 
-	  });
-
-	  function showMsg(id, text, type){
-	    var el = $('#' + id);
-	    el.text(text).removeClass('error success info');
-	    if(type) el.addClass(type);
-	  }
-
-	  window.execDaumPostcode = function(prefix){
-	    new daum.Postcode({
-	      oncomplete: function(data){
-	        var addr = data.userSelectedType==='R' ? data.roadAddress : data.jibunAddress;
-	        var extra = '';
-	        if(data.userSelectedType==='R'){
-	          if(data.bname!==''&&/[동|로|가]$/g.test(data.bname)) extra+=data.bname;
-	          if(data.buildingName!==''&&data.apartment==='Y') extra+=(extra!==''?', ':'')+data.buildingName;
-	          if(extra!=='') extra=' ('+extra+')';
-	        }
-	        if(prefix === 'company'){
-	          $('#company_zipcode').val(data.zonecode);
-	          $('#company_addr1').val(addr+extra);
-	          $('#company_addr2').focus();
-	        } else {
-	          $('#zipcode').val(data.zonecode);
-	          $('#address1').val(addr+extra);
-	          $('#address2').focus();
-	        }
-	      }
-	    }).open();
-	  };
-	});
-</script>
+<style>
+    /* 대/소분류 나란히 배치를 위한 스타일 */
+    .category-flex { display: flex; gap: 10px; margin-bottom: 8px; }
+    select { width: 100%; height: 54px; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 0 15px; font-size: 15px; background-color: #fff; }
+    .star { color: #ef4444; margin-left: 2px; }
+</style>
 </head>
 <body>
-<div class="page-main">
-  <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
-  <div class="content-main">
-    <div class="register-card">
-      <h4>회원가입</h4>
+    <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
-      <!-- 탭 -->
-      <div class="type-tabs">
-        <button type="button" class="type-tab active" data-type="jobseeker">구직자</button>
-        <button type="button" class="type-tab" data-type="company">기업회원</button>
-      </div>
+    <div class="register-container">
+        <div class="register-card">
+            <h2 class="register-title">회원가입</h2>
 
-      <form id="register_form" action="${pageContext.request.contextPath}/member/registerUser.do" method="post">
-        <input type="hidden" id="member_type" name="member_type" value="jobseeker">
+            <form id="registerForm" action="${pageContext.request.contextPath}/member/registerUser.do" method="post">
+                <input type="hidden" name="user_type" value="1">
 
-        <!-- ══ 공통: 아이디 / 비밀번호 ══ -->
-        <div class="form-group">
-          <label for="id">아이디 <span class="star">★</span></label>
-          <div class="input-row">
-            <input type="text" id="id" name="user_id" maxlength="12"
-              autocomplete="off" placeholder="영문+숫자 4~12자">
-            <button type="button" class="btn-side btn-blue" id="id_check">중복체크</button>
-          </div>
-          <span class="msg" id="msg_id"></span>
+                <div class="form-group">
+                    <label for="user_id">아이디 <span class="star">★</span></label>
+                    <div class="input-flex">
+                        <input type="text" id="user_id" name="user_id" placeholder="영문+숫자 4~12자" maxlength="12">
+                        <button type="button" class="btn-side" id="id_check">중복체크</button>
+                    </div>
+                    <div id="message_id" style="font-size:12px; margin-top:5px;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="user_pw">비밀번호 <span class="star">★</span></label>
+                    <input type="password" id="user_pw" name="user_pw" placeholder="8~20자, 대문자·숫자·특수문자 포함 권장">
+                </div>
+
+                <div class="form-group">
+                    <label for="user_pw_confirm">비밀번호 확인 <span class="star">★</span></label>
+                    <input type="password" id="user_pw_confirm" placeholder="비밀번호를 다시 입력하세요">
+                    <div id="message_pw" style="font-size:12px; margin-top:5px;"></div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 30px 0;">
+
+                <div class="form-group">
+                    <label for="user_name">이름 <span class="star">★</span></label>
+                    <input type="text" id="user_name" name="user_name" placeholder="이름을 입력하세요">
+                </div>
+
+                <div class="form-group">
+                    <label for="user_email">이메일 <span class="star">★</span></label>
+                    <input type="email" id="user_email" name="user_email" placeholder="example@jobadda.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="user_birth">생년월일 <span class="star">★</span></label>
+                    <input type="text" id="user_birth" name="user_birth" placeholder="YYYYMMDD (예: 19990101)" maxlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label for="user_phone">전화번호 <span class="star">★</span></label>
+                    <input type="text" id="user_phone" name="user_phone" placeholder="010-0000-0000">
+                </div>
+
+                <div class="form-group">
+                    <label>주소 <span class="star">★</span></label>
+                    <div class="input-flex" style="margin-bottom:8px;">
+                        <input type="text" id="zipcode" name="user_zipcode" readonly placeholder="우편번호">
+                        <button type="button" class="btn-side" onclick="execDaumPostcode()">우편번호 찾기</button>
+                    </div>
+                    <input type="text" id="address1" name="user_addr1" readonly placeholder="기본주소" style="margin-bottom:8px;">
+                    <input type="text" id="address2" name="user_addr2" placeholder="나머지 주소를 입력하세요">
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 30px 0;">
+
+                <div class="form-group">
+                    <label>직무 카테고리 <span class="star">★</span></label>
+                    <div class="category-flex">
+                        <select id="mainJobCategory" name="job_sort">
+                            <option value="">대분류 선택</option>
+                            <c:forEach var="jobMain" items="${jobMainList}">
+                                <option value="${jobMain.job_sort}">${jobMain.job_name}</option>
+                            </c:forEach>
+                        </select>
+                        <select id="subJobCategory" name="job_num">
+                            <option value="">소분류 선택</option>
+                            <c:forEach var="job" items="${jobList}">
+                                <option value="${job.job_num}" data-sort="${job.job_sort}" style="display:none;">${job.job_details_name}</option>
+                            </c:forEach>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>지역 카테고리 <span class="star">★</span></label>
+                    <div class="category-flex">
+                        <select id="mainRegionCategory" name="region_sort">
+                            <option value="">대분류 선택</option>
+                            <c:forEach var="regionMain" items="${regionMainList}">
+                                <option value="${regionMain.region_sort}">${regionMain.region_name}</option>
+                            </c:forEach>
+                        </select>
+                        <select id="subRegionCategory" name="region_num">
+                            <option value="">소분류 선택</option>
+                            <c:forEach var="region" items="${regionList}">
+                                <option value="${region.region_num}" data-sort="${region.region_sort}" style="display:none;">${region.region_details_name}</option>
+                            </c:forEach>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register">가입하기</button>
+            </form>
         </div>
-
-        <div class="form-group">
-          <label for="passwd">비밀번호 <span class="star">★</span></label>
-          <input type="password" id="passwd" name="user_passwd" maxlength="20"
-            placeholder="8~20자, 대문자·숫자·특수문자 포함 권장">
-          <div class="pw-strength">
-            <div class="pw-bar"></div>
-            <div class="pw-bar"></div>
-            <div class="pw-bar"></div>
-          </div>
-          <span class="pw-label"></span>
-          <span class="msg" id="msg_passwd"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="passwd_confirm">비밀번호 확인 <span class="star">★</span></label>
-          <input type="password" id="passwd_confirm" name="passwd_confirm"
-            maxlength="20" placeholder="비밀번호를 다시 입력하세요">
-          <span class="msg" id="msg_passwd_confirm"></span>
-        </div>
-
-        <!-- ══════════════════════════
-             구직자 전용 필드
-        ══════════════════════════ -->
-        <div id="jobseeker-fields">
-          <div class="section-divider">개인 정보</div>
-
-          <div class="form-group">
-            <label for="name">이름 <span class="star">★</span></label>
-            <input type="text" id="user_name" name="user_name" maxlength="10"
-              placeholder="이름을 입력하세요">
-            <span class="msg" id="msg_name"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="email">이메일 <span class="star">★</span></label>
-            <input type="email" id="email" name="user_email" maxlength="50"
-              placeholder="example@email.com">
-            <span class="msg" id="msg_email"></span>
-          </div>
-          
-			<div class="form-group">
-            <label for="birth">생년월일 <span class="star">★</span></label>
-            <input type="text" id="birth_dt" name="birth_dt" 
-  			maxlength="8" placeholder="YYYYMMDD (예: 19990101)">
-            <span class="msg" id="msg_email"></span>
-          </div>
-          
-          <div class="form-group">
-            <label for="phone">전화번호 <span class="star">★</span></label>
-            <input type="tel" id="phone" name="user_phone" maxlength="13"
-              placeholder="010-0000-0000">
-            <span class="msg" id="msg_phone"></span>
-          </div>
-
-          <div class="section-divider">주소</div>
-
-          <div class="form-group">
-            <label for="zipcode">우편번호 <span class="star">★</span></label>
-            <div class="input-row">
-              <input type="text" id="zipcode" name="user_zipcode" maxlength="5"
-                placeholder="우편번호" readonly>
-              <button type="button" class="btn-side btn-gray"
-                onclick="execDaumPostcode('')">우편번호 찾기</button>
-            </div>
-            <span class="msg" id="msg_zipcode"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="address1">기본 주소 <span class="star">★</span></label>
-            <input type="text" id="address1" name="user_addr1" maxlength="50"
-              placeholder="기본주소" readonly>
-            <span class="msg" id="msg_address1"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="address2">나머지 주소</label>
-            <input type="text" id="address2" name="user_addr2" maxlength="30"
-              placeholder="나머지 주소를 입력하세요">
-          </div>
-
-          <div class="section-divider">관심 설정</div>
-
-          <div class="form-group">
-            <label>직무 카테고리</label>
-
-			<!-- 직무 대분류 -->
-			<select id="mainJobCategory">
-				<option value="">대분류 선택</option>
-
-				<c:forEach var="jobMain" items="${jobMainList}">
-					<option value="${jobMain.job_sort}">
-						${jobMain.job_name}
-					</option>
-				</c:forEach>
-			</select>
-
-			<!-- 직무 소분류 -->
-			<select id="subJobCategory">
-				<option value="">소분류 선택</option>
-
-				<c:forEach var="job" items="${jobList}">
-					<option value="${job.job_num}"
-							data-sort="${job.job_sort}"
-							style="display:none;">
-						${job.job_details_name}
-					</option>
-				</c:forEach>
-			</select>
-
-			<div id="etcBox1" style="display:none">
-				<input type="text" id="etcInput1" placeholder="직접입력">
-			</div>
-			</li>
-			
-		<li>
-			<label>지역 카테고리</label>
-
-			<!-- 지역 대분류 -->
-			<select id="mainRegionCategory">
-				<option value="">대분류 선택</option>
-
-				<c:forEach var="regionMain" items="${regionMainList}">
-					<option value="${regionMain.region_sort}">
-						${regionMain.region_name}
-					</option>
-				</c:forEach>
-			</select>
-
-			<!-- 지역 소분류 -->
-			<select id="subRegionCategory">
-				<option value="">소분류 선택</option>
-
-				<c:forEach var="region" items="${regionList}">
-					<option value="${region.region_num}"
-							data-sort="${region.region_sort}"
-							style="display:none;">
-						${region.region_details_name}
-					</option>
-				</c:forEach>
-			</select>
-        </div><!-- /jobseeker-fields -->
-
-        <!-- ══════════════════════════
-             기업회원 전용 필드
-        ══════════════════════════ -->
-        <div id="company-fields" class="hidden">
-          <div class="section-divider">기업 정보</div>
-
-          <div class="form-group">
-            <label for="company_name">회사명 <span class="star">★</span></label>
-            <input type="text" id="company_name" name="company_name"
-              maxlength="50" placeholder="회사명을 입력하세요">
-            <span class="msg" id="msg_company_name"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="biz_num">사업자등록번호 <span class="star">★</span></label>
-            <div class="input-row">
-              <input type="text" id="biz_num" name="biz_num"
-                maxlength="12" placeholder="000-00-00000">
-              <button type="button" class="btn-side btn-blue" id="biz_check">확인</button>
-            </div>
-            <span class="msg" id="msg_biz_num"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="ceo_name">대표자명 <span class="star">★</span></label>
-            <input type="text" id="ceo_name" name="ceo_name"
-              maxlength="20" placeholder="대표자 이름을 입력하세요">
-            <span class="msg" id="msg_ceo_name"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="manager_name">담당자명 <span class="star">★</span></label>
-            <input type="text" id="manager_name" name="manager_name"
-              maxlength="20" placeholder="담당자 이름을 입력하세요">
-            <span class="msg" id="msg_manager_name"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="company_phone">회사 전화번호</label>
-            <input type="tel" id="company_phone" name="company_phone"
-              maxlength="13" placeholder="02-0000-0000">
-          </div>
-
-          <div class="form-group">
-            <label for="company_email">회사 이메일 <span class="star">★</span></label>
-            <input type="email" id="company_email" name="company_email"
-              maxlength="50" placeholder="company@example.com">
-            <span class="msg" id="msg_company_email"></span>
-          </div>
-
-          <div class="section-divider">회사 주소</div>
-
-          <div class="form-group">
-            <label for="company_zipcode">우편번호 <span class="star">★</span></label>
-            <div class="input-row">
-              <input type="text" id="company_zipcode" name="company_zipcode"
-                maxlength="5" placeholder="우편번호" readonly>
-              <button type="button" class="btn-side btn-gray"
-                onclick="execDaumPostcode('company')">우편번호 찾기</button>
-            </div>
-            <span class="msg" id="msg_company_zipcode"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="company_addr1">기본 주소 <span class="star">★</span></label>
-            <input type="text" id="company_addr1" name="company_addr1"
-              maxlength="100" placeholder="기본주소" readonly>
-            <span class="msg" id="msg_company_addr1"></span>
-          </div>
-
-          <div class="form-group">
-            <label for="company_addr2">나머지 주소</label>
-            <input type="text" id="company_addr2" name="company_addr2"
-              maxlength="50" placeholder="나머지 주소를 입력하세요">
-          </div>
-
-          <div class="form-group">
-            <label for="industry">업종</label>
-            <select id="industry" name="industry">
-              <option value="" disabled selected>선택하세요</option>
-              <option>IT·소프트웨어</option>
-              <option>제조·생산</option>
-              <option>유통·물류</option>
-              <option>금융·보험</option>
-              <option>교육</option>
-              <option>의료·제약</option>
-              <option>건설·부동산</option>
-              <option>미디어·광고</option>
-              <option>서비스</option>
-              <option>기타</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="company_size">기업 규모</label>
-            <select id="company_size" name="company_size">
-              <option value="" disabled selected>선택하세요</option>
-              <option>스타트업 (10인 미만)</option>
-              <option>중소기업 (10~300인)</option>
-              <option>중견기업 (300~1000인)</option>
-              <option>대기업 (1000인 이상)</option>
-            </select>
-          </div>
-        </div><!-- /company-fields -->
-
-        <!-- ══ 약관 동의 ══ -->
-        <div class="section-divider">약관 동의</div>
-        <div class="terms-box">
-          <div class="terms-all">
-            <input type="checkbox" id="terms_all">
-            <label for="terms_all">전체 동의</label>
-          </div>
-          <div class="terms-item">
-            <label>
-              <input type="checkbox" class="terms-single" id="terms1" name="terms1">
-              [필수] 서비스 이용약관 동의
-            </label>
-            <a href="#" onclick="alert('이용약관 내용')">보기</a>
-          </div>
-          <div class="terms-item">
-            <label>
-              <input type="checkbox" class="terms-single" id="terms2" name="terms2">
-              [필수] 개인정보 처리방침 동의
-            </label>
-            <a href="#" onclick="alert('개인정보처리방침 내용')">보기</a>
-          </div>
-          <div class="terms-item">
-            <label>
-              <input type="checkbox" class="terms-single" id="terms3" name="terms3">
-              [선택] 마케팅 정보 수신 동의
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-register">회원가입</button>
-      </form>
-
-      <div class="login-link">
-        이미 계정이 있으신가요?
-        <a href="${pageContext.request.contextPath}/main/loginForm.do">로그인</a>
-      </div>
     </div>
-  </div>
-</div>
 
-<!-- 우편번호 팝업 레이어 (구형 방식 호환) -->
-<div id="layer" style="display:none;position:fixed;overflow:hidden;z-index:999;"></div>
+    <jsp:include page="/WEB-INF/views/common/footer.jsp"/>
 
+    <script>
+    $(function() {
+        let checkId = 0;
+     // 기존의 이 부분을 찾으세요 (대략 110행 근처)
+        $('#id_check').click(function() {
+            const userId = $('#user_id').val().trim();
+            if (userId === '') { alert('아이디를 입력하세요'); return; }
+
+            $.ajax({
+                url: '${pageContext.request.contextPath}/member/checkId.do',
+                type: 'post',
+                // --- 여기서부터 수정 시작 ---
+                data: {id: userId}, // 서버가 "id"로 받으므로 user_id를 id로 변경
+                dataType: 'json',
+                success: function(param) {
+                    // 결과값이 "notFound"이므로 idNotFound를 notFound로 변경
+                    if (param.result === 'notFound') { 
+                        checkId = 1;
+                        $('#message_id').css('color', '#2563eb').text('사용 가능한 아이디입니다.');
+                    } else if (param.result === 'duplicated') {
+                        checkId = 0;
+                        $('#message_id').css('color', '#ef4444').text('이미 사용 중인 아이디입니다.');
+                    }
+                },
+                // --- 여기까지 수정 완료 ---
+                error: function() {
+                    alert('네트워크 오류가 발생했습니다.');
+                }
+            });
+        });
+        /** 1. 직무/지역 카테고리 동적 제어 **/
+        // 직무 필터링
+        $('#mainJobCategory').change(function() {
+            const selectedSort = $(this).val();
+            $('#subJobCategory').val('').find('option').each(function() {
+                if ($(this).val() === '' || $(this).data('sort') == selectedSort) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        });
+
+        // 지역 필터링
+        $('#mainRegionCategory').change(function() {
+            const selectedSort = $(this).val();
+            $('#subRegionCategory').val('').find('option').each(function() {
+                if ($(this).val() === '' || $(this).data('sort') == selectedSort) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+        });
+
+        /** 2. 비밀번호 일치 실시간 체크 **/
+        $('#user_pw, #user_pw_confirm').on('input', function() {
+            const pw = $('#user_pw').val();
+            const confirm = $('#user_pw_confirm').val();
+            if(confirm === "") { $('#message_pw').text(''); }
+            else if(pw === confirm) { $('#message_pw').css('color', '#2563eb').text('비밀번호가 일치합니다.'); }
+            else { $('#message_pw').css('color', '#ef4444').text('비밀번호가 일치하지 않습니다.'); }
+        });
+
+        /** 3. 아이디 중복 확인 **/
+        $('#id_check').click(function() {
+            const userId = $('#user_id').val().trim();
+            if (userId === '') { alert('아이디를 입력하세요'); return; }
+
+            $.ajax({
+                url: '${pageContext.request.contextPath}/member/checkId.do',
+                type: 'post',
+                data: {user_id: userId},
+                dataType: 'json',
+                success: function(param) {
+                    if (param.result === 'idNotFound') {
+                        checkId = 1;
+                        $('#message_id').css('color', '#2563eb').text('사용 가능한 아이디입니다.');
+                    } else {
+                        checkId = 0;
+                        $('#message_id').css('color', '#ef4444').text('이미 사용 중인 아이디입니다.');
+                    }
+                }
+            });
+        });
+
+        $('#user_id').on('input', function() { checkId = 0; $('#message_id').text(''); });
+
+        /** 4. 최종 유효성 검사 **/
+        $('#registerForm').submit(function() {
+            if (checkId === 0) { alert('아이디 중복 확인을 해주세요'); return false; }
+            if ($('#user_pw').val() !== $('#user_pw_confirm').val()) { alert('비밀번호가 일치하지 않습니다'); return false; }
+            if ($('#user_name').val().trim() === '') { alert('이름을 입력하세요'); return false; }
+            if ($('#user_birth').val().trim().length !== 8) { alert('생년월일 8자리를 입력하세요'); return false; }
+            if ($('#mainJobCategory').val() === '' || $('#subJobCategory').val() === '') { alert('직무를 선택해주세요'); return false; }
+            if ($('#mainRegionCategory').val() === '' || $('#subRegionCategory').val() === '') { alert('지역을 선택해주세요'); return false; }
+            return true;
+        });
+    });
+
+    function execDaumPostcode() {
+        new daum.Postcode({
+            oncomplete: function(data) {
+                var addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+                document.getElementById('zipcode').value = data.zonecode;
+                document.getElementById("address1").value = addr;
+                document.getElementById("address2").focus();
+            }
+        }).open();
+    }
+    </script>
 </body>
 </html>
