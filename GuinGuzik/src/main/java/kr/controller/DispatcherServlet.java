@@ -116,7 +116,7 @@ public class DispatcherServlet extends HttpServlet {
 			System.out.println("---------------------------------------------------");
 			return;
 		}
-
+		
 		// ── 일반 forward
 		String path = (view_path == null ? "" : view_path) + view;
 		RequestDispatcher dispatcher = request.getRequestDispatcher(path);

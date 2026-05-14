@@ -45,7 +45,7 @@
     </li>
     <li>
       <a href="#">
-        <i class="bi bi-star-fill"></i> 구직자 검색
+        <i class="bi bi-star-fill"></i> 회원정보수정
       </a>
     </li>
     <li>
