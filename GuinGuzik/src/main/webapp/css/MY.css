@@ -448,7 +448,7 @@ body{
 }
 
 /* 제목 */
-body h2{
+#registerFormTitle{
 	text-align:center;
 	font-size:34px;
 	font-weight:800;
@@ -650,4 +650,160 @@ body h2{
 	#registerForm input[type="button"][value="돌아가기"]{
 		width:100%;
 	}
+}
+/* =========================
+   공고 상세
+========================= */
+
+.job-detail-container{
+	width:1200px;
+	margin:40px auto;
+	display:flex;
+	gap:24px;
+	align-items:flex-start;
+}
+
+.job-left{
+	flex:2;
+}
+
+.job-right{
+	width:340px;
+	flex-shrink:0;
+}
+
+.job-top-card,
+.job-section,
+.company-card{
+	background:#fff;
+	border-radius:18px;
+	box-shadow:0 4px 14px rgba(0,0,0,0.08);
+	margin-bottom:20px;
+	overflow:hidden;
+}
+
+.job-top-card{
+	padding:32px;
+}
+
+.job-state{
+	display:inline-block;
+	background:#dcfce7;
+	color:#166534;
+	padding:6px 14px;
+	border-radius:30px;
+	font-size:13px;
+	font-weight:700;
+	margin-bottom:18px;
+}
+
+.job-title{
+	font-size:38px;
+	font-weight:800;
+	color:#111827;
+	margin-bottom:14px;
+}
+
+.job-company{
+	font-size:16px;
+	color:#666;
+	margin-bottom:20px;
+}
+
+.job-salary{
+	font-size:34px;
+	font-weight:800;
+	color:#2563eb;
+}
+
+.section-header{
+	padding:18px 24px;
+	font-size:18px;
+	font-weight:700;
+	border-bottom:1px solid #eee;
+	background:#fafafa;
+}
+
+.section-body{
+	padding:24px;
+}
+
+.job-info-item{
+	margin-bottom:24px;
+}
+
+.job-info-item:last-child{
+	margin-bottom:0;
+}
+
+.job-info-label{
+	font-size:14px;
+	color:#888;
+	margin-bottom:8px;
+}
+
+.job-info-value{
+	font-size:18px;
+	font-weight:700;
+	color:#222;
+}
+
+.content-box{
+	line-height:1.9;
+	font-size:15px;
+	color:#333;
+	white-space:pre-line;
+}
+
+.job-btn-area{
+	display:flex;
+	gap:12px;
+	margin-top:20px;
+}
+
+.apply-btn{
+	flex:1;
+	height:54px;
+	border:none;
+	border-radius:12px;
+	background:#2563eb;
+	color:#fff;
+	font-size:16px;
+	font-weight:700;
+}
+
+.sub-btn{
+	width:120px;
+	height:54px;
+	border:1px solid #2563eb;
+	border-radius:12px;
+	background:#fff;
+	color:#2563eb;
+	font-weight:700;
+}
+
+.company-body{
+	padding:24px;
+}
+
+.company-row{
+	display:flex;
+	justify-content:space-between;
+	padding:14px 0;
+	border-bottom:1px solid #f1f1f1;
+	font-size:15px;
+	color:#444;
+}
+
+.company-row span{
+	font-weight:700;
+	color:#111;
+}
+
+.company-desc{
+	margin-top:20px;
+	line-height:1.8;
+	font-size:14px;
+	color:#555;
+	white-space:pre-line;
 }

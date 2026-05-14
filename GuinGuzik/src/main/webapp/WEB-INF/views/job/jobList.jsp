@@ -106,7 +106,7 @@ type="text/css">
 
         <c:forEach var="job" items="${list}">
 
-            <a href="${pageContext.request.contextPath }/jobDetail.do?post_num=${job.post_num}"
+            <a href="${pageContext.request.contextPath }/job/jobDetail.do?post_num=${job.post_num}"
             class="main-job-link">
             <div class="main-job-card">
 

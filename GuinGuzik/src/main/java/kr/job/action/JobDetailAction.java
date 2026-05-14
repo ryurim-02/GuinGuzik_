@@ -19,7 +19,7 @@ public class JobDetailAction implements Action{
 
         request.setAttribute("job", job);
 		
-		return  "/WEB-INF/views/job/jobDetail.jsp";
+		return  "job/jobDetail.jsp";
 	}
 
 }

@@ -257,7 +257,20 @@ public class JobDAO {
 		
 		try {
 			conn = DBUtil.getConnection();
-			sql = "SELECT * FROM job_post JOIN company_profile USING (company_num) WHERE post_num = ?";
+			sql = """
+					SELECT jp.*, company_name, biz_reg_no, ceo_name,
+					rep_name, emp_count, founded_date, net_profit,
+					sales_profit, company_zipcode, company_addr1, company_desc,
+					jc.job_name, jc.job_details_name, rc.region_name, rc.region_details_name 
+					FROM job_post jp
+					JOIN company_profile cp
+					ON jp.company_num = cp.company_num
+					JOIN job_category jc 
+					ON jp.job_num = jc.job_num
+					JOIN region_category rc
+					ON jp.region_num = rc.region_num
+					WHERE post_num = ?
+					""";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, post_num);
 			
@@ -282,7 +295,6 @@ public class JobDAO {
 				job.setRep_name(rs.getString("rep_name"));
 				job.setCompany_zipcode(rs.getString("company_zipcode"));
 				job.setCompany_addr1(rs.getString("company_addr1"));
-				job.setCompany_addr2(rs.getString("company_addr2"));
 				job.setCompany_desc(rs.getString("company_desc"));
 				job.setCompany_name(rs.getString("company_name"));
 				job.setPost_num(rs.getLong("post_num"));

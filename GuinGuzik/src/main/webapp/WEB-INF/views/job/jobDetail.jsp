@@ -1,133 +1,256 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>공고 상세</title>
+
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath }/css/MY.css"
+	type="text/css">
 </head>
 
 <body>
 
-<h2>공고 상세정보</h2>
+<div class="page-main">
 
-<hr>
+	<jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
-<h3>공고 정보</h3>
+	<div class="main-content">
 
-<p>
-	<b>공고번호 :</b>
-	${job.post_num}
-</p>
+		<div class="job-detail-container">
 
-<p>
-	<b>공고 제목 :</b>
-	${job.post_title}
-</p>
+	<!-- 좌측 -->
+	<div class="job-left">
 
-<p>
-	<b>회사명 :</b>
-	${job.company_name}
-</p>
+		<div class="job-top-card">
 
-<p>
-	<b>직무 :</b>
-	${job.job_name}
-	${job.job_details_name}
-</p>
+			<div class="job-state">
+				게시중
+			</div>
 
-<p>
-	<b>지역 :</b>
-	${job.region_name}
-	${job.region_details_name}
-</p>
+			<h1 class="job-title">
+				${job.post_title}
+			</h1>
 
-<p>
-	<b>급여 :</b>
-	${job.post_salary}원
-</p>
+			<div class="job-company">
+				${job.company_name}
+			</div>
 
-<p>
-	<b>고용형태 :</b>
-	${job.contract}
-</p>
+			<div class="job-salary">
+				연봉<fmt:formatNumber value="${job.post_salary}"/>원
+			</div>
 
-<p>
-	<b>근무시간 :</b>
-	${job.work_start_time}시 ~
-	${job.work_end_time}시
-</p>
+		</div>
 
-<p>
-	<b>모집기간 :</b>
-	${job.start_date}
-	~
-	${job.end_date}
-</p>
 
-<p>
-	<b>복리후생 :</b>
-	${job.benefit}
-</p>
 
-<p>
-	<b>공고 내용 :</b>
-</p>
+		<div class="job-section">
 
-<div>
-	${job.post_content}
+			<div class="section-header">
+				📌 기본 정보
+			</div>
+
+			<div class="section-body">
+
+				<div class="job-info-item">
+					<div class="job-info-label">직무</div>
+
+					<div class="job-info-value">
+						${job.job_name}
+						${job.job_details_name}
+					</div>
+				</div>
+
+				<div class="job-info-item">
+					<div class="job-info-label">지역</div>
+
+					<div class="job-info-value">
+						${job.region_name}
+						${job.region_details_name}
+					</div>
+				</div>
+
+				<div class="job-info-item">
+					<div class="job-info-label">고용형태</div>
+
+					<c:choose>
+
+					<c:when test="${job.contract == 'FULLTIME'}">
+						<b>정규직</b>
+					</c:when>
+
+					<c:when test="${job.contract == 'PARTTIME'}">
+						<b>아르바이트</b>
+					</c:when>
+
+					<c:when test="${job.contract == 'CONTRACT'}">
+						<b>계약직</b>
+					</c:when>
+
+					<c:otherwise>
+						<b>기타</b>
+					</c:otherwise>
+
+					</c:choose>
+				</div>
+
+				<div class="job-info-item">
+					<div class="job-info-label">근무시간</div>
+
+					<div class="job-info-value">
+						${job.work_start_time}시 ~
+						${job.work_end_time}시
+					</div>
+				</div>
+
+				<div class="job-info-item">
+					<div class="job-info-label">모집기간</div>
+
+					<div class="job-info-value">
+						${job.start_date}
+						~
+						${job.end_date}
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+		<div class="job-section">
+
+			<div class="section-header">
+				📝 상세 내용
+			</div>
+
+			<div class="section-body">
+
+				<div class="content-box">
+					${job.post_content}
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+		<div class="job-section">
+
+			<div class="section-header">
+				🎁 복리후생
+			</div>
+
+			<div class="section-body">
+
+				<div class="content-box">
+					${job.benefit}
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+		<div class="job-btn-area">
+
+			<button type="button" class="apply-btn">
+				지원하기
+			</button>
+
+			<button type="button" class="sub-btn">
+				관심공고
+			</button>
+
+			<button type="button"
+				class="sub-btn"
+				onclick="location.href='${pageContext.request.contextPath}/company/jobList.do'">
+
+				목록
+			</button>
+
+		</div>
+
+	</div>
+
+
+
+
+
+	<!-- 우측 -->
+	<div class="job-right">
+
+		<div class="company-card">
+
+			<div class="section-header">
+				🏢 기업 정보
+			</div>
+
+			<div class="company-body">
+
+				<div class="company-row">
+					대표자
+					<span>${job.ceo_name}</span>
+				</div>
+
+				<div class="company-row">
+					담당자
+					<span>${job.rep_name}</span>
+				</div>
+
+				<div class="company-row">
+					직원 수
+					<span>${job.emp_count}명</span>
+				</div>
+
+				<div class="company-row">
+					설립일
+					<span>${job.founded_Date}</span>
+				</div>
+
+				<div class="company-row">
+					우편번호
+					<span>${job.company_zipcode}</span>
+				</div>
+
+				<div class="company-row">
+					주소
+					<span>
+						${job.company_addr1}
+						${job.company_addr2}
+					</span>
+				</div>
+
+				<div class="company-desc">
+					${job.company_desc}
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
 </div>
 
-<hr>
+	</div>
 
-<h3>기업 정보</h3>
+	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
 
-<p>
-	<b>대표자 :</b>
-	${job.ceo_name}
-</p>
-
-<p>
-	<b>담당자 :</b>
-	${job.rep_name}
-</p>
-
-<p>
-	<b>직원 수 :</b>
-	${job.emp_count}명
-</p>
-
-<p>
-	<b>설립일 :</b>
-	${job.founded_Date}
-</p>
-
-<p>
-	<b>우편번호 :</b>
-	${job.company_zipcode}
-</p>
-
-<p>
-	<b>주소 :</b>
-	${job.company_addr1}
-	${job.company_addr2}
-</p>
-
-<p>
-	<b>회사 설명 :</b>
-</p>
-
-<div>
-	${job.company_desc}
 </div>
-
-<hr>
-
-<button type="button"
-onclick="location.href='${pageContext.request.contextPath}/company/jobList.do'">
-목록
-</button>
 
 </body>
 </html>
