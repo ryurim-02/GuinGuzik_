@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,16 +8,13 @@
 <title>잡아따 - 이력서 관리</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/MB.css" type="text/css">
-
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/MB.css?v=2.0" type="text/css">
 </head>
 <body>
 
   <jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
   <div class="wrap">
-
-    <!-- 사이드바 -->
     <aside class="jb-sidebar">
       <div class="jb-profile">
         <div class="jb-avatar"><i class="bi bi-person-fill"></i></div>
@@ -35,91 +33,73 @@
       </ul>
     </aside>
 
-    <!-- 메인 -->
     <main class="jb-main">
-      <div class="main-header">
-        <div class="main-title">
-          <i class="bi bi-file-earmark-person" style="color:#2c5fff;"></i>
-          이력서 관리
-        </div>
-        <button class="btn-write"
-          onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do'">
-          <i class="bi bi-plus-lg"></i> 새 이력서 작성
-        </button>
-      </div>
-
-      <c:choose>
-        <c:when test="${not empty resumeList}">
-          <c:forEach var="resume" items="${resumeList}">
-            <div class="resume-card">
-              <div class="resume-info">
-                <div class="resume-title-text"
-                  onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do?resume_num=${resume.resume_num}'">
-                  ${resume.resume_title}
-                </div>
-                <div class="resume-meta">
-                  <span><i class="bi bi-calendar3"></i>
-                    작성일 :
-                    <fmt:formatDate value="${resume.created_at}" pattern="yyyy.MM.dd"
-                      xmlns:fmt="http://java.sun.com/jsp/jstl/fmt"/>
-                  </span>
-                  <c:choose>
-                    <c:when test="${resume.is_public == 'Y'}">
-                      <span class="badge-public">★ 공개</span>
-                    </c:when>
-                    <c:otherwise>
-                      <span class="badge-private">비공개</span>
-                    </c:otherwise>
-                  </c:choose>
-                </div>
-              </div>
-              <div class="resume-btns">
-                <button class="btn-edit"
-                  onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do?resume_num=${resume.resume_num}'">
-                  수정
-                </button>
-                <button class="btn-del"
-                  onclick="deleteResume(${resume.resume_num})">
-                  삭제
-                </button>
-              </div>
-            </div>
-          </c:forEach>
-        </c:when>
-        <c:otherwise>
-          <div class="empty-state">
-            <div class="empty-icon">📄</div>
-            <p>등록된 이력서가 없습니다.<br>새 이력서를 작성해보세요!</p>
-            <button class="btn-write" style="margin: 0 auto;"
-              onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do'">
-              <i class="bi bi-plus-lg"></i> 이력서 작성하기
-            </button>
-          </div>
-        </c:otherwise>
-      </c:choose>
-    </main>
-
+  <div class="main-header">
+    <div class="main-title">
+      <i class="bi bi-file-earmark-person" style="color:#2c5fff;"></i>
+      이력서 관리
+    </div>
+    <button class="btn-write" onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do'">
+      <i class="bi bi-plus-lg"></i> 새 이력서 작성
+    </button>
   </div>
 
-  <footer class="jb-footer">
-    <div>
-      <div class="f-logo">잡아따</div>
-      <div class="f-sub">구직자와 기업을 연결하는 채용 플랫폼</div>
-    </div>
-    <div class="f-links"> 
-      <a href="#">이용약관</a>
-      <a href="#">개인정보처리방침</a>
-      <a href="#">고객센터</a>
-    </div>
-    <div>© 2026 잡아따(JobAdda). All Rights Reserved.</div>
-  </footer>
+  <c:choose>
+    <c:when test="${not empty resumeList}">
+      <div class="resume-grid">
+        <c:forEach var="resume" items="${resumeList}">
+          <div class="resume-item-card">
+            <div class="card-top">
+              <c:choose>
+                <c:when test="${resume.is_public == 'Y'}">
+                  <span class="badge-public"><i class="bi bi-eye-fill"></i> 공개 중</span>
+                </c:when>
+                <c:otherwise>
+                  <span class="badge-private"><i class="bi bi-eye-slash"></i> 비공개</span>
+                </c:otherwise>
+              </c:choose>
+            </div>
 
+            <div class="card-body" onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do?resume_num=${resume.resume_num}'">
+              <div class="resume-card-title">${resume.resume_title}</div>
+              <div class="resume-card-date">
+                <i class="bi bi-clock-history"></i> 수정일: 
+                <fmt:formatDate value="${resume.created_at}" pattern="yyyy.MM.dd"/>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button class="btn-card-edit" onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do?resume_num=${resume.resume_num}'">
+                수정
+              </button>
+              <button class="btn-card-del" onclick="deleteResume(${resume.resume_num})">
+                삭제
+              </button>
+            </div>
+          </div>
+        </c:forEach>
+      </div>
+    </c:when>
+    <c:otherwise>
+      <div class="empty-state">
+        <div class="empty-icon">📄</div>
+        <p>등록된 이력서가 없습니다.<br>새 이력서를 작성해보세요!</p>
+        <button class="btn-write" style="margin: 0 auto;" onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do'">
+          이력서 작성하기
+        </button>
+      </div>
+    </c:otherwise>
+  </c:choose>
+</main>
+  </div>
+  
+  <jsp:include page="/WEB-INF/views/common/footer.jsp"/>
+  
   <script>
-  function deleteResume(resume_num) {
-    if (!confirm('이력서를 삭제하면 복구할 수 없습니다.\n삭제하시겠습니까?')) return;
-    location.href = '${pageContext.request.contextPath}/resume/resumeDelete.do?resume_num=' + resume_num;
-  }
+    function deleteResume(resume_num) {
+      if (!confirm('이력서를 삭제하면 복구할 수 없습니다.\n삭제하시겠습니까?')) return;
+      location.href = '${pageContext.request.contextPath}/resume/resumeDelete.do?resume_num=' + resume_num;
+    }
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

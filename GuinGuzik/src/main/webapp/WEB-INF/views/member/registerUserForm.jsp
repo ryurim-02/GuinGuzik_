@@ -37,12 +37,12 @@
 
                 <div class="form-group">
                     <label for="user_pw">비밀번호 <span class="star">★</span></label>
-                    <input type="password" id="user_pw" name="user_pw" placeholder="8~20자, 대문자·숫자·특수문자 포함 권장">
+                    <input type="password" id="user_passwd" name="user_passwd" placeholder="8~20자, 대문자·숫자·특수문자 포함 권장">
                 </div>
 
                 <div class="form-group">
                     <label for="user_pw_confirm">비밀번호 확인 <span class="star">★</span></label>
-                    <input type="password" id="user_pw_confirm" placeholder="비밀번호를 다시 입력하세요">
+                    <input type="password" id="user_passwd_confirm" placeholder="비밀번호를 다시 입력하세요">
                     <div id="message_pw" style="font-size:12px; margin-top:5px;"></div>
                 </div>
 
@@ -59,8 +59,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="user_birth">생년월일 <span class="star">★</span></label>
-                    <input type="text" id="user_birth" name="user_birth" placeholder="YYYYMMDD (예: 19990101)" maxlength="8">
+                    <label for="user_birth_dt">생년월일 <span class="star">★</span></label>
+                    <input type="text" id="user_birth_dt" name="user_birth_dt" placeholder="YYYYMMDD (예: 19990101)" maxlength="8">
                 </div>
 
                 <div class="form-group">
@@ -74,8 +74,8 @@
                         <input type="text" id="zipcode" name="user_zipcode" readonly placeholder="우편번호">
                         <button type="button" class="btn-side" onclick="execDaumPostcode()">우편번호 찾기</button>
                     </div>
-                    <input type="text" id="address1" name="user_addr1" readonly placeholder="기본주소" style="margin-bottom:8px;">
-                    <input type="text" id="address2" name="user_addr2" placeholder="나머지 주소를 입력하세요">
+                    <input type="text" id="user_addr1" name="user_addr1" readonly placeholder="기본주소" style="margin-bottom:8px;">
+                    <input type="text" id="user_addr2" name="user_addr2" placeholder="나머지 주소를 입력하세요">
                 </div>
 
                 <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 30px 0;">

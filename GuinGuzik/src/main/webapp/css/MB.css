@@ -1,92 +1,294 @@
-/* MB.css */
 @charset "UTF-8";
 
+/* --- 공통 레이아웃 --- */
 body {
-    background-color: #f8fafc !important;
-    font-family: 'Pretendard', sans-serif;
-    color: #1e293b;
+    background-color: #f8fafc;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     margin: 0;
+    padding: 0;
 }
 
-.register-container {
-    max-width: 500px; /* 좀 더 컴팩트하게 조정 */
-    margin: 80px auto;
+.wrap {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    gap: 30px;
     padding: 0 20px;
 }
 
-.register-card {
-    background: #ffffff;
-    border-radius: 24px;
-    padding: 40px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-}
-
-.register-title {
-    font-size: 28px;
-    font-weight: 800;
-    text-align: center;
-    margin-bottom: 40px;
-    color: #111;
-}
-
-.form-group { margin-bottom: 24px; }
-.form-group label {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #475569;
-}
-
-input[type="text"], 
-input[type="password"], 
-input[type="email"] {
-    width: 100%;
-    height: 54px;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 0 18px;
-    font-size: 15px;
-    transition: all 0.2s;
-}
-
-input:focus {
-    outline: none;
-    border-color: #2563eb;
+/* --- 사이드바 디자인 --- */
+.jb-sidebar {
+    width: 260px;
     background: #fff;
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    border-radius: 20px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    height: fit-content;
 }
 
-.input-flex { display: flex; gap: 10px; }
+.jb-profile {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
 
-.btn-side {
-    height: 54px;
-    padding: 0 20px;
-    background: #f1f5f9;
-    border: none;
-    border-radius: 14px;
-    font-weight: 700;
+.jb-avatar {
+    width: 70px;
+    height: 70px;
+    background: #e2e8f0;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: #64748b;
+}
+
+.jb-name { font-weight: 700; font-size: 18px; color: #1e293b; }
+.jb-role { font-size: 13px; color: #94a3b8; margin-top: 5px; }
+
+.jb-menu { list-style: none; padding: 0; margin: 0; }
+.jb-menu li { margin-bottom: 8px; }
+.jb-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
     color: #475569;
-    cursor: pointer;
-    white-space: nowrap;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: 0.2s;
+    font-weight: 500;
 }
 
-.btn-side:hover { background: #e2e8f0; }
+.jb-menu li.active a, .jb-menu li a:hover {
+    background: #f0f4ff;
+    color: #2c5fff;
+}
 
-.btn-register {
-    width: 100%;
-    height: 60px;
-    background: #2563eb;
+.jb-menu li a i { margin-right: 12px; font-size: 18px; }
+
+/* --- 이력서 관리 메인 영역 --- */
+.jb-main { flex: 1; }
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.main-title { font-size: 24px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 10px; }
+
+.btn-write {
+    background: #2c5fff;
     color: #fff;
     border: none;
-    border-radius: 14px;
-    font-size: 18px;
-    font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
     cursor: pointer;
-    margin-top: 30px;
-    transition: background 0.2s;
+    transition: 0.2s;
 }
 
-.btn-register:hover { background: #1d4ed8; }
+.btn-write:hover { background: #1a4cd8; }
 
+/* --- ★ 이력서 카드 그리드 디자인 (핵심) ★ --- */
+.resume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.resume-item-card {
+    background: #fff;
+    border: 1px solid #eef2ff;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    position: relative;
+}
+
+.resume-item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(44, 95, 255, 0.1);
+    border-color: #2c5fff;
+}
+
+.card-top { margin-bottom: 15px; }
+.badge-public { background: #e0f2fe; color: #0369a1; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.badge-private { background: #f1f5f9; color: #64748b; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+.resume-card-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 10px;
+    cursor: pointer;
+    line-height: 1.4;
+    height: 52px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.resume-card-date { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+
+.card-footer { display: flex; gap: 10px; margin-top: auto; }
+.btn-card-edit, .btn-card-del {
+    flex: 1; padding: 10px; border-radius: 10px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s;
+}
+.btn-card-edit { background: #f1f5f9; color: #475569; }
+.btn-card-del { background: #fff1f2; color: #e11d48; }
+
+/* --- 회원가입 폼 디자인 --- */
+.register-container { display: flex; justify-content: center; padding: 60px 20px; }
+.register-card { background: #fff; width: 100%; max-width: 500px; padding: 40px; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+.register-title { font-size: 28px; font-weight: 800; text-align: center; margin-bottom: 35px; color: #1e293b; }
+
+.form-group { margin-bottom: 25px; }
+.form-group label { display: block; font-weight: 700; margin-bottom: 8px; color: #475569; font-size: 14px; }
 .star { color: #ef4444; }
+
+.form-group input, .form-group select {
+    width: 100%; height: 54px; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 0 18px; font-size: 15px; transition: 0.2s;
+}
+
+.form-group input:focus { border-color: #2c5fff; outline: none; box-shadow: 0 0 0 4px rgba(44, 95, 255, 0.1); }
+
+.input-flex { display: flex; gap: 10px; }
+.btn-side {
+    width: 120px; background: #f1f5f9; color: #1e293b; border: none; border-radius: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+
+.btn-register {
+    width: 100%; height: 58px; background: #2c5fff; color: #fff; border: none; border-radius: 16px; font-size: 17px; font-weight: 700; margin-top: 20px; cursor: pointer;
+}
+
+/* --- 이력서 작성 폼 디자인 --- */
+.resume-form-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+.resume-section {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.resume-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title i {
+    color: #2c5fff;
+}
+
+/* 입력창 공통 스타일 */
+.resume-form-card input[type="text"],
+.resume-form-card textarea {
+    width: 100%;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 15px;
+    transition: 0.2s;
+    background-color: #f8fafc;
+}
+
+.resume-form-card input:focus,
+.resume-form-card textarea:focus {
+    border-color: #2c5fff;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(44, 95, 255, 0.1);
+}
+
+.resume-form-card textarea {
+    height: 300px;
+    resize: none;
+}
+
+/* 라디오 버튼 커스텀 */
+.radio-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.radio-item input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2c5fff;
+}
+
+/* 하단 버튼 영역 */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-submit {
+    flex: 2;
+    height: 58px;
+    background: #2c5fff;
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    background: #1a4cd8;
+    transform: translateY(-2px);
+}
+
+.btn-cancel {
+    flex: 1;
+    height: 58px;
+    background: #f1f5f9;
+    color: #475569;
+    border: none;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- 공통 푸터 --- */
+.jb-footer {
+    background: #fff; border-top: 1px solid #f1f5f9; padding: 40px 20px; margin-top: 60px; text-align: center; color: #94a3b8; font-size: 14px;
+}
+.f-logo { font-size: 20px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+.f-links { margin: 15px 0; }
+.f-links a { color: #64748b; text-decoration: none; margin: 0 10px; }
