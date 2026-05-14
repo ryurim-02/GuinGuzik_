@@ -183,7 +183,7 @@
 			</div>
 		
 			<button type="button" class="login-submit-btn" id="checkCompanyPwBtn">
-				비밀번호 찾기
+				비밀번호 재설정
 			</button>
 			
 			<div class="password-reset-box" id="companyPwResetBox">
@@ -209,7 +209,7 @@
 
 		<div class="find-bottom-menu">
 			<a href="${pageContext.request.contextPath}/member/loginForm.do">로그인으로 돌아가기</a>
-			<a href="${pageContext.request.contextPath}/member/registerUserForm.do">회원가입</a>
+			<a href="${pageContext.request.contextPath}/member/registerUserForm.do" id="findJoinLink">회원가입</a>
 		</div>
 
 	</div>
@@ -235,6 +235,14 @@
 
 			const targetForm = document.getElementById(selectedMember + '-' + selectedType + '-form');
 			targetForm.classList.add('active');
+			
+			const joinLink = document.getElementById('findJoinLink');
+
+			if(selectedMember === 'company') {
+				joinLink.href = '${pageContext.request.contextPath}/company/companyRegisterForm.do';
+			}else{
+				joinLink.href = '${pageContext.request.contextPath}/member/registerUserForm.do';
+			}
 		}
 
 		mainTabs.forEach(function(tab) {

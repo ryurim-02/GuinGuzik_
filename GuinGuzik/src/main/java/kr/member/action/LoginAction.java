@@ -23,16 +23,27 @@ public class LoginAction implements Action {
 
 		MemberVO member = dao.checkMember(id);
 
-		if (member == null) {
-			request.setAttribute("login_error", "아이디 또는 비밀번호가 올바르지 않습니다.");
+		// 아이디 존재 여부 확인
+		if (member == null || member.getUser_id() == null) {
+			request.setAttribute("login_error", "존재하지 않는 아이디입니다.");
 			return "member/login.jsp";
 		}
 
+		// 비밀번호 NULL 방어
+		if (member.getUser_passwd() == null ||
+				member.getUser_passwd().trim().equals("")) {
+
+			request.setAttribute("login_error", "존재하지 않는 아이디입니다.");
+			return "member/login.jsp";
+		}
+
+		// 탈퇴 회원 체크
 		if (member.getUser_auth() == 0) {
 			request.setAttribute("login_error", "탈퇴한 회원입니다.");
 			return "member/login.jsp";
 		}
 
+		// 비밀번호 체크
 		if (!BCrypt.checkpw(passwd, member.getUser_passwd())) {
 			request.setAttribute("login_error", "아이디 또는 비밀번호가 올바르지 않습니다.");
 			return "member/login.jsp";
