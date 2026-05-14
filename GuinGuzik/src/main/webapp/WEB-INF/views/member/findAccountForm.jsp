@@ -182,9 +182,29 @@
 				       placeholder="사업자등록번호를 입력하세요.">
 			</div>
 		
-			<button type="submit" class="login-submit-btn">
+			<button type="button" class="login-submit-btn" id="checkCompanyPwBtn">
 				비밀번호 찾기
 			</button>
+			
+			<div class="password-reset-box" id="companyPwResetBox">
+			
+				<div class="login-form-group">
+					<label for="company_new_pw">새 비밀번호</label>
+					<input type="password" id="company_new_pw" name="newPassword"
+					       placeholder="새 비밀번호를 입력하세요.">
+				</div>
+			
+				<div class="login-form-group">
+					<label for="company_new_pw_check">새 비밀번호 확인</label>
+					<input type="password" id="company_new_pw_check"
+					       placeholder="새 비밀번호를 한 번 더 입력하세요.">
+				</div>
+			
+				<button type="button" class="login-submit-btn" id="resetCompanyPwBtn">
+					비밀번호 변경
+				</button>
+			
+			</div>
 		</form>
 
 		<div class="find-bottom-menu">
@@ -478,6 +498,103 @@
 				}else {
 
 					alert('일치하는 기업회원 정보가 없습니다.');
+				}
+			})
+			.catch(function() {
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
+		};
+		/* 기업회원 비밀번호 찾기 */
+		const companyPwResetBox = document.getElementById('companyPwResetBox');
+
+		document.getElementById('checkCompanyPwBtn').onclick = function() {
+
+			const id = document.getElementById('company_pw_id').value.trim();
+			const managerName = document.getElementById('company_pw_manager_name').value.trim();
+			const businessNum = document.getElementById('company_pw_biznum').value.trim();
+
+			if(id === '') {
+				alert('아이디를 입력해주세요.');
+				return;
+			}
+
+			if(managerName === '') {
+				alert('담당자명을 입력해주세요.');
+				return;
+			}
+
+			if(businessNum === '') {
+				alert('사업자등록번호를 입력해주세요.');
+				return;
+			}
+
+			fetch('${pageContext.request.contextPath}/member/checkCompanyForPw.do', {
+				method : 'POST',
+				headers : {
+					'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body : 'id=' + encodeURIComponent(id)
+				     + '&managerName=' + encodeURIComponent(managerName)
+				     + '&businessNum=' + encodeURIComponent(businessNum)
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(param) {
+				if(param.result === 'success') {
+					alert('기업회원 정보가 확인되었습니다.');
+					companyPwResetBox.style.display = 'block';
+				}else if(param.result === 'empty') {
+					alert('아이디, 담당자명, 사업자등록번호를 모두 입력해주세요.');
+					companyPwResetBox.style.display = 'none';
+				}else {
+					alert('일치하는 기업회원 정보가 없습니다.');
+					companyPwResetBox.style.display = 'none';
+				}
+			})
+			.catch(function() {
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
+		};
+
+		document.getElementById('resetCompanyPwBtn').onclick = function() {
+
+			const pw = document.getElementById('company_new_pw').value.trim();
+			const pwCheck = document.getElementById('company_new_pw_check').value.trim();
+
+			if(pw === '') {
+				alert('새 비밀번호를 입력해주세요.');
+				return;
+			}
+
+			if(pwCheck === '') {
+				alert('새 비밀번호 확인을 입력해주세요.');
+				return;
+			}
+
+			if(pw !== pwCheck) {
+				alert('비밀번호가 일치하지 않습니다.');
+				return;
+			}
+
+			fetch('${pageContext.request.contextPath}/member/resetCompanyPassword.do', {
+				method : 'POST',
+				headers : {
+					'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body : 'newPassword=' + encodeURIComponent(pw)
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(param) {
+				if(param.result === 'success') {
+					alert('비밀번호가 변경되었습니다. 다시 로그인해주세요.');
+					location.href = '${pageContext.request.contextPath}/member/loginForm.do';
+				}else if(param.result === 'notVerified') {
+					alert('기업회원 정보를 먼저 확인해주세요.');
+				}else {
+					alert('비밀번호 변경에 실패했습니다.');
 				}
 			})
 			.catch(function() {

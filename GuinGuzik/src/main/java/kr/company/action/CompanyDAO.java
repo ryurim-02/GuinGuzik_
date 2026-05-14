@@ -3,6 +3,7 @@ package kr.company.action;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import org.mindrot.jbcrypt.BCrypt;
 
 import kr.util.DBUtil;
 
@@ -283,5 +284,62 @@ public class CompanyDAO {
 		}
 
 		return companyId;
+	}
+	// 기업회원 비밀번호 찾기 정보 확인
+	public boolean checkCompanyForPw(String companyId, String managerName, String businessNum) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		boolean result = false;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String sql = """
+					SELECT company_id
+					FROM company_profile
+					WHERE company_id = ?
+					AND rep_name = ?
+					AND biz_reg_no = ?
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, companyId);
+			pstmt.setString(2, managerName);
+			pstmt.setString(3, businessNum);
+
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				result = true;
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return result;
+	}
+
+	// 기업회원 비밀번호 변경
+	public void updateCompanyPassword(String companyId, String password) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
+
+			String sql = "UPDATE company_profile SET COMPANY_PASSWD=? WHERE COMPANY_ID=?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, hashedPassword);
+			pstmt.setString(2, companyId);
+
+			pstmt.executeUpdate();
+
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
 	}
 }
