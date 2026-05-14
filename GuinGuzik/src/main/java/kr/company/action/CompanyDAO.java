@@ -249,4 +249,39 @@ public class CompanyDAO {
 			DBUtil.executeClose(null, pstmt,  conn);
 		}
 	}
+	// ══════════════════════════════════════════
+	// 담당자명 + 사업자등록번호로 기업 아이디 찾기
+	// ══════════════════════════════════════════
+	public String findCompanyId(String managerName, String businessNum) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String companyId = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String sql = """
+					SELECT company_id
+					FROM company_profile
+					WHERE rep_name = ?
+					AND biz_reg_no = ?
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, managerName);
+			pstmt.setString(2, businessNum);
+
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				companyId = rs.getString("company_id");
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return companyId;
+	}
 }

@@ -148,9 +148,15 @@
 				       placeholder="사업자등록번호를 입력하세요.">
 			</div>
 		
-			<button type="submit" class="login-submit-btn">
+			<button type="button" class="login-submit-btn" id="findCompanyIdBtn">
 				아이디 찾기
 			</button>
+			
+			<div class="find-result-box" id="companyIdResultBox">
+				회원님의 기업 아이디는
+				<strong id="companyIdResultText"></strong>
+				입니다.
+			</div>
 		</form>
 		
 		<!-- 기업회원 비밀번호 찾기 -->
@@ -423,6 +429,55 @@
 					alert('이메일 인증을 먼저 완료해주세요.');
 				}else {
 					alert('비밀번호 변경에 실패했습니다.');
+				}
+			})
+			.catch(function() {
+				alert('요청 처리 중 오류가 발생했습니다.');
+			});
+		};
+		/* 기업회원 아이디 찾기 */
+		document.getElementById('findCompanyIdBtn').onclick = function() {
+
+			const managerName = document.getElementById('company_id_manager_name').value.trim();
+			const businessNum = document.getElementById('company_id_biznum').value.trim();
+
+			if(managerName === '') {
+				alert('담당자명을 입력해주세요.');
+				return;
+			}
+
+			if(businessNum === '') {
+				alert('사업자등록번호를 입력해주세요.');
+				return;
+			}
+
+			fetch('${pageContext.request.contextPath}/member/findCompanyId.do', {
+				method : 'POST',
+				headers : {
+					'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'
+				},
+				body : 'managerName=' + encodeURIComponent(managerName)
+				     + '&businessNum=' + encodeURIComponent(businessNum)
+			})
+			.then(function(response) {
+				return response.json();
+			})
+			.then(function(param) {
+				if(param.result === 'success') {
+
+					const resultBox = document.getElementById('companyIdResultBox');
+					const resultText = document.getElementById('companyIdResultText');
+
+					resultText.textContent = param.companyId;
+					resultBox.style.display = 'block';
+
+				}else if(param.result === 'empty') {
+
+					alert('담당자명과 사업자등록번호를 입력해주세요.');
+
+				}else {
+
+					alert('일치하는 기업회원 정보가 없습니다.');
 				}
 			})
 			.catch(function() {
