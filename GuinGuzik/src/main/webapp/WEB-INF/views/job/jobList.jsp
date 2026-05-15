@@ -68,17 +68,27 @@ type="text/css">
 
 			<!-- 직무 소분류 -->
 			<select name="job_detail_num"
-					class="job-filter-select">
+					class="job-filter-select" id="jobDetailSelect">
 
 				<option value="0">
 					직무 소분류
 				</option>
+			<c:forEach var="job" items="${jobList}">
 
+			<option value="${job.job_num}"
+				data-parent="${job.sort}"
+				style="display:none;">
+
+			${job.job_details_name}
+
+			</option>
+
+			</c:forEach>
 			</select>
 
 			<!-- 지역 -->
 			<select name="region_num"
-					class="job-filter-select">
+					class="job-filter-select" id="">
 
 				<option value="0">
 					지역 전체
@@ -97,12 +107,22 @@ type="text/css">
 
 			<!-- 지역 소분류 -->
 			<select name="region_detail_num"
-					class="job-filter-select">
+					class="job-filter-select" id="regionDetailSelect">
 
 				<option value="0">
 					지역 소분류
 				</option>
+			<c:forEach var="region" items="${regionList}">
 
+			<option value="${region.region_num}"
+				data-parent="${region.sort}"
+				style="display:none;">
+
+			${region.region_details_name}
+
+			</option>
+
+			</c:forEach>
 			</select>
 
 			<!-- 고용형태 -->

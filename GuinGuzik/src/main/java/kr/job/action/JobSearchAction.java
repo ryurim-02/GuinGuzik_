@@ -13,68 +13,107 @@ public class JobSearchAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		
+
 		String pageNum = request.getParameter("pageNum");
-		
-		if (pageNum == null) pageNum = "1";
-		
+
+		if(pageNum == null) pageNum = "1";
+
 		String keyfield = request.getParameter("keyfield");
 		String keyword = request.getParameter("keyword");
 		String contract = request.getParameter("contract");
 		String sort = request.getParameter("sort");
-		
+
 		String jobNumStr = request.getParameter("job_num");
 		String regionNumStr = request.getParameter("region_num");
-		
-		//아래 boolean 값은 메인페이지에서 검색과, 채용공고 페이지의 검색을 구분 시키기 위한 변수로
-		//메인페이지에서는 keyword, keyfield만 넘어 오지만
-		//채용공고 페이지는 contract,sort,jobNumStr, regionNumStr을 추가로 사용하기에
-		//해당 값이 null이면 메인페이지에서 검색으로 간주 시킨다.
-		boolean detailSearch = jobNumStr !=null || regionNumStr !=null || contract != null || sort != null;
-		
+
+		// null 방지
+		int job_num = 0;
+		int region_num = 0;
+
+		if(jobNumStr != null && !jobNumStr.equals("")) {
+			job_num = Integer.parseInt(jobNumStr);
+		}
+
+		if(regionNumStr != null && !regionNumStr.equals("")) {
+			region_num = Integer.parseInt(regionNumStr);
+		}
+
+		// 기본값
+		if(contract == null || contract.equals("")) {
+			contract = "ALL";
+		}
+
+		if(sort == null || sort.equals("")) {
+			sort = "latest";
+		}
+
+		// 상세검색 여부
+		boolean detailSearch =
+				(job_num != 0) ||
+				(region_num != 0) ||
+				(contract != null && !contract.equals("ALL"));
+
 		CategoryDAO categoryDAO = CategoryDAO.getCategory();
+
 		List<CategoryVO> job_category = categoryDAO.getJobCategory();
 		List<CategoryVO> job_MainCategory = categoryDAO.getJobMainCategory();
+
 		List<CategoryVO> region_category = categoryDAO.getRegionCategory();
 		List<CategoryVO> region_MainCategory = categoryDAO.getRegionMainCategory();
 
-		
 		JobDAO dao = JobDAO.getJobInstance();
-		
-		int count = dao.getJobSearchCount(keyword, Integer.parseInt(jobNumStr), Integer.parseInt(regionNumStr), contract);
-		
-		PagingUtil page = new PagingUtil(keyfield, keyword, Integer.parseInt(pageNum), count, 9, 10, "jobList.do");
-		
+
+		int count = dao.getJobSearchCount(
+				keyword,
+				job_num,
+				region_num,
+				contract
+		);
+
+		PagingUtil page = new PagingUtil(
+				keyfield,
+				keyword,
+				Integer.parseInt(pageNum),
+				count,
+				9,
+				10,
+				"jobList.do"
+		);
+
 		List<JobVO> list = null;
-		
-		
-		if(detailSearch) {
-			
-		}else {
-			int job_num = 0;
-			int region_num = 0;
-			
-			contract = "ALL";
-			sort = "latest";
-			
-			list = dao.getJobSearchList(page.getStartRow(),page.getEndRow(),keyword,job_num,region_num,contract,sort);
-		}
-		
+
+		// 검색 리스트 조회
 		if(count > 0) {
-			list = dao.getJobList(page.getStartRow(), page.getEndRow(), keyfield, keyword);
+
+			list = dao.getJobSearchList(
+					page.getStartRow(),
+					page.getEndRow(),
+					keyword,
+					job_num,
+					region_num,
+					contract,
+					sort
+			);
 		}
-		
-		//직무,지역 세팅
+
+		// 직무/지역 세팅
 		request.setAttribute("jobList", job_category);
 		request.setAttribute("jobMainList", job_MainCategory);
+
 		request.setAttribute("regionList", region_category);
 		request.setAttribute("regionMainList", region_MainCategory);
-		
+
+		// 검색값 유지
+		request.setAttribute("keyword", keyword);
+		request.setAttribute("contract", contract);
+		request.setAttribute("sort", sort);
+		request.setAttribute("job_num", job_num);
+		request.setAttribute("region_num", region_num);
+
 		request.setAttribute("count", count);
 		request.setAttribute("list", list);
 		request.setAttribute("page", page.getPage());
-		
+
 		return "job/jobList.jsp";
 	}
-
 }

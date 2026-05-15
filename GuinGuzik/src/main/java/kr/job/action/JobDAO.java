@@ -375,19 +375,19 @@ public class JobDAO {
 			
 			//정렬 검색
 			//기본 최신순
-			order_sql = " ORDER BY jp.post_num DESC";
+			order_sql = " ORDER BY jp.post_num DESC ";
 			
 			//급여 높은순
 			if("salary".equals(sort)) {
-				order_sql = " ORDER BY jp.post_salary DESC";
+				order_sql = " ORDER BY jp.post_salary DESC ";
 			}
 			//마감 임박순
 			else if("deadline".equals(sort)) {
-				order_sql = " ORDER BY jp.end_date ASC";
+				order_sql = " ORDER BY jp.end_date ASC ";
 			}
 			
 			sql = """
-					SELECT jp.*, cp.company_name, jc.job_name, jc.job_details_name,rc.region_name,rc.region_details.name
+					SELECT jp.*, cp.company_name, jc.job_name, jc.job_details_name,rc.region_name,rc.region_details_name
 					FROM job_post jp
 					JOIN company_profile cp
 					ON jp.company_num = cp.company_num
