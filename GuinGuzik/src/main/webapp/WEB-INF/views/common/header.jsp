@@ -5,6 +5,7 @@
 <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
+<script defer src="${pageContext.request.contextPath}/js/app.js"></script>
 
 <header class="header">
   <div class="header-inner">
@@ -71,14 +72,20 @@
           마이페이지
         </a>
 
-        <button type="button" class="notification-btn" id="notificationBtn"
-                aria-label="알림">
-          <span class="material-symbols-outlined">notifications</span>
+        <div class="notification-wrap">
 
-          <c:if test="${notification_count > 0}">
-            <span class="notification-badge">${notification_count}</span>
-          </c:if>
-        </button>
+		  <button type="button" class="notification-btn" id="notificationBtn"
+		          aria-label="알림">
+		    <span class="material-symbols-outlined">notifications</span>
+		
+		    <c:if test="${notification_count > 0}">
+		      <span class="notification-badge">${notification_count}</span>
+		    </c:if>
+		  </button>
+		
+		  <%@ include file="/WEB-INF/views/common/notificationModal.jsp" %>
+		
+		</div>
 
         <a href="${pageContext.request.contextPath}/member/logout.do"
            class="btn btn-secondary btn-sm">
@@ -94,18 +101,24 @@
           기업관리
         </a>
 
-        <button type="button" class="notification-btn" id="notificationBtn"
-                aria-label="알림">
-          <span class="material-symbols-outlined">notifications</span>
+        <div class="notification-wrap">
 
-          <c:if test="${notification_count > 0}">
-            <span class="notification-badge">${notification_count}</span>
-          </c:if>
-        </button>
+		  <button type="button" class="notification-btn" id="notificationBtn"
+		          aria-label="알림">
+		    <span class="material-symbols-outlined">notifications</span>
+		
+		    <c:if test="${notification_count > 0}">
+		      <span class="notification-badge">${notification_count}</span>
+		    </c:if>
+		  </button>
+		
+		  <%@ include file="/WEB-INF/views/common/notificationModal.jsp" %>
+		
+		</div>
 
         <a href="${pageContext.request.contextPath}/member/logout.do"
            class="btn btn-secondary btn-sm">
-          로그아웃
+          로그아웃 
         </a>
       </c:if>
 
