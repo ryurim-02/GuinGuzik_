@@ -1,8 +1,12 @@
 package kr.resume.action;
  
+import java.util.List;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import kr.category.action.CategoryDAO;
+import kr.category.action.CategoryVO;
 import kr.controller.Action;
 import kr.resume.dao.ResumeDAO;
 import kr.resume.dao.ResumeVO;
@@ -17,6 +21,14 @@ public class ResumeFormAction implements Action {
         if (session == null || session.getAttribute("user_num") == null) {
             return "redirect:/member/loginForm.do";
         }
+        
+        CategoryDAO categoryDao = CategoryDAO.getCategory();
+		List<CategoryVO> jobList = categoryDao.getJobCategory();
+
+		List<CategoryVO> jobMainList = categoryDao.getJobMainCategory();
+
+		request.setAttribute("jobList", jobList);
+		request.setAttribute("jobMainList", jobMainList);
  
         // resume_num 있으면 수정, 없으면 신규 작성
         String resumeNumStr = request.getParameter("resume_num");

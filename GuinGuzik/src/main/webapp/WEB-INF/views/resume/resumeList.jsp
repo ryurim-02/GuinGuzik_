@@ -51,7 +51,7 @@
           <div class="resume-item-card">
             <div class="card-top">
               <c:choose>
-                <c:when test="${resume.is_public == 'Y'}">
+                <c:when test="${resume.is_open == 'Y'}">
                   <span class="badge-public"><i class="bi bi-eye-fill"></i> 공개 중</span>
                 </c:when>
                 <c:otherwise>
@@ -64,7 +64,7 @@
               <div class="resume-card-title">${resume.resume_title}</div>
               <div class="resume-card-date">
                 <i class="bi bi-clock-history"></i> 수정일: 
-                <fmt:formatDate value="${resume.created_at}" pattern="yyyy.MM.dd"/>
+                <fmt:formatDate value="${resume.resume_created_at}" pattern="yyyy.MM.dd"/>
               </div>
             </div>
 

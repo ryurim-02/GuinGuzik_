@@ -4,41 +4,91 @@ import java.sql.Date;
 import java.util.List;
  
 public class ResumeVO {
-    private long   resume_num;    // 이력서 번호
-    private long   user_num;      // 회원 번호
-    private String resume_title;  // 이력서 제목
-    private String desired_job;   // 희망 직무
-    private String education;     // 학력
-    private String skills;        // 기술/자격증
-    private String self_intro;    // 자기소개
-    private String is_public;     // 공개여부 (Y/N)
-    private Date   created_at;    // 작성일
-    private Date   updated_at;    // 수정일
- 
-    // 경력 목록 (JOIN 없이 별도 조회)
-    private List<CareerVO> careerList;
- 
-    // ── getter / setter ──
-    public long getResume_num()              { return resume_num; }
-    public void setResume_num(long v)        { this.resume_num = v; }
-    public long getUser_num()               { return user_num; }
-    public void setUser_num(long v)         { this.user_num = v; }
-    public String getResume_title()         { return resume_title; }
-    public void setResume_title(String v)   { this.resume_title = v; }
-    public String getDesired_job()          { return desired_job; }
-    public void setDesired_job(String v)    { this.desired_job = v; }
-    public String getEducation()            { return education; }
-    public void setEducation(String v)      { this.education = v; }
-    public String getSkills()               { return skills; }
-    public void setSkills(String v)         { this.skills = v; }
-    public String getSelf_intro()           { return self_intro; }
-    public void setSelf_intro(String v)     { this.self_intro = v; }
-    public String getIs_public()            { return is_public; }
-    public void setIs_public(String v)      { this.is_public = v; }
-    public Date getCreated_at()             { return created_at; }
-    public void setCreated_at(Date v)       { this.created_at = v; }
-    public Date getUpdated_at()             { return updated_at; }
-    public void setUpdated_at(Date v)       { this.updated_at = v; }
-    public List<CareerVO> getCareerList()   { return careerList; }
-    public void setCareerList(List<CareerVO> v) { this.careerList = v; }
+	private long resume_num;
+	private long user_num;
+	private String resume_title;
+	private String resume_education;
+	private String resume_introduce;
+	private String resume_skill;
+	private Date resume_created_at;
+	private Date resume_modify_at;
+	private long job_num;
+	private String is_opened;
+	private String is_deleted;
+
+	public String getResume_education() {
+		return resume_education;
+	}
+	public void setResume_education(String resume_education) {
+		this.resume_education = resume_education;
+	}
+	public long getResume_num() {
+		return resume_num;
+	}
+	public void setResume_num(long resume_num) {
+		this.resume_num = resume_num;
+	}
+	public long getUser_num() {
+		return user_num;
+	}
+	public void setUser_num(long user_num) {
+		this.user_num = user_num;
+	}
+	public String getResume_title() {
+		return resume_title;
+	}
+	public void setResume_title(String resume_title) {
+		this.resume_title = resume_title;
+	}
+	public String getResume_introduce() {
+		return resume_introduce;
+	}
+	public void setResume_introduce(String resume_introduce) {
+		this.resume_introduce = resume_introduce;
+	}
+	public String getResume_skill() {
+		return resume_skill;
+	}
+	public void setResume_skill(String resume_skill) {
+		this.resume_skill = resume_skill;
+	}
+	public Date getResume_created_at() {
+		return resume_created_at;
+	}
+	public void setResume_created_at(Date resume_created_at) {
+		this.resume_created_at = resume_created_at;
+	}
+	public Date getResume_modify_at() {
+		return resume_modify_at;
+	}
+	public void setResume_modify_at(Date resume_modify_at) {
+		this.resume_modify_at = resume_modify_at;
+	}
+	public long getJob_num() {
+		return job_num;
+	}
+	public void setJob_num(long job_num) {
+		this.job_num = job_num;
+	}
+	
+	public String getIs_opened() {
+		return is_opened;
+	}
+	public void setIs_opened(String is_opened) {
+		this.is_opened = is_opened;
+	}
+	public String getIs_deleted() {
+		return is_deleted;
+	}
+	public void setIs_deleted(String is_deleted) {
+		this.is_deleted = is_deleted;
+	}
+	@Override
+	public String toString() {
+		return "ResumeVO [resume_num=" + resume_num + ", user_num=" + user_num + ", resume_title=" + resume_title
+				+ ", resume_education=" + resume_education + ", resume_introduce=" + resume_introduce
+				+ ", resume_skill=" + resume_skill + ", resume_created_at=" + resume_created_at + ", resume_modify_at="
+				+ resume_modify_at + ", job_num=" + job_num + ", is_opened=" + is_opened + ", is_deleted=" + is_deleted
+				+ "]";
+	}
 }
