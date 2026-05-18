@@ -38,10 +38,42 @@ public class JobVO {
 	
 	private String region_name;		//지역이름
 	private String region_details_name;	//지역상세
+	private int job_sort;			//직업분류번호
+	private int region_sort;		//지역분류번호
 	
 	
 	
 	
+	public int getJob_sort() {
+		return job_sort;
+	}
+	public void setJob_sort(int job_sort) {
+		this.job_sort = job_sort;
+	}
+	public int getRegion_sort() {
+		return region_sort;
+	}
+	public void setRegion_sort(int region_sort) {
+		this.region_sort = region_sort;
+	}
+	public long getNet_profit() {
+		return net_profit;
+	}
+	public void setNet_profit(long net_profit) {
+		this.net_profit = net_profit;
+	}
+	public long getSales_profit() {
+		return sales_profit;
+	}
+	public void setSales_profit(long sales_profit) {
+		this.sales_profit = sales_profit;
+	}
+	public String getBiz_reg_no() {
+		return biz_reg_no;
+	}
+	public void setBiz_reg_no(String biz_reg_no) {
+		this.biz_reg_no = biz_reg_no;
+	}
 	public int getEmp_count() {
 		return emp_count;
 	}

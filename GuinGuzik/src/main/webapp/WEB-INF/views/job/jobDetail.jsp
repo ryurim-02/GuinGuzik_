@@ -89,7 +89,7 @@
 						<b>정규직</b>
 					</c:when>
 
-					<c:when test="${job.contract == 'PARTTIME'}">
+					<c:when test="${job.contract == 'PART-TIME'}">
 						<b>아르바이트</b>
 					</c:when>
 

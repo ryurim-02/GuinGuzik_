@@ -22,11 +22,24 @@ public class CompanyLoginAction implements Action{
 			request.setAttribute("auth", company.getUser_auth());//정지 회원인 경우 표시
 		}
 		if(check) {//비밀번호 일치 하면
+			if(company.getUser_auth() == 0 && company.getStop_type() == 1) {
+					request.setAttribute("notice_msg", "귀하는 운영정책 위반으로 인하여 제재를 받았습니다." + "정지일 :"+company.getStop_end_time());
+					request.setAttribute("notice_url", request.getContextPath()+"/company/companyLoginForm.do");
+					return "common/alert_view.jsp";
+			}else if(company.getUser_auth() == 0 && company.getStop_type() == 2) {
+				request.setAttribute("notice_msg", "귀하는 운영정책 위반으로 인하여 제재를 받았습니다." + "정지일 :"+company.getStop_end_time());
+				request.setAttribute("notice_url", request.getContextPath()+"/company/companyLoginForm.do");
+				return "common/alert_view.jsp";
+			}
+			
+			
+			
 			HttpSession session = request.getSession();
 			session.setAttribute("user_num", company.getUser_num());//사용자 고유 번호
 			session.setAttribute("user_auth", company.getUser_auth());//사용자 권한 번호
 			session.setAttribute("user_name", company.getRep_name());//사용자 이름
 			session.setAttribute("user_id", company.getCompany_id());//사용자 아이디
+			session.setAttribute("user_stop_type", company.getStop_type());	//사용자 정지 회원 상태
 			
 			return "redirect:/main/main.do";//메인페이지로 귀환
 		}

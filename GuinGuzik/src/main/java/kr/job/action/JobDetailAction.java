@@ -2,6 +2,7 @@ package kr.job.action;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
 
 public class JobDetailAction implements Action{
@@ -9,6 +10,11 @@ public class JobDetailAction implements Action{
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		// 채용공고 상세 페이지로 이동
+		HttpSession session = request.getSession();
+		
+		//사용자 번호와 사용자 권한을 읽어드림
+		Long user_num = (Long)session.getAttribute("user_num");
+		Integer user_auth = (Integer)session.getAttribute("user_auth");
 		
 		long post_num = Long.parseLong(
                 request.getParameter("post_num"));

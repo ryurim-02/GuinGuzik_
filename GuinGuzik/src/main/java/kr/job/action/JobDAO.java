@@ -387,7 +387,8 @@ public class JobDAO {
 			}
 			
 			sql = """
-					SELECT jp.*, cp.company_name, jc.job_name, jc.job_details_name,rc.region_name,rc.region_details_name
+					SELECT jp.*, cp.company_name, jc.job_name, jc.job_details_name,
+					jc.job_sort, rc.region_name,rc.region_details_name, rc.region_sort
 					FROM job_post jp
 					JOIN company_profile cp
 					ON jp.company_num = cp.company_num
@@ -448,6 +449,8 @@ public class JobDAO {
 				job.setWork_end_time(rs.getInt("work_end_time"));
 				job.setBenefit(rs.getString("benefit"));
 				job.setPost_content(rs.getString("post_content"));
+				job.setJob_sort(rs.getInt("job_sort"));
+				job.setRegion_sort(rs.getInt("region_sort"));
 
 				list.add(job);
 			}

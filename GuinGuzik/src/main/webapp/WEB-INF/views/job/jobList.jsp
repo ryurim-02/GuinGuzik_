@@ -58,7 +58,7 @@ type="text/css">
 
 				<c:forEach var="jobMain" items="${jobMainList}">
 
-					<option value="${jobMain.job_num}">
+					<option value="${jobMain.job_sort}">
 						${jobMain.job_name}
 					</option>
 
@@ -76,7 +76,7 @@ type="text/css">
 			<c:forEach var="job" items="${jobList}">
 
 			<option value="${job.job_num}"
-				data-parent="${job.sort}"
+				data-parent="${job.job_sort}"
 				style="display:none;">
 
 			${job.job_details_name}
@@ -97,7 +97,7 @@ type="text/css">
 				<c:forEach var="regionMain"
 						   items="${regionMainList}">
 
-					<option value="${regionMain.region_num}">
+					<option value="${regionMain.region_sort}">
 						${regionMain.region_name}
 					</option>
 
@@ -115,7 +115,7 @@ type="text/css">
 			<c:forEach var="region" items="${regionList}">
 
 			<option value="${region.region_num}"
-				data-parent="${region.sort}"
+				data-parent="${region.region_sort}"
 				style="display:none;">
 
 			${region.region_details_name}
@@ -141,7 +141,7 @@ type="text/css">
 					계약직
 				</option>
 
-				<option value="PARTTIME">
+				<option value="PART-TIME">
 					아르바이트
 				</option>
 
@@ -294,6 +294,62 @@ type="text/css">
 	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
 
 </div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function(){
 
+	// 직무
+	const jobMain = document.querySelector('select[name="job_num"]');
+	const jobDetail = document.getElementById('jobDetailSelect');
+
+	jobMain.addEventListener('change', function(){
+
+		const selected = this.value;
+
+		jobDetail.selectedIndex = 0;
+
+		jobDetail.querySelectorAll('option').forEach(function(option){
+
+			// 기본 option
+			if(option.value === '0'){
+				option.style.display = '';
+				return;
+			}
+
+			// 선택된 대분류와 일치
+			if(option.dataset.parent === selected){
+				option.style.display = '';
+			}else{
+				option.style.display = 'none';
+			}
+		});
+	});
+
+	// 지역
+	const regionMain = document.querySelector('select[name="region_num"]');
+	const regionDetail = document.getElementById('regionDetailSelect');
+
+	regionMain.addEventListener('change', function(){
+
+		const selected = this.value;
+
+		regionDetail.selectedIndex = 0;
+
+		regionDetail.querySelectorAll('option').forEach(function(option){
+
+			if(option.value === '0'){
+				option.style.display = '';
+				return;
+			}
+
+			if(option.dataset.parent === selected){
+				option.style.display = '';
+			}else{
+				option.style.display = 'none';
+			}
+		});
+	});
+
+});
+</script>
 </body>
 </html>

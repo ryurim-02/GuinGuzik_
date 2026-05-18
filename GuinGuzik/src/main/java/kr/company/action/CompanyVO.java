@@ -7,6 +7,8 @@ import org.mindrot.jbcrypt.BCrypt;
 public class CompanyVO {
 	private long user_num;		//유저 고유번호
 	private int user_auth;		//유저 권한
+	private int stop_type;		//정지된 회원 상태
+	private Date stop_end_time;	//정지 종료일
 	private String company_id;	//기업 아이디
 	private String company_passwd; //기업 비밀번호
 	private String company_name;	//기업 이름
@@ -30,6 +32,32 @@ public class CompanyVO {
 	
 	
 	
+	
+	
+	public int getStop_type() {
+		return stop_type;
+	}
+
+
+
+	public void setStop_type(int stop_type) {
+		this.stop_type = stop_type;
+	}
+
+
+
+	public Date getStop_end_time() {
+		return stop_end_time;
+	}
+
+
+
+	public void setStop_end_time(Date stop_end_time) {
+		this.stop_end_time = stop_end_time;
+	}
+
+
+
 	public int getJob_num() {
 		return job_num;
 	}
