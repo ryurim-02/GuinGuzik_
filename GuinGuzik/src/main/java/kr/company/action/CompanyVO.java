@@ -29,6 +29,16 @@ public class CompanyVO {
 	private String company_status;	//회사 계정 스테이터스
 	private Date company_created_at; //계정 생성 날짜
 	private Date company_updated_at; //계정 수정 날짜
+	private String approved_once;
+	
+	
+	public String getApproved_once() {
+	    return approved_once;
+	}
+
+	public void setApproved_once(String approved_once) {
+	    this.approved_once = approved_once;
+	}
 	
 	
 	

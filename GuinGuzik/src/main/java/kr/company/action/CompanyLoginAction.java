@@ -41,6 +41,12 @@ public class CompanyLoginAction implements Action{
 			session.setAttribute("user_id", company.getCompany_id());//사용자 아이디
 			session.setAttribute("user_stop_type", company.getStop_type());	//사용자 정지 회원 상태
 			
+			// 기업 승인 관련 정보
+			session.setAttribute("approval_status", company.getApproval_status());
+			session.setAttribute("company_status", company.getCompany_status());
+			session.setAttribute("approved_once", company.getApproved_once());
+
+			
 			return "redirect:/main/main.do";//메인페이지로 귀환
 		}
 		

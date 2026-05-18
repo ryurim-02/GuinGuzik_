@@ -45,6 +45,9 @@ public class CompanyDAO {
 				vo.setCompany_name(rs.getString("company_name"));
 				vo.setRep_name(rs.getString("rep_name"));
 				vo.setCeo_name(rs.getString("ceo_name"));
+				vo.setApproval_status(rs.getString("approval_status"));
+				vo.setCompany_status(rs.getString("company_status"));
+				vo.setApproved_once(rs.getString("approved_once"));
 			}
 		} catch (Exception e) {
 			throw new Exception(e);
@@ -92,6 +95,7 @@ public class CompanyDAO {
 				vo.setCompany_desc(rs.getString("company_desc"));
 				vo.setApproval_status(rs.getString("approval_status"));
 				vo.setCompany_status(rs.getString("company_status"));
+				vo.setApproved_once(rs.getString("approved_once"));
 				vo.setCompany_created_at(rs.getDate("company_created_at"));
 				vo.setCompany_updated_at(rs.getDate("company_updated_at"));
 			}
@@ -122,6 +126,7 @@ public class CompanyDAO {
 					    company_addr1   = ?,
 					    company_addr2   = ?,
 					    company_desc    = ?,
+					    approval_status = '대기',
 					    company_updated_at = SYSDATE
 					WHERE company_num = ?
 					""";
@@ -412,9 +417,9 @@ public class CompanyDAO {
 			conn = DBUtil.getConnection();
 
 			sql = "SELECT company_num, company_id, company_name, biz_reg_no, "
-			    + "ceo_name, rep_name, approval_status, company_status, company_created_at "
-			    + "FROM company_profile "
-			    + "WHERE approval_status = ? ";
+				    + "ceo_name, rep_name, approval_status, company_status, approved_once, company_created_at "
+				    + "FROM company_profile "
+				    + "WHERE approval_status = ? ";
 
 			if (keyword != null && !"".equals(keyword.trim())) {
 				if ("company_name".equals(keyfield)) {
@@ -459,6 +464,7 @@ public class CompanyDAO {
 				company.setRep_name(rs.getString("rep_name"));
 				company.setApproval_status(rs.getString("approval_status"));
 				company.setCompany_status(rs.getString("company_status"));
+				company.setApproved_once(rs.getString("approved_once"));
 				company.setCompany_created_at(rs.getDate("company_created_at"));
 
 				list.add(company);
@@ -479,11 +485,19 @@ public class CompanyDAO {
 		try {
 			conn = DBUtil.getConnection();
 
-			pstmt = conn.prepareStatement(
-				"UPDATE company_profile "
-			  + "SET approval_status = ?, company_updated_at = SYSDATE "
-			  + "WHERE company_num = ?"
-			);
+			if ("승인".equals(approval_status)) {
+			    pstmt = conn.prepareStatement(
+			        "UPDATE company_profile "
+			      + "SET approval_status = ?, approved_once = 'Y', company_updated_at = SYSDATE "
+			      + "WHERE company_num = ?"
+			    );
+			} else {
+			    pstmt = conn.prepareStatement(
+			        "UPDATE company_profile "
+			      + "SET approval_status = ?, company_updated_at = SYSDATE "
+			      + "WHERE company_num = ?"
+			    );
+			}
 
 			pstmt.setString(1, approval_status);
 			pstmt.setLong(2, company_num);
@@ -518,4 +532,341 @@ public class CompanyDAO {
 			DBUtil.executeClose(null, pstmt, conn);
 		}
 	}
+	
+	
+	
+	// APPROVED_ONCE = 'Y'인 기업은 여기에 저장
+	public void updateCompanyApprovalStatusToPending(CompanyVO vo) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    int cnt = 0;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = """
+	                INSERT INTO company_profile_update (
+	                    update_num,
+	                    company_num,
+	                    company_name,
+	                    biz_reg_no,
+	                    ceo_name,
+	                    rep_name,
+	                    emp_count,
+	                    founded_date,
+	                    net_profit,
+	                    sales_profit,
+	                    company_zipcode,
+	                    company_addr1,
+	                    company_addr2,
+	                    job_num,
+	                    region_num,
+	                    company_desc
+	                ) VALUES (
+	                    company_profile_update_seq.NEXTVAL,
+	                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+	                )
+	                """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(++cnt, vo.getUser_num());
+	        pstmt.setString(++cnt, vo.getCompany_name());
+	        pstmt.setString(++cnt, vo.getBiz_reg_no());
+	        pstmt.setString(++cnt, vo.getCeo_name());
+	        pstmt.setString(++cnt, vo.getRep_name());
+	        pstmt.setInt(++cnt, vo.getEmp_count());
+	        pstmt.setDate(++cnt, vo.getFounded_Date());
+	        pstmt.setLong(++cnt, vo.getNet_profit());
+	        pstmt.setLong(++cnt, vo.getSales_profit());
+	        pstmt.setString(++cnt, vo.getCompany_zipcode());
+	        pstmt.setString(++cnt, vo.getCompany_addr1());
+	        pstmt.setString(++cnt, vo.getCompany_addr2());
+	        pstmt.setInt(++cnt, vo.getJob_num());
+	        pstmt.setInt(++cnt, vo.getRegion_num());
+	        pstmt.setString(++cnt, vo.getCompany_desc());
+
+	        pstmt.executeUpdate();
+
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
+	}
+	
+	
+	//승인 받은 기업이 수정 신청하면 상태를 대기로 바꾸는 메서드
+	public void updateCompanyApprovalStatusToPending(long company_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = """
+	                UPDATE company_profile
+	                SET approval_status = '대기',
+	                    company_updated_at = SYSDATE
+	                WHERE company_num = ?
+	                """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, company_num);
+	        pstmt.executeUpdate();
+
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
+	}
+	
+	
+	// 승인받은 적 있는 기업 - 정보 수정 요청
+	public void requestCompanyUpdate(CompanyVO vo) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+		int cnt = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+
+			// 1. 수정 요청 내용을 임시 테이블에 저장
+			String sql = """
+					INSERT INTO company_profile_update (
+					    update_num,
+					    company_num,
+					    company_name,
+					    biz_reg_no,
+					    ceo_name,
+					    rep_name,
+					    emp_count,
+					    founded_date,
+					    net_profit,
+					    sales_profit,
+					    company_zipcode,
+					    company_addr1,
+					    company_addr2,
+					    job_num,
+					    region_num,
+					    company_desc
+					) VALUES (
+					    company_profile_update_seq.NEXTVAL,
+					    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+					)
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(++cnt, vo.getUser_num());
+			pstmt.setString(++cnt, vo.getCompany_name());
+			pstmt.setString(++cnt, vo.getBiz_reg_no());
+			pstmt.setString(++cnt, vo.getCeo_name());
+			pstmt.setString(++cnt, vo.getRep_name());
+			pstmt.setInt(++cnt, vo.getEmp_count());
+			pstmt.setDate(++cnt, vo.getFounded_Date());
+			pstmt.setLong(++cnt, vo.getNet_profit());
+			pstmt.setLong(++cnt, vo.getSales_profit());
+			pstmt.setString(++cnt, vo.getCompany_zipcode());
+			pstmt.setString(++cnt, vo.getCompany_addr1());
+			pstmt.setString(++cnt, vo.getCompany_addr2());
+			pstmt.setInt(++cnt, vo.getJob_num());
+			pstmt.setInt(++cnt, vo.getRegion_num());
+			pstmt.setString(++cnt, vo.getCompany_desc());
+
+			pstmt.executeUpdate();
+
+			// 2. 원본 기업 상태만 다시 승인대기로 변경
+			sql = """
+					UPDATE company_profile
+					SET approval_status = '대기',
+					    company_updated_at = SYSDATE
+					WHERE company_num = ?
+					""";
+
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setLong(1, vo.getUser_num());
+			pstmt2.executeUpdate();
+
+			conn.commit();
+
+		} catch (Exception e) {
+			if (conn != null) conn.rollback();
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	
+	
+	//대기 중인 수정 요청이 있는지 확인하는 메서드
+	public int getPendingCompanyUpdateCount(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		int count = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String sql = """
+					SELECT COUNT(*)
+					FROM company_profile_update
+					WHERE company_num = ?
+					AND update_status = '대기'
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+
+			rs = pstmt.executeQuery();
+
+			if (rs.next()) {
+				count = rs.getInt(1);
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return count;
+	}
+	
+	
+	
+	//기업 수정 요청 승인 처리 메서드
+	//이 메서드는 company_profile_update에 있는 값을 company_profile로 반영함
+	public void approveCompanyUpdate(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+		PreparedStatement pstmt3 = null;
+
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+
+			// 1. 임시저장 테이블 값을 원본 기업 테이블에 반영
+			String sql = """
+					UPDATE company_profile c
+					SET (
+					    company_name,
+					    biz_reg_no,
+					    ceo_name,
+					    rep_name,
+					    emp_count,
+					    founded_date,
+					    net_profit,
+					    sales_profit,
+					    company_zipcode,
+					    company_addr1,
+					    company_addr2,
+					    job_num,
+					    region_num,
+					    company_desc,
+					    approval_status,
+					    company_updated_at
+					) = (
+					    SELECT
+					        u.company_name,
+					        u.biz_reg_no,
+					        u.ceo_name,
+					        u.rep_name,
+					        u.emp_count,
+					        u.founded_date,
+					        u.net_profit,
+					        u.sales_profit,
+					        u.company_zipcode,
+					        u.company_addr1,
+					        u.company_addr2,
+					        u.job_num,
+					        u.region_num,
+					        u.company_desc,
+					        '승인',
+					        SYSDATE
+					    FROM company_profile_update u
+					    WHERE u.company_num = ?
+					    AND u.update_status = '대기'
+					)
+					WHERE c.company_num = ?
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			pstmt.setLong(2, company_num);
+			pstmt.executeUpdate();
+
+			// 2. 임시저장 테이블 상태를 승인으로 변경
+			sql = """
+					UPDATE company_profile_update
+					SET update_status = '승인',
+					    update_result_at = SYSDATE
+					WHERE company_num = ?
+					AND update_status = '대기'
+					""";
+
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setLong(1, company_num);
+			pstmt2.executeUpdate();
+
+			conn.commit();
+
+		} catch (Exception e) {
+			if (conn != null) conn.rollback();
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt3, null);
+			DBUtil.executeClose(null, pstmt2, null);
+			//DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	
+	
+	//기업 수정 요청 반려 처리
+	//반려하면 원본 정보는 그대로 두고, 기업 상태만 다시 승인으로 돌려야 함
+	public void rejectCompanyUpdate(long company_num, String reject_reason) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+
+			// 1. 수정 요청 상태를 반려로 변경
+			String sql = """
+					UPDATE company_profile_update
+					SET update_status = '반려',
+					    reject_reason = ?,
+					    update_result_at = SYSDATE
+					WHERE company_num = ?
+					AND update_status = '대기'
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, reject_reason);
+			pstmt.setLong(2, company_num);
+			pstmt.executeUpdate();
+
+			// 2. 기업 상태는 다시 승인으로 복구
+			sql = """
+					UPDATE company_profile
+					SET approval_status = '승인',
+					    company_updated_at = SYSDATE
+					WHERE company_num = ?
+					""";
+
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setLong(1, company_num);
+			pstmt2.executeUpdate();
+
+			conn.commit();
+
+		} catch (Exception e) {
+			if (conn != null) conn.rollback();
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	
 }
