@@ -11,9 +11,7 @@
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/MB.css?v=2.0" type="text/css">
 </head>
 <body>
-
   <jsp:include page="/WEB-INF/views/common/header.jsp"/>
-
   <div class="wrap">
     <aside class="jb-sidebar">
       <div class="jb-profile">
@@ -32,7 +30,6 @@
         <li class="logout-item"><a href="${pageContext.request.contextPath}/member/logout.do"><i class="bi bi-box-arrow-right"></i> 로그아웃</a></li>
       </ul>
     </aside>
-
     <main class="jb-main">
   <div class="main-header">
     <div class="main-title">
@@ -43,7 +40,6 @@
       <i class="bi bi-plus-lg"></i> 새 이력서 작성
     </button>
   </div>
-
   <c:choose>
     <c:when test="${not empty resumeList}">
       <div class="resume-grid">
@@ -51,7 +47,7 @@
           <div class="resume-item-card">
             <div class="card-top">
               <c:choose>
-                <c:when test="${resume.is_open == 'Y'}">
+                <c:when test="${resume.is_opened == 'Y'}">
                   <span class="badge-public"><i class="bi bi-eye-fill"></i> 공개 중</span>
                 </c:when>
                 <c:otherwise>
@@ -59,7 +55,6 @@
                 </c:otherwise>
               </c:choose>
             </div>
-
             <div class="card-body" onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do?resume_num=${resume.resume_num}'">
               <div class="resume-card-title">${resume.resume_title}</div>
               <div class="resume-card-date">
@@ -67,7 +62,6 @@
                 <fmt:formatDate value="${resume.resume_created_at}" pattern="yyyy.MM.dd"/>
               </div>
             </div>
-
             <div class="card-footer">
               <button class="btn-card-edit" onclick="location.href='${pageContext.request.contextPath}/resume/resumeForm.do?resume_num=${resume.resume_num}'">
                 수정

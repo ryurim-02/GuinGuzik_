@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
+﻿<%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
@@ -143,7 +143,7 @@
                 <div class="form-group">
                   <textarea name="resume_introduce" rows="8" class="form-control"
                     placeholder="나의 강점과 경험을 자유롭게 적어주세요"
-                    style="border-radius: 15px; background-color: #f8fafc; border: 1.5px solid #e2e8f0; resize: none;">${resume.self_intro}</textarea>
+                    style="border-radius: 15px; background-color: #f8fafc; border: 1.5px solid #e2e8f0; resize: none;">${resume.resume_introduce}</textarea>
                 </div>
               </div>
 

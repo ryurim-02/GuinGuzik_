@@ -1,4 +1,4 @@
-package kr.resume.dao;
+﻿package kr.resume.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -63,7 +63,7 @@ public class ResumeDAO {
         try {
             conn = DBUtil.getConnection();
             pstmt = conn.prepareStatement(
-                "SELECT * FROM resume WHERE resume_num = ?");
+                "SELECT * FROM user_resume WHERE resume_num = ?");
             pstmt.setLong(1, resume_num);
             rs = pstmt.executeQuery();
             if (rs.next()) {
@@ -195,7 +195,7 @@ public class ResumeDAO {
 
             // resume 삭제
             pstmt2 = conn.prepareStatement(
-                "DELETE FROM resume WHERE resume_num = ? AND user_num = ?");
+                "DELETE FROM user_resume WHERE resume_num = ? AND user_num = ?");
             pstmt2.setLong(1, resume_num);
             pstmt2.setLong(2, user_num);
             pstmt2.executeUpdate();
@@ -464,51 +464,5 @@ public class ResumeDAO {
         return resume_num;
     }
 
-    // ========== Connection 공유 버전 (experience 테이블용) ==========
-    public void insertExperienceWithConn(ExperienceVO vo, Connection conn) throws Exception {
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
-        long exp_num = 0;
-        int cnt = 0;
-
-        try {
-            System.out.println("[DAO insertExperienceWithConn] resume_num=" + vo.getResume_num() 
-                             + ", user_num=" + vo.getUser_num());
-
-            if (vo.getResume_num() <= 0) {
-                throw new Exception("resume_num이 0입니다!");
-            }
-
-            // exp_num 시퀀스 채번
-            pstmt = conn.prepareStatement("SELECT exp_seq.NEXTVAL FROM dual");
-            rs = pstmt.executeQuery();
-            if (rs.next()) exp_num = rs.getLong(1);
-
-            // INSERT 문
-            pstmt = conn.prepareStatement("""
-                INSERT INTO experience
-                (exp_num, user_num, resume_num, job_num,
-                 exp_company_name, exp_start_date, exp_end_date, exp_desc)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """);
-
-            pstmt.setLong(++cnt, exp_num);
-            pstmt.setLong(++cnt, vo.getUser_num());
-            pstmt.setLong(++cnt, vo.getResume_num());
-            pstmt.setInt(++cnt, vo.getJob_num());
-            pstmt.setString(++cnt, vo.getExp_company_name());
-            pstmt.setDate(++cnt, vo.getExp_start_date());
-            pstmt.setDate(++cnt, vo.getExp_end_date());
-            pstmt.setString(++cnt, vo.getExp_desc());
-
-            pstmt.executeUpdate();
-            System.out.println("[DAO] experience 저장 성공! exp_num = " + exp_num);
-
-        } catch (Exception e) {
-            System.out.println("[DAO insertExperienceWithConn] 실패: " + e.getMessage());
-            throw new Exception(e);
-        } finally {
-            DBUtil.executeClose(rs, pstmt, null);
-        }
-    }
+ 
 }
