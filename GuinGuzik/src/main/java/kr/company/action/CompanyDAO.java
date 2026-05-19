@@ -353,12 +353,13 @@ public class CompanyDAO {
 	
 	//림
 	// 가입 신청/승인/반려 기업 수
-	public int getAdminCompanyCount(String keyfield, String keyword, String approval_status) throws Exception {
+	public int getAdminCompanyCount(String keyfield, String keyword,String approval_status, String company_status) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
 		String sql = null;
 		boolean isSearch = false;
+		boolean isCompanyStatus = false;
 		int count = 0;
 
 		try {
@@ -366,6 +367,15 @@ public class CompanyDAO {
 
 			sql = "SELECT COUNT(*) FROM company_profile "
 			    + "WHERE approval_status = ? ";
+
+			// 승인된 기업 탭에서만 활성/정지/탈퇴 필터 적용
+			if ("승인".equals(approval_status)
+					&& company_status != null
+					&& !"".equals(company_status.trim())
+					&& !"전체".equals(company_status)) {
+				sql += "AND company_status = ? ";
+				isCompanyStatus = true;
+			}
 
 			if (keyword != null && !"".equals(keyword.trim())) {
 				if ("company_name".equals(keyfield)) {
@@ -384,10 +394,16 @@ public class CompanyDAO {
 			}
 
 			pstmt = conn.prepareStatement(sql);
-			pstmt.setString(1, approval_status);
+
+			int cnt = 0;
+			pstmt.setString(++cnt, approval_status);
+
+			if (isCompanyStatus) {
+				pstmt.setString(++cnt, company_status);
+			}
 
 			if (isSearch) {
-				pstmt.setString(2, "%" + keyword.trim() + "%");
+				pstmt.setString(++cnt, "%" + keyword.trim() + "%");
 			}
 
 			rs = pstmt.executeQuery();
@@ -404,22 +420,35 @@ public class CompanyDAO {
 	}
 
 	// 가입 신청/승인/반려 기업 목록
-	public List<CompanyVO> getAdminCompanyList(int start, int end,
-			String keyfield, String keyword, String approval_status) throws Exception {
+	public List<CompanyVO> getAdminCompanyList(int start, int end,String keyfield, String keyword, String approval_status,String company_status) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
 		List<CompanyVO> list = new ArrayList<CompanyVO>();
 		String sql = null;
 		boolean isSearch = false;
+		boolean isCompanyStatus = false;
 
 		try {
 			conn = DBUtil.getConnection();
 
 			sql = "SELECT company_num, company_id, company_name, biz_reg_no, "
-				    + "ceo_name, rep_name, approval_status, company_status, approved_once, company_created_at "
+				    + "ceo_name, rep_name, emp_count, founded_date, "
+				    + "net_profit, sales_profit, company_zipcode, company_addr1, company_addr2, "
+				    + "job_num, region_num, company_desc, "
+				    + "approval_status, company_status, approved_once, "
+				    + "company_created_at, company_updated_at "
 				    + "FROM company_profile "
 				    + "WHERE approval_status = ? ";
+
+			// 승인된 기업 탭에서만 전체/활성/정지/탈퇴 필터 적용
+			if ("승인".equals(approval_status)
+					&& company_status != null
+					&& !"".equals(company_status.trim())
+					&& !"전체".equals(company_status)) {
+				sql += "AND company_status = ? ";
+				isCompanyStatus = true;
+			}
 
 			if (keyword != null && !"".equals(keyword.trim())) {
 				if ("company_name".equals(keyfield)) {
@@ -444,6 +473,10 @@ public class CompanyDAO {
 			int cnt = 0;
 			pstmt.setString(++cnt, approval_status);
 
+			if (isCompanyStatus) {
+				pstmt.setString(++cnt, company_status);
+			}
+
 			if (isSearch) {
 				pstmt.setString(++cnt, "%" + keyword.trim() + "%");
 			}
@@ -466,7 +499,21 @@ public class CompanyDAO {
 				company.setCompany_status(rs.getString("company_status"));
 				company.setApproved_once(rs.getString("approved_once"));
 				company.setCompany_created_at(rs.getDate("company_created_at"));
+				company.setCompany_updated_at(rs.getDate("company_updated_at"));
 
+				
+				company.setEmp_count(rs.getInt("emp_count"));
+				company.setFounded_Date(rs.getDate("founded_date"));
+				company.setNet_profit(rs.getLong("net_profit"));
+				company.setSales_profit(rs.getLong("sales_profit"));
+				company.setCompany_zipcode(rs.getString("company_zipcode"));
+				company.setCompany_addr1(rs.getString("company_addr1"));
+				company.setCompany_addr2(rs.getString("company_addr2"));
+				company.setJob_num(rs.getInt("job_num"));
+				company.setRegion_num(rs.getInt("region_num"));
+				company.setCompany_desc(rs.getString("company_desc"));
+				
+				
 				list.add(company);
 			}
 
@@ -662,7 +709,7 @@ public class CompanyDAO {
 			pstmt.setString(++cnt, vo.getRep_name());
 			pstmt.setInt(++cnt, vo.getEmp_count());
 			pstmt.setDate(++cnt, vo.getFounded_Date());
-			pstmt.setLong(++cnt, vo.getNet_profit());
+			pstmt.setLong(++cnt, vo.getNet_profit());PreparedStatement pstmt3 = null;
 			pstmt.setLong(++cnt, vo.getSales_profit());
 			pstmt.setString(++cnt, vo.getCompany_zipcode());
 			pstmt.setString(++cnt, vo.getCompany_addr1());
@@ -738,7 +785,7 @@ public class CompanyDAO {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		PreparedStatement pstmt2 = null;
-		PreparedStatement pstmt3 = null;
+		//PreparedStatement pstmt3 = null;
 
 		try {
 			conn = DBUtil.getConnection();
@@ -868,5 +915,157 @@ public class CompanyDAO {
 			DBUtil.executeClose(null, pstmt, conn);
 		}
 	}
+	
+	
+	
+	// 관리자 - 기업 30일 정지
+	public void stopCompany30Days(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+
+			String sql = """
+					UPDATE user_account
+					SET stop_type = 1,
+					    stop_end_date = SYSDATE + 30
+					WHERE user_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			pstmt.executeUpdate();
+
+			sql = """
+					UPDATE company_profile
+					SET company_status = '정지',
+					    company_updated_at = SYSDATE
+					WHERE company_num = ?
+					""";
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setLong(1, company_num);
+			pstmt2.executeUpdate();
+
+			conn.commit();
+
+		} catch (Exception e) {
+			if (conn != null) conn.rollback();
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+
+	// 관리자 - 기업 영구 정지
+	public void stopCompanyPermanent(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+
+			String sql = """
+					UPDATE user_account
+					SET stop_type = 2,
+					    stop_end_date = NULL
+					WHERE user_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			pstmt.executeUpdate();
+
+			sql = """
+					UPDATE company_profile
+					SET company_status = '정지',
+					    company_updated_at = SYSDATE
+					WHERE company_num = ?
+					""";
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setLong(1, company_num);
+			pstmt2.executeUpdate();
+
+			conn.commit();
+
+		} catch (Exception e) {
+			if (conn != null) conn.rollback();
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+
+	// 관리자 - 기업 정지 해제
+	public void releaseCompanyStop(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+
+			String sql = """
+					UPDATE user_account
+					SET stop_type = 0,
+					    stop_end_date = NULL
+					WHERE user_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			pstmt.executeUpdate();
+
+			sql = """
+					UPDATE company_profile
+					SET company_status = '활성',
+					    company_updated_at = SYSDATE
+					WHERE company_num = ?
+					""";
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setLong(1, company_num);
+			pstmt2.executeUpdate();
+
+			conn.commit();
+
+		} catch (Exception e) {
+			if (conn != null) conn.rollback();
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+
+	// 관리자 - 기업 탈퇴 처리
+	public void withdrawCompany(long company_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String sql = """
+					UPDATE company_profile
+					SET company_status = '탈퇴',
+					    company_updated_at = SYSDATE
+					WHERE company_num = ?
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, company_num);
+			pstmt.executeUpdate();
+
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	
+	
+	
 	
 }

@@ -10,6 +10,7 @@ import kr.company.action.CompanyVO;
 import kr.controller.Action;
 import kr.util.PagingUtil;
 
+
 public class AdminCompanyManageAction implements Action{
 
 	@Override
@@ -28,12 +29,19 @@ public class AdminCompanyManageAction implements Action{
 			approval_status = "대기";
 		}
 
+		String company_status = request.getParameter("company_status");
+
+		if(company_status == null || company_status.equals("")) {
+			company_status = "전체";
+		}
+
 		CompanyDAO dao = CompanyDAO.companyInstance();
 
 		int count = dao.getAdminCompanyCount(
 				keyfield,
 				keyword,
-				approval_status);
+				approval_status,
+				company_status);
 		
 		int pageNumInt = Integer.parseInt(pageNum);
 		int rowCount = 10;
@@ -61,7 +69,8 @@ public class AdminCompanyManageAction implements Action{
 					page.getEndRow(),
 					keyfield,
 					keyword,
-					approval_status);
+					approval_status,
+					company_status);
 		}
 
 		request.setAttribute("count", count);
@@ -69,6 +78,7 @@ public class AdminCompanyManageAction implements Action{
 		request.setAttribute("page", page.getPage());
 
 		request.setAttribute("approval_status", approval_status);
+		request.setAttribute("company_status", company_status);
 
 		return "admin/companyManage.jsp";
 	}

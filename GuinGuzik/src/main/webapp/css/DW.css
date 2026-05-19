@@ -1289,3 +1289,13 @@ tr:hover td {
 	color: #2563eb;
 }
 
+.login-error-message {
+	background: #fde8e8;
+	color: #dc2626;
+	font-weight: bold;
+	font-size: 14px;
+	padding: 14px 16px;
+	border-radius: 6px;
+	margin-bottom: 18px;
+	text-align: center;
+}

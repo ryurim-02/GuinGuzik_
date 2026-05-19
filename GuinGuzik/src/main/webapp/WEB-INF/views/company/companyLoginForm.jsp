@@ -38,6 +38,11 @@
     </a>
 
 </div>
+<c:if test="${!empty error_msg}">
+	<div class="login-error-message">
+		${error_msg}
+	</div>
+</c:if>
 <form action="companyLogin.do" method="post">
 
     <div class="login-form-group">
@@ -76,7 +81,7 @@
             <!-- 로그인 버튼 -->
             <input type="submit"
                     class="login-submit-btn" value="로그인">
-            </input>
+         
 
         </form>
 

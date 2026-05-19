@@ -23,9 +23,9 @@ public class CompanyLoginAction implements Action{
 		}
 		if(check) {//비밀번호 일치 하면
 			if(company.getUser_auth() == 0 && company.getStop_type() == 1) {
-					request.setAttribute("notice_msg", "귀하는 운영정책 위반으로 인하여 제재를 받았습니다." + "정지일 :"+company.getStop_end_time());
-					request.setAttribute("notice_url", request.getContextPath()+"/company/companyLoginForm.do");
-					return "common/alert_view.jsp";
+				request.setAttribute("notice_msg", "귀하는 운영정책 위반으로 인하여 제재를 받았습니다." + "정지일 :"+company.getStop_end_time());
+				request.setAttribute("notice_url", request.getContextPath()+"/company/companyLoginForm.do");
+				return "common/alert_view.jsp";
 			}else if(company.getUser_auth() == 0 && company.getStop_type() == 2) {
 				request.setAttribute("notice_msg", "귀하는 운영정책 위반으로 인하여 제재를 받았습니다." + "정지일 :"+company.getStop_end_time());
 				request.setAttribute("notice_url", request.getContextPath()+"/company/companyLoginForm.do");
@@ -33,6 +33,17 @@ public class CompanyLoginAction implements Action{
 			}
 			
 			
+			// 기업 상태가 정지인 경우 로그인 차단
+			if("정지".equals(company.getCompany_status())) {
+				request.setAttribute("error_msg", "정지된 기업 계정입니다. 관리자에게 문의하세요.");
+				return "company/companyLogin.jsp";
+			}
+
+			// 기업 상태가 탈퇴인 경우 로그인 차단
+			if("탈퇴".equals(company.getCompany_status())) {
+				request.setAttribute("error_msg", "탈퇴 처리된 기업 계정입니다.");
+				return "company/companyLogin.jsp";
+			}
 			
 			HttpSession session = request.getSession();
 			session.setAttribute("user_num", company.getUser_num());//사용자 고유 번호
@@ -46,10 +57,8 @@ public class CompanyLoginAction implements Action{
 			session.setAttribute("company_status", company.getCompany_status());
 			session.setAttribute("approved_once", company.getApproved_once());
 
-			
 			return "redirect:/main/main.do";//메인페이지로 귀환
 		}
-		
 		
 		return "company/companyLogin.jsp";
 	}
