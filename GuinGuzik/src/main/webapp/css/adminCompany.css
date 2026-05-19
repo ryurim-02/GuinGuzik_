@@ -546,3 +546,9 @@ body {
 	justify-content: center;
 	gap: 12px;
 }
+.company-modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 24px;
+}

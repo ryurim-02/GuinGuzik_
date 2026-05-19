@@ -30,6 +30,33 @@ public class CompanyVO {
 	private Date company_created_at; //계정 생성 날짜
 	private Date company_updated_at; //계정 수정 날짜
 	private String approved_once;
+	private String request_type;
+	
+	
+	// 기업 정보 수정 요청 임시저장 값
+	private String update_company_name;
+	private String update_biz_reg_no;
+	private String update_ceo_name;
+	private String update_rep_name;
+	private int update_emp_count;
+	private Date update_founded_date;
+	private long update_net_profit;
+	private long update_sales_profit;
+	private String update_company_zipcode;
+	private String update_company_addr1;
+	private String update_company_addr2;
+	private int update_job_num;
+	private int update_region_num;
+	private String update_company_desc;
+	
+	public String getRequest_type() {
+		return request_type;
+	}
+
+	public void setRequest_type(String request_type) {
+		this.request_type = request_type;
+	}
+	
 	
 	
 	public String getApproved_once() {
@@ -236,5 +263,122 @@ public class CompanyVO {
 	public void setCompany_updated_at(Date company_updated_at) {
 		this.company_updated_at = company_updated_at;
 	}
+	
+	
+	
+	
+	public String getUpdate_company_name() {
+		return update_company_name;
+	}
+
+	public void setUpdate_company_name(String update_company_name) {
+		this.update_company_name = update_company_name;
+	}
+
+	public String getUpdate_biz_reg_no() {
+		return update_biz_reg_no;
+	}
+
+	public void setUpdate_biz_reg_no(String update_biz_reg_no) {
+		this.update_biz_reg_no = update_biz_reg_no;
+	}
+
+	public String getUpdate_ceo_name() {
+		return update_ceo_name;
+	}
+
+	public void setUpdate_ceo_name(String update_ceo_name) {
+		this.update_ceo_name = update_ceo_name;
+	}
+
+	public String getUpdate_rep_name() {
+		return update_rep_name;
+	}
+
+	public void setUpdate_rep_name(String update_rep_name) {
+		this.update_rep_name = update_rep_name;
+	}
+
+	public int getUpdate_emp_count() {
+		return update_emp_count;
+	}
+
+	public void setUpdate_emp_count(int update_emp_count) {
+		this.update_emp_count = update_emp_count;
+	}
+
+	public Date getUpdate_founded_date() {
+		return update_founded_date;
+	}
+
+	public void setUpdate_founded_date(Date update_founded_date) {
+		this.update_founded_date = update_founded_date;
+	}
+
+	public long getUpdate_net_profit() {
+		return update_net_profit;
+	}
+
+	public void setUpdate_net_profit(long update_net_profit) {
+		this.update_net_profit = update_net_profit;
+	}
+
+	public long getUpdate_sales_profit() {
+		return update_sales_profit;
+	}
+
+	public void setUpdate_sales_profit(long update_sales_profit) {
+		this.update_sales_profit = update_sales_profit;
+	}
+
+	public String getUpdate_company_zipcode() {
+		return update_company_zipcode;
+	}
+
+	public void setUpdate_company_zipcode(String update_company_zipcode) {
+		this.update_company_zipcode = update_company_zipcode;
+	}
+
+	public String getUpdate_company_addr1() {
+		return update_company_addr1;
+	}
+
+	public void setUpdate_company_addr1(String update_company_addr1) {
+		this.update_company_addr1 = update_company_addr1;
+	}
+
+	public String getUpdate_company_addr2() {
+		return update_company_addr2;
+	}
+
+	public void setUpdate_company_addr2(String update_company_addr2) {
+		this.update_company_addr2 = update_company_addr2;
+	}
+
+	public int getUpdate_job_num() {
+		return update_job_num;
+	}
+
+	public void setUpdate_job_num(int update_job_num) {
+		this.update_job_num = update_job_num;
+	}
+
+	public int getUpdate_region_num() {
+		return update_region_num;
+	}
+
+	public void setUpdate_region_num(int update_region_num) {
+		this.update_region_num = update_region_num;
+	}
+
+	public String getUpdate_company_desc() {
+		return update_company_desc;
+	}
+
+	public void setUpdate_company_desc(String update_company_desc) {
+		this.update_company_desc = update_company_desc;
+	}
+	
+	
 	
 }
