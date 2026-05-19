@@ -44,7 +44,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="${pageContext.request.contextPath}/jobseeker/updateUserForm.do">
         <i class="bi bi-star-fill"></i> 회원정보수정
       </a>
     </li>

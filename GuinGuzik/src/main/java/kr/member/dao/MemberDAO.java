@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 import org.mindrot.jbcrypt.BCrypt;
+import java.sql.Date;
 
 import kr.util.DBUtil;
 
@@ -634,5 +635,94 @@ public class MemberDAO {
 			DBUtil.executeClose(null, pstmt, conn);
 		}
 	}
-	
+	// 회원 정보 조회 (마이페이지, 수정폼용)
+	public MemberVO getUser(long user_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    MemberVO member = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        String sql = """
+	            SELECT user_num, user_id, user_name, user_email, user_phone, 
+	                   user_birth_dt, user_gender_cd, user_zipcode, 
+	                   user_addr1, user_addr2, user_created_at, 
+	                   job_num, region_num, user_update_at
+	            FROM user_detail 
+	            WHERE user_num = ?
+	            """;
+	        
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, user_num);
+
+	        rs = pstmt.executeQuery();
+	        if (rs.next()) {
+	            member = new MemberVO();
+	            
+	            member.setUser_num(rs.getLong("user_num"));
+	            member.setUser_id(rs.getString("user_id"));           // VO가 int로 되어있음
+	            member.setUser_name(rs.getString("user_name"));
+	            member.setUser_email(rs.getString("user_email"));
+	            member.setUser_phone(rs.getString("user_phone"));
+	            member.setUser_birth_dt(rs.getString("user_birth_dt")); // String 타입
+	            member.setUser_gender_cd(rs.getString("user_gender_cd") != null ? 
+	                                   rs.getString("user_gender_cd").charAt(0) : 'M');
+	            member.setUser_zipcode(rs.getString("user_zipcode"));
+	            member.setUser_addr1(rs.getString("user_addr1"));
+	            member.setUser_addr2(rs.getString("user_addr2"));
+	            member.setJob_num(rs.getInt("job_num"));
+	            member.setRegion_num(rs.getInt("region_num"));
+	            // 필요시 created_at, update_at 등 추가
+	        }
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+	    return member;
+	}
+	// 회원정보 수정
+	public int updateUser(MemberVO vo) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    int result = 0;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        String sql = """
+	            UPDATE user_detail 
+	            SET user_email = ?,
+	                user_phone = ?,
+	                user_birth_dt = ?,
+	                user_gender_cd = ?,
+	                user_zipcode = ?,
+	                user_addr1 = ?,
+	                user_addr2 = ?,
+	                user_update_at = SYSDATE
+	            WHERE user_num = ?
+	            """;
+	        
+	        pstmt = conn.prepareStatement(sql);
+	        
+	        int cnt = 0;
+	        pstmt.setString(++cnt, vo.getUser_email());
+	        pstmt.setString(++cnt, vo.getUser_phone());
+	        pstmt.setString(++cnt, vo.getUser_birth_dt());
+	        pstmt.setString(++cnt, vo.getUser_gender_cd() != '\0' ? String.valueOf(vo.getUser_gender_cd()) : "M");
+	        pstmt.setString(++cnt, vo.getUser_zipcode());
+	        pstmt.setString(++cnt, vo.getUser_addr1());
+	        pstmt.setString(++cnt, vo.getUser_addr2());
+	        pstmt.setLong(++cnt, vo.getUser_num());
+
+	        result = pstmt.executeUpdate();
+	        
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
+	    return result;
+	}
 }
