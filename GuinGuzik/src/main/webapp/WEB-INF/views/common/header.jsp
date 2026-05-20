@@ -5,6 +5,10 @@
 <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
+<script>
+  const contextPath = "${pageContext.request.contextPath}";
+  const loginUserNum = "${user_num}";
+</script>
 <script defer src="${pageContext.request.contextPath}/js/app.js"></script>
 
 <header class="header">
