@@ -15,7 +15,8 @@ public class ResumeVO {
 	private long job_num;
 	private String is_opened;
 	private String is_deleted;
-
+	private List<CareerVO> careerList;
+	
 	public String getResume_education() {
 		return resume_education;
 	}
@@ -82,6 +83,13 @@ public class ResumeVO {
 	}
 	public void setIs_deleted(String is_deleted) {
 		this.is_deleted = is_deleted;
+	}
+	
+	public List<CareerVO> getCareerList() {
+		return careerList;
+	}
+	public void setCareerList(List<CareerVO> careerList) {
+		this.careerList = careerList;
 	}
 	@Override
 	public String toString() {

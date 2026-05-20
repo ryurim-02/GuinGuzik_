@@ -40,7 +40,6 @@ public class ResumeDAO {
                 vo.setJob_num(rs.getInt("job_num"));
                 vo.setIs_opened(rs.getString("is_opened"));
                 vo.setResume_created_at(rs.getDate("resume_created_at"));
-                //vo.setUpdated_at(rs.getDate("updated_at"));
                 list.add(vo);
             }
         } catch (Exception e) {
@@ -52,7 +51,7 @@ public class ResumeDAO {
     }
 
     // ══════════════════════════════
-    // 이력서 상세 조회
+    // 이력서 상세 조회 (수정 폼용 - 모든 필드 + 경력 목록 로딩)
     // ══════════════════════════════
     public ResumeVO getResume(long resume_num) throws Exception {
         Connection conn = null;
@@ -71,14 +70,15 @@ public class ResumeDAO {
                 vo.setResume_num(rs.getLong("resume_num"));
                 vo.setUser_num(rs.getLong("user_num"));
                 vo.setResume_title(rs.getString("resume_title"));
-                vo.setJob_num(rs.getInt("job_num"));
-               //vo.setEducation(rs.getString("education"));
-                //vo.setSelf_intro(rs.getString("self_intro"));
-                //vo.setIs_public(rs.getString("is_public"));
-                //vo.setCreated_at(rs.getDate("created_at"));
-                //vo.setUpdated_at(rs.getDate("updated_at"));
-                // EXPERIENCE 테이블에서 경력 목록 조회
-                //vo.setCareerList(getCareerListFromExperience(vo.getUser_num(), resume_num));
+                vo.setResume_education(rs.getString("resume_education"));
+                vo.setResume_introduce(rs.getString("resume_introduce"));
+                vo.setResume_skill(rs.getString("resume_skill"));
+                vo.setJob_num(rs.getLong("job_num"));
+                vo.setIs_opened(rs.getString("is_opened"));
+                vo.setResume_created_at(rs.getDate("resume_created_at"));
+
+                // ★ 경력 목록 로딩 (EXPERIENCE 테이블)
+                vo.setCareerList(getCareerListFromExperience(vo.getUser_num(), resume_num));
             }
         } catch (Exception e) {
             throw new Exception(e);
@@ -104,7 +104,6 @@ public class ResumeDAO {
             conn = DBUtil.getConnection();
             conn.setAutoCommit(false);
 
-            // 시퀀스 채번
             pstmt = conn.prepareStatement("SELECT resume_seq.NEXTVAL FROM dual");
             rs = pstmt.executeQuery();
             if (rs.next()) {
@@ -114,9 +113,9 @@ public class ResumeDAO {
 
             pstmt2 = conn.prepareStatement("""
                 INSERT INTO user_resume
-                (resume_num, user_num, resume_title, resume_education,resume_introduce,resume_skill,
+                (resume_num, user_num, resume_title, resume_education, resume_introduce, resume_skill,
                  job_num, is_opened)
-                VALUES (? ,?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """);
             pstmt2.setLong(++cnt, resume_num);
             pstmt2.setLong(++cnt, vo.getUser_num());
@@ -126,24 +125,25 @@ public class ResumeDAO {
             pstmt2.setString(++cnt, vo.getResume_skill());
             pstmt2.setLong(++cnt, vo.getJob_num());
             pstmt2.setString(++cnt, vo.getIs_opened());
-            
+
             int result = pstmt2.executeUpdate();
             System.out.println("[DAO] insertResume 실행 결과: " + result + "건, resume_num=" + resume_num);
-            
-            
+
             conn.commit();
         } catch (Exception e) {
-        	conn.rollback();
+            conn.rollback();
             System.out.println("[DAO] insertResume 에러: " + e.getMessage());
             throw new Exception(e);
         } finally {
-            DBUtil.executeClose(rs, pstmt, conn);
+            DBUtil.executeClose(rs, pstmt, null);
+            DBUtil.executeClose(null, pstmt2, null);
+            DBUtil.executeClose(null, pstmt3, conn);
         }
         return resume_num;
     }
 
     // ══════════════════════════════
-    // 이력서 수정
+    // 이력서 수정 (user_resume 테이블 전체 필드 업데이트)
     // ══════════════════════════════
     public void updateResume(ResumeVO vo) throws Exception {
         Connection conn = null;
@@ -153,19 +153,24 @@ public class ResumeDAO {
         try {
             conn = DBUtil.getConnection();
             pstmt = conn.prepareStatement("""
-                UPDATE resume
-                SET resume_title = ?, job_num = ?,
-                    education = ?, self_intro = ?,
-                    is_public = ?, updated_at = SYSDATE
+                UPDATE user_resume
+                SET resume_title    = ?,
+                    resume_education = ?,
+                    resume_introduce = ?,
+                    resume_skill     = ?,
+                    job_num          = ?,
+                    is_opened        = ?,
+                    resume_modify_dt = SYSDATE
                 WHERE resume_num = ? AND user_num = ?
                 """);
             pstmt.setString(++cnt, vo.getResume_title());
-           pstmt.setLong(++cnt, vo.getJob_num());
-           //pstmt.setString(++cnt, vo.Education());
-           // pstmt.setString(++cnt, vo.getSelf_intro());
-           // pstmt.setString(++cnt, vo.getIs_public());
-            pstmt.setLong(++cnt, vo.getResume_num());
-            pstmt.setLong(++cnt, vo.getUser_num());
+            pstmt.setString(++cnt, vo.getResume_education());
+            pstmt.setString(++cnt, vo.getResume_introduce());
+            pstmt.setString(++cnt, vo.getResume_skill());
+            pstmt.setLong(++cnt,   vo.getJob_num());
+            pstmt.setString(++cnt, vo.getIs_opened() != null ? vo.getIs_opened() : "N");
+            pstmt.setLong(++cnt,   vo.getResume_num());
+            pstmt.setLong(++cnt,   vo.getUser_num());
             pstmt.executeUpdate();
         } catch (Exception e) {
             throw new Exception(e);
@@ -186,14 +191,12 @@ public class ResumeDAO {
             conn = DBUtil.getConnection();
             conn.setAutoCommit(false);
 
-            // EXPERIENCE 먼저 삭제
             pstmt = conn.prepareStatement(
                 "DELETE FROM experience WHERE user_num = ? AND resume_num = ?");
             pstmt.setLong(1, user_num);
             pstmt.setLong(2, resume_num);
             pstmt.executeUpdate();
 
-            // resume 삭제
             pstmt2 = conn.prepareStatement(
                 "DELETE FROM user_resume WHERE resume_num = ? AND user_num = ?");
             pstmt2.setLong(1, resume_num);
@@ -211,7 +214,7 @@ public class ResumeDAO {
     }
 
     // ══════════════════════════════
-    // EXPERIENCE 테이블에서 경력 목록 조회 (이력서 수정 시 불러오기)
+    // EXPERIENCE 테이블에서 경력 목록 조회
     // ══════════════════════════════
     public List<CareerVO> getCareerListFromExperience(long user_num, long resume_num) throws Exception {
         Connection conn = null;
@@ -222,8 +225,8 @@ public class ResumeDAO {
         try {
             conn = DBUtil.getConnection();
             pstmt = conn.prepareStatement("""
-                SELECT exp_num, exp_company_name, exp_start_date,
-                       exp_end_date, exp_desc
+                SELECT exp_num, job_num, exp_company_name,
+                       exp_start_date, exp_end_date, exp_desc
                 FROM experience
                 WHERE user_num = ? AND resume_num = ?
                 ORDER BY exp_start_date
@@ -235,6 +238,7 @@ public class ResumeDAO {
                 CareerVO c = new CareerVO();
                 c.setCareer_num(rs.getLong("exp_num"));
                 c.setResume_num(resume_num);
+                c.setJob_num(rs.getInt("job_num"));
                 c.setCompany_name(rs.getString("exp_company_name"));
                 c.setStart_date(rs.getDate("exp_start_date"));
                 c.setEnd_date(rs.getDate("exp_end_date"));
@@ -262,7 +266,7 @@ public class ResumeDAO {
         try {
             conn = DBUtil.getConnection();
 
-            System.out.println("[DAO insertExperience] 받은 resume_num = " + vo.getResume_num() 
+            System.out.println("[DAO insertExperience] 받은 resume_num = " + vo.getResume_num()
                              + ", user_num = " + vo.getUser_num());
 
             if (vo.getResume_num() <= 0) {
@@ -282,12 +286,12 @@ public class ResumeDAO {
             pstmt.setLong(++cnt, exp_num);
             pstmt.setLong(++cnt, vo.getUser_num());
             pstmt.setLong(++cnt, vo.getResume_num());
-            pstmt.setInt(++cnt, vo.getJob_num());
+            pstmt.setInt(++cnt,  vo.getJob_num());
             pstmt.setString(++cnt, vo.getExp_company_name());
             pstmt.setDate(++cnt, vo.getExp_start_date());
             pstmt.setDate(++cnt, vo.getExp_end_date());
             pstmt.setString(++cnt, vo.getExp_desc());
-            
+
             pstmt.executeUpdate();
             System.out.println("[DAO] experience 저장 성공! exp_num=" + exp_num);
 
@@ -332,7 +336,7 @@ public class ResumeDAO {
         try {
             conn = DBUtil.getConnection();
             pstmt = conn.prepareStatement(
-                "SELECT COUNT(*) FROM resume WHERE user_num = ?");
+                "SELECT COUNT(*) FROM user_resume WHERE user_num = ?");
             pstmt.setLong(1, user_num);
             rs = pstmt.executeQuery();
             if (rs.next()) count = rs.getInt(1);
@@ -343,44 +347,10 @@ public class ResumeDAO {
         }
         return count;
     }
-    public long insertResumeWithConn(ResumeVO vo) throws Exception {
-    	Connection conn = null;
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
-        long resume_num = 0;
-        int cnt = 0;
 
-        try {
-        	conn = DBUtil.getConnection();
-            pstmt = conn.prepareStatement("SELECT resume_seq.NEXTVAL FROM dual");
-            rs = pstmt.executeQuery();
-            if (rs.next()) resume_num = rs.getLong(1);
-
-            pstmt = conn.prepareStatement("""
-                INSERT INTO resume 
-                (resume_num, user_num, resume_title, job_num,
-                 education, self_intro, is_public, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, SYSDATE)
-                """);
-
-            pstmt.setLong(++cnt, resume_num);
-            pstmt.setLong(++cnt, vo.getUser_num());
-            pstmt.setString(++cnt, vo.getResume_title());
-           // pstmt.setInt(++cnt, vo.getJob_num());
-           // pstmt.setString(++cnt, vo.getEducation());
-           // pstmt.setString(++cnt, vo.getSelf_intro());
-           // pstmt.setString(++cnt, vo.getIs_public() != null ? vo.getIs_public() : "N");
-
-            pstmt.executeUpdate();
-            System.out.println("[DAO] insertResumeWithConn 성공 → resume_num = " + resume_num);
-
-        } finally {
-            DBUtil.executeClose(rs, pstmt, null);
-        }
-        return resume_num;
-    }
-
- // Connection을 공유하는 버전
+    // ══════════════════════════════
+    // Connection 공유 버전 (insertExperienceWithConn)
+    // ══════════════════════════════
     public void insertExperienceWithConn(ExperienceVO vo, Connection conn) throws Exception {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
@@ -388,14 +358,13 @@ public class ResumeDAO {
         int cnt = 0;
 
         try {
-            System.out.println("[DAO insertExperienceWithConn] 받은 값 → resume_num=" 
+            System.out.println("[DAO insertExperienceWithConn] resume_num="
                              + vo.getResume_num() + ", user_num=" + vo.getUser_num());
 
             if (vo.getResume_num() <= 0) {
                 throw new Exception("resume_num이 0입니다! FK 에러 발생 예정");
             }
 
-            // exp_num 시퀀스
             pstmt = conn.prepareStatement("SELECT exp_seq.NEXTVAL FROM dual");
             rs = pstmt.executeQuery();
             if (rs.next()) exp_num = rs.getLong(1);
@@ -406,11 +375,10 @@ public class ResumeDAO {
                  exp_company_name, exp_start_date, exp_end_date, exp_desc)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """);
-
             pstmt.setLong(++cnt, exp_num);
             pstmt.setLong(++cnt, vo.getUser_num());
-            pstmt.setLong(++cnt, vo.getResume_num());     // ← 가장 중요
-            pstmt.setInt(++cnt, vo.getJob_num() > 0 ? vo.getJob_num() : 0);
+            pstmt.setLong(++cnt, vo.getResume_num());
+            pstmt.setInt(++cnt,  vo.getJob_num() > 0 ? vo.getJob_num() : 0);
             pstmt.setString(++cnt, vo.getExp_company_name());
             pstmt.setDate(++cnt, vo.getExp_start_date());
             pstmt.setDate(++cnt, vo.getExp_end_date());
@@ -423,10 +391,13 @@ public class ResumeDAO {
             System.out.println("[DAO insertExperienceWithConn] 실패: " + e.getMessage());
             throw new Exception(e);
         } finally {
-            DBUtil.executeClose(rs, pstmt, null);  // conn은 닫지 않음
+            DBUtil.executeClose(rs, pstmt, null);
         }
     }
-    // ========== 신규 추가: Connection 공유 버전 (user_resume 테이블용) ==========
+
+    // ══════════════════════════════
+    // Connection 공유 버전 (insertResumeWithConn)
+    // ══════════════════════════════
     public long insertResumeWithConn(ResumeVO vo, Connection conn) throws Exception {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
@@ -434,18 +405,16 @@ public class ResumeDAO {
         int cnt = 0;
 
         try {
-            // 시퀀스 채번
             pstmt = conn.prepareStatement("SELECT resume_seq.NEXTVAL FROM dual");
             rs = pstmt.executeQuery();
             if (rs.next()) resume_num = rs.getLong(1);
 
             pstmt = conn.prepareStatement("""
                 INSERT INTO user_resume
-                (resume_num, user_num, resume_title, resume_education, 
+                (resume_num, user_num, resume_title, resume_education,
                  resume_introduce, resume_skill, job_num, is_opened)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """);
-
             pstmt.setLong(++cnt, resume_num);
             pstmt.setLong(++cnt, vo.getUser_num());
             pstmt.setString(++cnt, vo.getResume_title());
@@ -459,10 +428,8 @@ public class ResumeDAO {
             System.out.println("[DAO] insertResumeWithConn 성공 → resume_num = " + resume_num);
 
         } finally {
-            DBUtil.executeClose(rs, pstmt, null); // conn은 닫지 않음
+            DBUtil.executeClose(rs, pstmt, null);
         }
         return resume_num;
     }
-
- 
 }
