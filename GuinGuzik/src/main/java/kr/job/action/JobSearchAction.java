@@ -19,22 +19,31 @@ public class JobSearchAction implements Action{
 		if(pageNum == null) pageNum = "1";
 
 		String keyfield = request.getParameter("keyfield");
+		System.out.println("keyfield : " + keyfield);
 		String keyword = request.getParameter("keyword");
 		String contract = request.getParameter("contract");
 		String sort = request.getParameter("sort");
-
-		String jobNumStr = request.getParameter("job_num");
-		String regionNumStr = request.getParameter("region_num");
+		
+		String jobNumStr = request.getParameter("job_detail_num");
+		String regionNumStr = request.getParameter("region_detail_num");
 
 		// null 방지
 		int job_num = 0;
 		int region_num = 0;
 
-		if(jobNumStr != null && !jobNumStr.equals("")) {
+		// 직무 소분류
+		if(jobNumStr != null &&
+			!jobNumStr.equals("0") &&
+			!jobNumStr.equals("")) {
+
 			job_num = Integer.parseInt(jobNumStr);
 		}
 
-		if(regionNumStr != null && !regionNumStr.equals("")) {
+		// 지역 소분류
+		if(regionNumStr != null &&
+			!regionNumStr.equals("0") &&
+			!regionNumStr.equals("")) {
+
 			region_num = Integer.parseInt(regionNumStr);
 		}
 
@@ -64,6 +73,7 @@ public class JobSearchAction implements Action{
 		JobDAO dao = JobDAO.getJobInstance();
 
 		int count = dao.getJobSearchCount(
+				keyfield,
 				keyword,
 				job_num,
 				region_num,
@@ -88,6 +98,7 @@ public class JobSearchAction implements Action{
 			list = dao.getJobSearchList(
 					page.getStartRow(),
 					page.getEndRow(),
+					keyfield,
 					keyword,
 					job_num,
 					region_num,

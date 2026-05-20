@@ -141,6 +141,38 @@ public class ResumeDAO {
         }
         return resume_num;
     }
+    
+    //이력서를 통한 지원하기에서 가져온 이력서가 세션에 저장된 사용자 번호의 것인지 검사하는 메서드
+    public boolean checkResumeOwner(long resume_num, long user_num) throws Exception {
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
+    	String sql = null;
+    	int cnt = 0;
+    	boolean check = false;
+    	
+    	try {
+    		conn = DBUtil.getConnection();
+    		sql = "SELECT COUNT(*) FROM user_resume WHERE resume_num=? AND user_num = ?";
+    		pstmt = conn.prepareStatement(sql);
+    		
+    		pstmt.setLong(++cnt, resume_num);
+    		pstmt.setLong(++cnt, user_num);
+    		rs = pstmt.executeQuery();
+    		if(rs.next()) {
+    			if(rs.getInt(1) > 0) {
+    				check = true;
+    			}
+    		}
+    		
+    	}catch(Exception e) {
+    		throw new Exception(e);
+    	}finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+    	
+    	return check;
+    }
 
     // ══════════════════════════════
     // 이력서 수정 (user_resume 테이블 전체 필드 업데이트)

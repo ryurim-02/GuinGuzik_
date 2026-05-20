@@ -67,6 +67,7 @@ public class LoginAction implements Action {
 		session.setAttribute("user_auth", member.getUser_auth());
 		session.setAttribute("user_name", member.getUser_name());
 		session.setAttribute("user_id",   member.getUser_id());
+		session.setAttribute("user_stop_type", member.getStop_type());
 
 		int auth = member.getUser_auth();
 

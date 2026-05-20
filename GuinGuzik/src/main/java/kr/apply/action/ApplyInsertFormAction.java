@@ -34,9 +34,9 @@ public class ApplyInsertFormAction implements Action{
 			request.setAttribute("notice_url", request.getContextPath()+"/job/jobDetail.do?post_num="+post_num);
 			return "common/alert_view.jsp";
 		}
-		
+		System.out.println("정지타입의 값은 : "+user_stop_type);
 		//정지 타입이 1 이상이거나 null(즉 정지 상태라는 것)
-		if(user_stop_type == null || user_stop_type > 0) {
+		if(user_stop_type == null || user_stop_type > 1) {
 			request.setAttribute("notice_msg", "현재 회원 정지 상태로 지원할 수 없습니다.");
 			request.setAttribute("notice_url", request.getContextPath()+"/job/jobDetail.do?post_num="+post_num);
 			return "common/alert_view.jsp";
@@ -87,7 +87,7 @@ public class ApplyInsertFormAction implements Action{
 		if(resumeList.isEmpty()) {
 			//등록된 이력서가 없으면
 			request.setAttribute("notice_msg","등록된 이력서가 없습니다.");
-			request.setAttribute("notice_url",request.getContextPath()+ "/resume/resumeWriteForm.do");
+			request.setAttribute("notice_url",request.getContextPath()+ "/resume/resumeForm.do");
 
 			return "common/alert_view.jsp";
 		}

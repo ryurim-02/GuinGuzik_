@@ -48,19 +48,19 @@ type="text/css">
 				<select name="keyfield"
 						class="main-search-select">
 
-					<option value="1">
+					<option value="title">
 						제목
 					</option>
 
-					<option value="2">
+					<option value="company">
 						회사
 					</option>
 
-					<option value="3">
+					<option value="job">
 						직무
 					</option>
 
-					<option value="4">
+					<option value="region">
 						지역
 					</option>
 				</select>
@@ -94,7 +94,7 @@ type="text/css">
 
 		</div>
 		
-		<a href="${pageContext.request.contextPath }/jobDetail.do?post_num=${job.post_num}"
+		<a href="${pageContext.request.contextPath }/job/jobDetail.do?post_num=${job.post_num}"
             class="main-job-link">
 		<!-- 공고 카드 리스트 -->
 		<div class="main-job-list">

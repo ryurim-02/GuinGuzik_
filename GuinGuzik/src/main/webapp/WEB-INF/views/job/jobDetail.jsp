@@ -167,8 +167,9 @@
 
 		<div class="job-btn-area">
 
-			<button type="button" class="apply-btn">
-				지원하기
+			<button type="button" class="apply-btn"
+			onclick="location.href='${pageContext.request.contextPath}/apply/applyInsertForm.do?post_num=${job.post_num}'">
+			지원하기
 			</button>
 
 			<button type="button" class="sub-btn">

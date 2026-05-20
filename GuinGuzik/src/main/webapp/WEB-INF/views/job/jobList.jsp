@@ -348,7 +348,33 @@ document.addEventListener('DOMContentLoaded', function(){
 			}
 		});
 	});
+	// 검색 submit 검사
+	const searchForm = document.querySelector('.job-search-form');
 
+	searchForm.addEventListener('submit', function(event){
+
+		const jobMainValue = jobMain.value;
+		const jobDetailValue = jobDetail.value;
+
+		const regionMainValue = regionMain.value;
+		const regionDetailValue = regionDetail.value;
+
+		// 직무 대분류만 선택한 경우
+		if(jobMainValue !== '0' && jobDetailValue === '0'){
+
+			alert('직무 소분류를 선택해주세요.');
+			event.preventDefault();
+			return;
+		}
+
+		// 지역 대분류만 선택한 경우
+		if(regionMainValue !== '0' && regionDetailValue === '0'){
+
+			alert('지역 소분류를 선택해주세요.');
+			event.preventDefault();
+			return;
+		}
+	});
 });
 </script>
 </body>
