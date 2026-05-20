@@ -24,7 +24,7 @@
         <li class="active"><a href="${pageContext.request.contextPath}/resume/resumeList.do"><i class="bi bi-file-earmark-text"></i> 이력서 관리</a></li>
         <li><a href="#"><i class="bi bi-clipboard-check"></i> 입사지원 현황</a></li>
         <li><a href="#"><i class="bi bi-star"></i> 관심 공고</a></li>
-        <li><a href="#"><i class="bi bi-pencil-square"></i> 최종정보 관리</a></li>
+        <li><a href="#"><i class="bi bi-pencil-square"></i>내정보 수정</a></li>
         <li><a href="#"><i class="bi bi-bell"></i> 알림함</a></li>
         <li><a href="#"><i class="bi bi-chat-dots"></i> 문의하기</a></li>
         <li class="logout-item"><a href="${pageContext.request.contextPath}/member/logout.do"><i class="bi bi-box-arrow-right"></i> 로그아웃</a></li>

@@ -622,43 +622,45 @@ public class MemberDAO {
 	}
 
 	// ══════════════════════════════════════════
-	// 회원정보 수정 (마이페이지)
-	// ══════════════════════════════════════════
-	public int updateUser(MemberVO vo) throws Exception {
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		int result = 0;
+		// 회원정보 수정 (마이페이지)
+		// ══════════════════════════════════════════
+		public int updateUser(MemberVO vo) throws Exception {
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			int result = 0;
 
-		try {
-			conn = DBUtil.getConnection();
-			pstmt = conn.prepareStatement("""
-					UPDATE user_detail
-					SET user_email     = ?,
-					    user_phone     = ?,
-					    user_birth_dt  = ?,
-					    user_gender_cd = ?,
-					    user_zipcode   = ?,
-					    user_addr1     = ?,
-					    user_addr2     = ?,
-					    user_update_at = SYSDATE
-					WHERE user_num = ?
-					""");
-			int cnt = 0;
-			pstmt.setString(++cnt, vo.getUser_email());
-			pstmt.setString(++cnt, vo.getUser_phone());
-			pstmt.setString(++cnt, vo.getUser_birth_dt());
-			pstmt.setString(++cnt, vo.getUser_gender_cd() != '\0'
-					? String.valueOf(vo.getUser_gender_cd()) : "M");
-			pstmt.setString(++cnt, vo.getUser_zipcode());
-			pstmt.setString(++cnt, vo.getUser_addr1());
-			pstmt.setString(++cnt, vo.getUser_addr2());
-			pstmt.setLong(++cnt, vo.getUser_num());
-			result = pstmt.executeUpdate();
-		} catch (Exception e) {
-			throw new Exception(e);
-		} finally {
-			DBUtil.executeClose(null, pstmt, conn);
+			try {
+				conn = DBUtil.getConnection();
+				pstmt = conn.prepareStatement("""
+						UPDATE user_detail
+						SET user_name      = ?,  -- 👈 이름 수정 컬럼 추가
+						    user_email     = ?,
+						    user_phone     = ?,
+						    user_birth_dt  = ?,
+						    user_gender_cd = ?,
+						    user_zipcode   = ?,
+						    user_addr1     = ?,
+						    user_addr2     = ?,
+						    user_update_at = SYSDATE
+						WHERE user_num = ?
+						""");
+				int cnt = 0;
+				pstmt.setString(++cnt, vo.getUser_name()); // 👈 1번 파라미터로 이름 세팅 추가
+				pstmt.setString(++cnt, vo.getUser_email());
+				pstmt.setString(++cnt, vo.getUser_phone());
+				pstmt.setString(++cnt, vo.getUser_birth_dt());
+				pstmt.setString(++cnt, vo.getUser_gender_cd() != '\0'
+						? String.valueOf(vo.getUser_gender_cd()) : "M");
+				pstmt.setString(++cnt, vo.getUser_zipcode());
+				pstmt.setString(++cnt, vo.getUser_addr1());
+				pstmt.setString(++cnt, vo.getUser_addr2());
+				pstmt.setLong(++cnt, vo.getUser_num());
+				result = pstmt.executeUpdate();
+			} catch (Exception e) {
+				throw new Exception(e);
+			} finally {
+				DBUtil.executeClose(null, pstmt, conn);
+			}
+			return result;
 		}
-		return result;
-	}
 }

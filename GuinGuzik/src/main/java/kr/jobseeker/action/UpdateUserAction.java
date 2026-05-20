@@ -22,13 +22,19 @@ public class UpdateUserAction implements Action {
 
 		MemberVO vo = new MemberVO();
 		vo.setUser_num(user_num);
+		vo.setUser_name(request.getParameter("user_name"));
 		vo.setUser_email(request.getParameter("user_email"));
 		vo.setUser_phone(request.getParameter("user_phone"));
-		vo.setUser_birth_dt(request.getParameter("user_birth_dt"));
+		String birthDt = request.getParameter("user_birth_dt");
+		if (birthDt != null) {
+		    birthDt = birthDt.replace("-", ""); // "2026-05-20" -> "20260520" (10글자에서 8글자로 변환)
+		}
+		vo.setUser_birth_dt(birthDt);
 		vo.setUser_zipcode(request.getParameter("user_zipcode"));
 		vo.setUser_addr1(request.getParameter("user_addr1"));
 		vo.setUser_addr2(request.getParameter("user_addr2"));
-
+		
+		
 		String gender = request.getParameter("user_gender_cd");
 		if (gender != null && !gender.trim().isEmpty()) {
 			vo.setUser_gender_cd(gender.charAt(0));
@@ -36,9 +42,11 @@ public class UpdateUserAction implements Action {
 
 		MemberDAO dao = MemberDAO.getInstance();
 		int result = dao.updateUser(vo);
-
+		
 		if (result > 0) {
-			// 세션 이름 갱신
+			// 3. 수정 성공 시 세션에 저장된 이름도 새 이름으로 함께 갱신 ⭐️
+			session.setAttribute("user_name", vo.getUser_name());
+			
 			return "redirect:/myPage/JobSeekerMyPage.do";
 		} else {
 			request.setAttribute("member", vo);
