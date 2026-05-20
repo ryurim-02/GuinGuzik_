@@ -1,19 +1,18 @@
 package kr.jobseeker.action;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
 import kr.member.dao.MemberDAO;
 import kr.member.dao.MemberVO;
 
 public class UpdateUserAction implements Action {
+    
 
-    @Override
-    public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-        
-        HttpSession session = request.getSession();
+	@Override
+	public String execute(HttpServletRequest request,HttpServletResponse response) throws Exception {
+		HttpSession session = request.getSession();
         Long user_num = (Long) session.getAttribute("user_num");
         
         // 로그인 체크
@@ -65,5 +64,6 @@ public class UpdateUserAction implements Action {
         }
         
         return "/WEB-INF/views/common/notice.jsp";
-    }
+	
+	}
 }
