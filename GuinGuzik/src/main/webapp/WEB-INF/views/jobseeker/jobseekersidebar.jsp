@@ -39,13 +39,9 @@
         <i class="bi bi-pencil-square"></i> 회원정보수정
       </a>
     </li>
-    <li class="${activeMenu == 'alarm' ? 'active' : ''}">
-      <a href="#">
-        <i class="bi bi-bell-fill"></i> 알림함
-      </a>
-    </li>
+    
     <li class="${activeMenu == 'inquiry' ? 'active' : ''}">
-      <a href="#">
+      <a href="${pageContext.request.contextPath}/inquiry/inquiryList.do">
         <i class="bi bi-chat-dots-fill"></i> 문의하기
       </a>
     </li>

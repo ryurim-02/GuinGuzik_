@@ -26,11 +26,10 @@
       <ul class="jb-menu">
         <li><a href="${pageContext.request.contextPath}/myPage/JobSeekerMyPage.do"><i class="bi bi-house-fill"></i> 사용자 홈</a></li>
         <li class="active"><a href="${pageContext.request.contextPath}/resume/resumeList.do"><i class="bi bi-file-earmark-text"></i> 이력서 관리</a></li>
-        <li><a href="#"><i class="bi bi-clipboard-check"></i> 입사지원 현황</a></li>
+        <li><a href="${pageContext.request.contextPath}/jobseeker/applicationList.do"><i class="bi bi-clipboard-check"></i> 입사지원 현황</a></li>
         <li><a href="#"><i class="bi bi-star"></i> 관심 공고</a></li>
         <li><a href="${pageContext.request.contextPath}/jobseeker/updateUserForm.do"><i class="bi bi-pencil-square"></i> 회원정보수정</a></li>
-        <li><a href="#"><i class="bi bi-bell"></i> 알림함</a></li>
-        <li><a href="#"><i class="bi bi-chat-dots"></i> 문의하기</a></li>
+        <li><a href="${pageContext.request.contextPath}/inquiry/inquiryList.do"><i class="bi bi-chat-dots"></i> 문의하기</a></li>
         <li class="logout-item"><a href="${pageContext.request.contextPath}/member/logout.do"><i class="bi bi-box-arrow-right"></i> 로그아웃</a></li>
       </ul>
     </aside>
@@ -102,15 +101,7 @@
 
   </div>
 
-  <footer class="jb-footer">
-    <div class="f-logo">잡아따</div>
-    <div class="f-links">
-      <a href="#">이용약관</a>
-      <a href="#">개인정보처리방침</a>
-      <a href="#">고객센터</a>
-    </div>
-    <div>© 2026 잡아따(JobAdda). All Rights Reserved.</div>
-  </footer>
+  <jsp:include page="/WEB-INF/views/common/footer.jsp"/>
 
   <script>
   function deleteResume(resume_num) {
