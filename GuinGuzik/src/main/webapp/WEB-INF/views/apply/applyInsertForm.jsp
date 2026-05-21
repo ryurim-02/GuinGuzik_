@@ -60,7 +60,7 @@
 									<span>
 										<c:choose>
 
-											<c:when test="${resume.resume_public == 'Y'}">
+											<c:when test="${resume.is_opened == 'Y'}">
 												공개
 											</c:when>
 
