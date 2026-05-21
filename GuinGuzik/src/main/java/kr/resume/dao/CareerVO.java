@@ -13,7 +13,13 @@ public class CareerVO {
     private String job_desc;     // 업무 내용
     private long user_num;		 // 사용자 번호
  
-    public long getCareer_num()           { return career_num; }
+    public long getUser_num() {
+		return user_num;
+	}
+	public void setUser_num(long user_num) {
+		this.user_num = user_num;
+	}
+	public long getCareer_num()           { return career_num; }
     public void setCareer_num(long v)     { this.career_num = v; }
     public long getResume_num()           { return resume_num; }
     public void setResume_num(long v)     { this.resume_num = v; }
