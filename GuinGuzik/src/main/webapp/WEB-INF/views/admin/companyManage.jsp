@@ -6,6 +6,7 @@
 <%
 request.setAttribute("activeMenu", "company");
 %>
+<c:set var="activeMenu" value="company" />
 
 <!DOCTYPE html>
 <html>
@@ -96,9 +97,11 @@ request.setAttribute("activeMenu", "company");
 								<th>담당자</th>
 								<th>대표자</th>
 								<th>사업자번호</th>
+
 								<c:if test="${approval_status == '대기'}">
 									<th>신청 유형</th>
 								</c:if>
+
 								<th>가입일</th>
 								<th>상태</th>
 								<th>관리</th>
@@ -158,12 +161,6 @@ request.setAttribute("activeMenu", "company");
 										</c:choose></td>
 
 									<td><c:if test="${approval_status == '대기'}">
-											<input type="button" value="승인" class="approve-btn"
-												onclick="location.href='adminCompanyApproval.do?company_num=${company.user_num}&approval_status=승인'">
-
-											<input type="button" value="반려" class="reject-btn"
-												onclick="location.href='adminCompanyApproval.do?company_num=${company.user_num}&approval_status=반려'">
-
 											<input type="button" value="상세" class="detail-btn"
 												onclick="openCompanyModal(this)"
 												data-company-num="${company.user_num}"
@@ -202,6 +199,12 @@ request.setAttribute("activeMenu", "company");
 												data-update-region-num="${company.update_region_num}"
 												data-update-company-desc="${fn:escapeXml(company.update_company_desc)}"
 												data-updated-at="${company.company_updated_at}">
+
+											<input type="button" value="승인" class="approve-btn"
+												onclick="moveApproval(${company.user_num}, '승인')">
+
+											<input type="button" value="반려" class="reject-btn"
+												onclick="moveApproval(${company.user_num}, '반려')">
 										</c:if> <c:if test="${approval_status == '승인'}">
 											<input type="button" value="상세" class="detail-btn"
 												onclick="openCompanyModal(this)"
@@ -243,8 +246,20 @@ request.setAttribute("activeMenu", "company");
 												data-updated-at="${company.company_updated_at}">
 
 											<c:if test="${company.company_status == '활성'}">
-												<input type="button" value="정지" class="stop-btn"
-													onclick="openStopModal(${company.user_num})">
+												<div class="stop-dropdown">
+													<input type="button" value="정지" class="stop-btn"
+														onclick="toggleStopMenu(event, ${company.user_num})">
+
+													<div class="stop-menu">
+														<button type="button"
+															onclick="goStopCompany(${company.user_num}, 'stop30')">
+															30일 정지</button>
+
+														<button type="button" class="danger"
+															onclick="goStopCompany(${company.user_num}, 'stopPermanent')">
+															영구 정지</button>
+													</div>
+												</div>
 
 												<input type="button" value="탈퇴" class="withdraw-btn"
 													onclick="withdrawCompany(${company.user_num})">
@@ -252,7 +267,7 @@ request.setAttribute("activeMenu", "company");
 
 											<c:if test="${company.company_status == '정지'}">
 												<input type="button" value="정지해제" class="approve-btn"
-													onclick="location.href='adminCompanyStatus.do?company_num=${company.user_num}&status_type=releaseStop&company_status=${company_status}'">
+													onclick="moveReleaseStop(${company.user_num})">
 
 												<input type="button" value="탈퇴" class="withdraw-btn"
 													onclick="withdrawCompany(${company.user_num})">
@@ -419,7 +434,6 @@ request.setAttribute("activeMenu", "company");
 
 				<div class="company-modal-actions" id="modalActionArea"></div>
 
-
 				<div id="updateRequestBox" class="company-desc-box"
 					style="display: none;">
 					<strong>수정 요청 정보</strong>
@@ -472,36 +486,16 @@ request.setAttribute("activeMenu", "company");
 					</div>
 				</div>
 
-
-
 			</div>
 		</div>
 
-		<div id="stopModal" class="company-modal">
-			<div class="stop-modal-content">
-
-				<button type="button" class="company-modal-close"
-					onclick="closeStopModal()">&times;</button>
-
-				<h3>기업 정지 처리</h3>
-				<p>정지 유형을 선택해주세요.</p>
-
-				<div class="stop-btn-box">
-					<input type="button" value="30일 정지" class="stop-btn"
-						onclick="goStopCompany('stop30')"> <input type="button"
-						value="영구정지" class="reject-btn"
-						onclick="goStopCompany('stopPermanent')">
-				</div>
-
-			</div>
-		</div>
 
 		<jsp:include page="/WEB-INF/views/common/footer.jsp" />
 
 	</div>
 
 	<script type="text/javascript">
-let selectedCompanyNum = null;
+
 
 function setText(id, value) {
 	document.getElementById(id).textContent = value || '-';
@@ -529,6 +523,7 @@ function openCompanyModal(btn) {
 	setText('modalCreatedAt', btn.dataset.createdAt);
 	setText('modalUpdatedAt', btn.dataset.updatedAt);
 	setText('modalCompanyDesc', btn.dataset.companyDesc);
+
 	const updateRequestBox = document.getElementById('updateRequestBox');
 
 	if (btn.dataset.requestType === '정보 수정') {
@@ -565,30 +560,38 @@ function closeCompanyModal() {
 	document.getElementById('companyModal').style.display = 'none';
 }
 
-function openStopModal(companyNum) {
-	selectedCompanyNum = companyNum;
-	document.getElementById('stopModal').style.display = 'block';
-}
 
-function closeStopModal() {
-	document.getElementById('stopModal').style.display = 'none';
-	selectedCompanyNum = null;
-}
 
-function goStopCompany(statusType) {
-	if (selectedCompanyNum == null) {
-		alert('기업 정보가 올바르지 않습니다.');
-		return;
-	}
 
+
+function goStopCompany(companyNum, statusType) {
 	const currentCompanyStatus = '${company_status}';
 
 	location.href = 'adminCompanyStatus.do?company_num='
-		+ selectedCompanyNum
+		+ companyNum
 		+ '&status_type='
 		+ statusType
 		+ '&company_status='
-		+ encodeURIComponent(currentCompanyStatus);
+		+ encodeURIComponent(currentCompanyStatus)
+		+ '&pageNum=${pageNum}'
+		+ '&keyfield=${keyfield}'
+		+ '&keyword=${keyword}'
+		+ '&scrollY='
+		+ getCurrentScrollY();
+}
+function toggleStopMenu(event, companyNum) {
+	event.stopPropagation();
+
+	const dropdown = event.target.closest('.stop-dropdown');
+	const allMenus = document.querySelectorAll('.stop-dropdown');
+
+	allMenus.forEach(function(item) {
+		if (item !== dropdown) {
+			item.classList.remove('active');
+		}
+	});
+
+	dropdown.classList.toggle('active');
 }
 
 function withdrawCompany(companyNum) {
@@ -599,7 +602,12 @@ function withdrawCompany(companyNum) {
 			+ companyNum
 			+ '&status_type=withdraw'
 			+ '&company_status='
-			+ encodeURIComponent(currentCompanyStatus);
+			+ encodeURIComponent(currentCompanyStatus)
+			+ '&pageNum=${pageNum}'
+			+ '&keyfield=${keyfield}'
+			+ '&keyword=${keyword}'
+			+ '&scrollY='
+			+ getCurrentScrollY();
 	}
 }
 
@@ -609,19 +617,21 @@ function makeModalButtons(companyNum, approvalStatus, companyStatus) {
 
 	if (approvalStatus === '대기') {
 		html += '<input type="button" value="승인" class="approve-btn" '
-			+ 'onclick="location.href=\'adminCompanyApproval.do?company_num='
-			+ companyNum
-			+ '&approval_status=승인\'">';
+			+ 'onclick="moveApproval(' + companyNum + ', \'승인\')">';
 
 		html += '<input type="button" value="반려" class="reject-btn" '
-			+ 'onclick="location.href=\'adminCompanyApproval.do?company_num='
-			+ companyNum
-			+ '&approval_status=반려\'">';
+			+ 'onclick="moveApproval(' + companyNum + ', \'반려\')">';
 	}
 
 	if (approvalStatus === '승인' && companyStatus === '활성') {
+		html += '<div class="stop-dropdown modal-stop-dropdown">';
 		html += '<input type="button" value="정지" class="stop-btn" '
-			+ 'onclick="openStopFromModal(' + companyNum + ')">';
+			+ 'onclick="toggleStopMenu(event, ' + companyNum + ')">';
+		html += '<div class="stop-menu">';
+		html += '<button type="button" onclick="goStopCompany(' + companyNum + ', \'stop30\')">30일 정지</button>';
+		html += '<button type="button" class="danger" onclick="goStopCompany(' + companyNum + ', \'stopPermanent\')">영구 정지</button>';
+		html += '</div>';
+		html += '</div>';
 
 		html += '<input type="button" value="탈퇴" class="withdraw-btn" '
 			+ 'onclick="withdrawCompany(' + companyNum + ')">';
@@ -629,11 +639,7 @@ function makeModalButtons(companyNum, approvalStatus, companyStatus) {
 
 	if (approvalStatus === '승인' && companyStatus === '정지') {
 		html += '<input type="button" value="정지해제" class="approve-btn" '
-			+ 'onclick="location.href=\'adminCompanyStatus.do?company_num='
-			+ companyNum
-			+ '&status_type=releaseStop&company_status='
-			+ encodeURIComponent('${company_status}')
-			+ '\'">';
+			+ 'onclick="moveReleaseStop(' + companyNum + ')">';
 
 		html += '<input type="button" value="탈퇴" class="withdraw-btn" '
 			+ 'onclick="withdrawCompany(' + companyNum + ')">';
@@ -647,23 +653,56 @@ function makeModalButtons(companyNum, approvalStatus, companyStatus) {
 	actionArea.innerHTML = html;
 }
 
-function openStopFromModal(companyNum) {
-	closeCompanyModal();
-	openStopModal(companyNum);
+
+
+function getCurrentScrollY() {
+	return window.scrollY || window.pageYOffset || 0;
+}
+
+function moveApproval(companyNum, approvalStatus) {
+	location.href = 'adminCompanyApproval.do?company_num='
+		+ companyNum
+		+ '&approval_status='
+		+ encodeURIComponent(approvalStatus)
+		+ '&pageNum=${pageNum}'
+		+ '&keyfield=${keyfield}'
+		+ '&keyword=${keyword}'
+		+ '&scrollY='
+		+ getCurrentScrollY();
+}
+
+function moveReleaseStop(companyNum) {
+	location.href = 'adminCompanyStatus.do?company_num='
+		+ companyNum
+		+ '&status_type=releaseStop'
+		+ '&company_status='
+		+ encodeURIComponent('${company_status}')
+		+ '&pageNum=${pageNum}'
+		+ '&keyfield=${keyfield}'
+		+ '&keyword=${keyword}'
+		+ '&scrollY='
+		+ getCurrentScrollY();
 }
 
 window.onclick = function(event) {
 	const companyModal = document.getElementById('companyModal');
-	const stopModal = document.getElementById('stopModal');
 
 	if (event.target == companyModal) {
 		closeCompanyModal();
 	}
 
-	if (event.target == stopModal) {
-		closeStopModal();
-	}
+	document.querySelectorAll('.stop-dropdown').forEach(function(item) {
+		item.classList.remove('active');
+	});
 };
+window.addEventListener('load', function() {
+	const params = new URLSearchParams(window.location.search);
+	const scrollY = params.get('scrollY');
+
+	if (scrollY != null && scrollY !== '') {
+		window.scrollTo(0, parseInt(scrollY, 10));
+	}
+});
 </script>
 
 </body>

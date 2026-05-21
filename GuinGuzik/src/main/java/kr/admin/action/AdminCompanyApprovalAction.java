@@ -1,5 +1,7 @@
 package kr.admin.action;
 
+import java.net.URLEncoder;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -20,6 +22,26 @@ public class AdminCompanyApprovalAction implements Action{
 			reject_reason = "";
 		}
 
+		String pageNum = request.getParameter("pageNum");
+		if(pageNum == null || pageNum.equals("")) {
+			pageNum = "1";
+		}
+
+		String keyfield = request.getParameter("keyfield");
+		if(keyfield == null) {
+			keyfield = "";
+		}
+
+		String keyword = request.getParameter("keyword");
+		if(keyword == null) {
+			keyword = "";
+		}
+
+		String scrollY = request.getParameter("scrollY");
+		if(scrollY == null || scrollY.equals("")) {
+			scrollY = "0";
+		}
+
 		CompanyDAO dao = CompanyDAO.companyInstance();
 
 		int updateCount = dao.getPendingCompanyUpdateCount(company_num);
@@ -38,7 +60,19 @@ public class AdminCompanyApprovalAction implements Action{
 			}
 		}
 
-		// approval_status 파라미터를 안 넘기면 AdminCompanyManageAction에서 기본값 '대기'로 처리됨
-		return "redirect:/admin/adminCompanyManage.do";
+		String encodedApprovalStatus = URLEncoder.encode("대기", "UTF-8");
+		String encodedKeyfield = URLEncoder.encode(keyfield, "UTF-8");
+		String encodedKeyword = URLEncoder.encode(keyword, "UTF-8");
+
+		return "redirect:/admin/adminCompanyManage.do?approval_status="
+				+ encodedApprovalStatus
+				+ "&pageNum="
+				+ pageNum
+				+ "&keyfield="
+				+ encodedKeyfield
+				+ "&keyword="
+				+ encodedKeyword
+				+ "&scrollY="
+				+ scrollY;
 	}
 }

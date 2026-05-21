@@ -2,7 +2,7 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 
-<c:set var="activeMenu" value="dashboard" />
+<c:set var="activeMenu" value="dashboard" scope="request" />
 
 <!DOCTYPE html>
 <html>
@@ -39,24 +39,27 @@
 					</h2>
 
 					<div class="dashboard-cards">
-						<div class="dashboard-card">
-							<p>기업 회원 수</p>
-							<strong>24</strong>
-						</div>
 
-						<div class="dashboard-card">
+						<a class="dashboard-card dashboard-card-link"
+							href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=승인&company_status=활성">
+							<p>기업 회원 수</p>
+							<strong>${activeCompanyCount}</strong>
+						</a>
+
+						<a class="dashboard-card dashboard-card-link"
+							href="${pageContext.request.contextPath}/admin/memberManage.do?user_status=활성">
 							<p>구직자 수</p>
-							<strong>156</strong>
-						</div>
+							<strong>${activeMemberCount}</strong>
+						</a>
 
 						<div class="dashboard-card">
 							<p>오늘 등록된 공고</p>
-							<strong>7</strong>
+							<strong>${todayJobPostCount}</strong>
 						</div>
 
 						<div class="dashboard-card">
 							<p>총 공고 수</p>
-							<strong>89</strong>
+							<strong>${totalJobPostCount}</strong>
 						</div>
 					</div>
 
@@ -92,17 +95,21 @@
 								</tr>
 								<tr>
 									<td>기업 가입 신청</td>
-									<td>3건</td>
-									<td><a href="#">보기</a></td>
+									<td>${pendingCompanyCount}건</td>
+									<td>
+										<a href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=대기">
+											보기
+										</a>
+									</td>
 								</tr>
 								<tr>
 									<td>공고 승인 대기</td>
-									<td>5건</td>
+									<td>0건</td>
 									<td><a href="#">보기</a></td>
 								</tr>
 								<tr>
 									<td>답변 대기 문의</td>
-									<td>2건</td>
+									<td>0건</td>
 									<td><a href="#">보기</a></td>
 								</tr>
 							</table>

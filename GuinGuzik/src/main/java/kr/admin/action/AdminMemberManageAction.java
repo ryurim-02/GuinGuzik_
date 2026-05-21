@@ -15,6 +15,12 @@ public class AdminMemberManageAction implements Action {
 		String keyfield = request.getParameter("keyfield");
 		String keyword = request.getParameter("keyword");
 
+		// 회원 상태 필터
+		String user_status = request.getParameter("user_status");
+		if(user_status == null || user_status.equals("")) {
+			user_status = "전체";
+		}
+
 		int pageNum = 1;
 		if (request.getParameter("pageNum") != null) {
 			pageNum = Integer.parseInt(request.getParameter("pageNum"));
@@ -26,8 +32,8 @@ public class AdminMemberManageAction implements Action {
 
 		MemberDAO dao = MemberDAO.getInstance();
 
-		int count = dao.getAdminMemberCount(keyfield, keyword);
-		List<MemberVO> list = dao.getAdminMemberList(start, end, keyfield, keyword);
+		int count = dao.getAdminMemberCount(keyfield, keyword, user_status);
+		List<MemberVO> list = dao.getAdminMemberList(start, end, keyfield, keyword, user_status);
 
 		int totalPage = (int)Math.ceil((double)count / rowCount);
 
@@ -37,6 +43,7 @@ public class AdminMemberManageAction implements Action {
 		request.setAttribute("totalPage", totalPage);
 		request.setAttribute("keyfield", keyfield);
 		request.setAttribute("keyword", keyword);
+		request.setAttribute("user_status", user_status);
 
 		return "admin/memberManage.jsp";
 	}

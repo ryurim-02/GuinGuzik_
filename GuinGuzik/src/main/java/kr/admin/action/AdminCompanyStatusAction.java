@@ -22,6 +22,26 @@ public class AdminCompanyStatusAction implements Action{
 			company_status = "전체";
 		}
 
+		String pageNum = request.getParameter("pageNum");
+		if(pageNum == null || pageNum.equals("")) {
+			pageNum = "1";
+		}
+
+		String keyfield = request.getParameter("keyfield");
+		if(keyfield == null) {
+			keyfield = "";
+		}
+
+		String keyword = request.getParameter("keyword");
+		if(keyword == null) {
+			keyword = "";
+		}
+
+		String scrollY = request.getParameter("scrollY");
+		if(scrollY == null || scrollY.equals("")) {
+			scrollY = "0";
+		}
+
 		CompanyDAO dao = CompanyDAO.companyInstance();
 
 		if("stop30".equals(status_type)) {
@@ -39,10 +59,20 @@ public class AdminCompanyStatusAction implements Action{
 
 		String encodedApprovalStatus = URLEncoder.encode("승인", "UTF-8");
 		String encodedCompanyStatus = URLEncoder.encode(company_status, "UTF-8");
+		String encodedKeyfield = URLEncoder.encode(keyfield, "UTF-8");
+		String encodedKeyword = URLEncoder.encode(keyword, "UTF-8");
 
 		return "redirect:/admin/adminCompanyManage.do?approval_status="
 				+ encodedApprovalStatus
 				+ "&company_status="
-				+ encodedCompanyStatus;
+				+ encodedCompanyStatus
+				+ "&pageNum="
+				+ pageNum
+				+ "&keyfield="
+				+ encodedKeyfield
+				+ "&keyword="
+				+ encodedKeyword
+				+ "&scrollY="
+				+ scrollY;
 	}
 }

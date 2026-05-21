@@ -40,7 +40,7 @@ public class MemberDAO {
 
 			// 2) USER_ACCOUNT INSERT (auth=2: 구직자)
 			pstmt = conn.prepareStatement(
-				"INSERT INTO USER_ACCOUNT (USER_NUM, USER_ID, USER_AUTH) VALUES (?, ?, 2)");
+					"INSERT INTO USER_ACCOUNT (USER_NUM, USER_ID, USER_AUTH) VALUES (?, ?, 2)");
 			pstmt.setLong(1, user_num);
 			pstmt.setString(2, member.getUser_id());
 			pstmt.executeUpdate();
@@ -220,7 +220,7 @@ public class MemberDAO {
 		try {
 			conn = DBUtil.getConnection();
 			pstmt = conn.prepareStatement(
-				"UPDATE USER_DETAIL SET USER_PASSWD = ? WHERE USER_NUM = ?");
+					"UPDATE USER_DETAIL SET USER_PASSWD = ? WHERE USER_NUM = ?");
 			pstmt.setString(1, passwd);
 			pstmt.setLong(2, user_num);
 			pstmt.executeUpdate();
@@ -243,7 +243,7 @@ public class MemberDAO {
 		try {
 			conn = DBUtil.getConnection();
 			pstmt = conn.prepareStatement(
-				"SELECT USER_ID FROM USER_DETAIL WHERE USER_EMAIL = ?");
+					"SELECT USER_ID FROM USER_DETAIL WHERE USER_EMAIL = ?");
 			pstmt.setString(1, email);
 			rs = pstmt.executeQuery();
 			if (rs.next()) userId = rs.getString("USER_ID");
@@ -267,7 +267,7 @@ public class MemberDAO {
 		try {
 			conn = DBUtil.getConnection();
 			pstmt = conn.prepareStatement(
-				"SELECT USER_ID FROM USER_DETAIL WHERE USER_ID=? AND USER_EMAIL=?");
+					"SELECT USER_ID FROM USER_DETAIL WHERE USER_ID=? AND USER_EMAIL=?");
 			pstmt.setString(1, id);
 			pstmt.setString(2, email);
 			rs = pstmt.executeQuery();
@@ -289,7 +289,7 @@ public class MemberDAO {
 			conn = DBUtil.getConnection();
 			String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 			pstmt = conn.prepareStatement(
-				"UPDATE USER_DETAIL SET USER_PASSWD=? WHERE USER_ID=?");
+					"UPDATE USER_DETAIL SET USER_PASSWD=? WHERE USER_ID=?");
 			pstmt.setString(1, hashedPassword);
 			pstmt.setString(2, id);
 			pstmt.executeUpdate();
@@ -311,12 +311,12 @@ public class MemberDAO {
 			conn.setAutoCommit(false);
 
 			pstmt = conn.prepareStatement(
-				"UPDATE USER_ACCOUNT SET USER_AUTH = 0 WHERE USER_NUM = ?");
+					"UPDATE USER_ACCOUNT SET USER_AUTH = 0 WHERE USER_NUM = ?");
 			pstmt.setLong(1, user_num);
 			pstmt.executeUpdate();
 
 			pstmt2 = conn.prepareStatement(
-				"DELETE FROM USER_DETAIL WHERE USER_NUM = ?");
+					"DELETE FROM USER_DETAIL WHERE USER_NUM = ?");
 			pstmt2.setLong(1, user_num);
 			pstmt2.executeUpdate();
 
@@ -348,8 +348,8 @@ public class MemberDAO {
 				else if (keyfield.equals("3")) sub_sql = "WHERE d.USER_EMAIL LIKE '%'||?||'%'";
 			}
 			pstmt = conn.prepareStatement(
-				"SELECT COUNT(*) FROM USER_ACCOUNT a "
-				+ "LEFT OUTER JOIN USER_DETAIL d ON a.USER_NUM = d.USER_NUM " + sub_sql);
+					"SELECT COUNT(*) FROM USER_ACCOUNT a "
+							+ "LEFT OUTER JOIN USER_DETAIL d ON a.USER_NUM = d.USER_NUM " + sub_sql);
 			if (keyword != null && !"".equals(keyword)) pstmt.setString(1, keyword);
 			rs = pstmt.executeQuery();
 			if (rs.next()) count = rs.getInt(1);
@@ -361,32 +361,66 @@ public class MemberDAO {
 		return count;
 	}
 
-	public int getAdminMemberCount(String keyfield, String keyword) throws Exception {
+	// 관리자 - 구직자 회원 수
+	public int getAdminMemberCount(String keyfield, String keyword, String user_status) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
+		String sql = null;
 		boolean isSearch = false;
 		int count = 0;
+		int cnt = 0;
 
 		try {
 			conn = DBUtil.getConnection();
-			String sql = "SELECT COUNT(*) FROM user_detail d "
-					+ "JOIN user_account a ON d.user_num = a.user_num "
-					+ "WHERE a.user_auth = 2 ";
 
+			sql = "SELECT COUNT(*) "
+					+ "FROM user_detail d "
+					+ "JOIN user_account a ON d.user_num = a.user_num "
+					+ "WHERE 1=1 "
+					+ "AND (a.user_auth = 2 OR a.user_auth = 0) ";
+
+			// 상태 필터
+			if(user_status != null && !"".equals(user_status) && !"전체".equals(user_status)) {
+				if("활성".equals(user_status)) {
+					sql += "AND a.user_auth = 2 AND NVL(a.stop_type, 0) = 0 ";
+				}else if("정지".equals(user_status)) {
+					sql += "AND a.user_auth = 2 AND a.stop_type IN (1, 2) ";
+				}else if("탈퇴".equals(user_status)) {
+					sql += "AND a.user_auth = 0 ";
+				}
+			}
+
+			// 검색 조건
 			if (keyword != null && !"".equals(keyword.trim())) {
-				if      ("id".equals(keyfield))    { sql += "AND d.user_id LIKE ? ";    isSearch = true; }
-				else if ("name".equals(keyfield))  { sql += "AND d.user_name LIKE ? ";  isSearch = true; }
-				else if ("email".equals(keyfield)) { sql += "AND d.user_email LIKE ? "; isSearch = true; }
+				if ("id".equals(keyfield)) {
+					sql += "AND d.user_id LIKE ? ";
+					isSearch = true;
+				} else if ("name".equals(keyfield)) {
+					sql += "AND d.user_name LIKE ? ";
+					isSearch = true;
+				} else if ("email".equals(keyfield)) {
+					sql += "AND d.user_email LIKE ? ";
+					isSearch = true;
+				}
 			}
 
 			pstmt = conn.prepareStatement(sql);
-			if (isSearch) pstmt.setString(1, "%" + keyword.trim() + "%");
+
+			if (isSearch) {
+				pstmt.setString(++cnt, "%" + keyword.trim() + "%");
+			}
+
 			rs = pstmt.executeQuery();
-			if (rs.next()) count = rs.getInt(1);
+
+			if (rs.next()) {
+				count = rs.getInt(1);
+			}
+
 		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
+
 		return count;
 	}
 
@@ -410,13 +444,13 @@ public class MemberDAO {
 				else if (keyfield.equals("3")) sub_sql = "WHERE d.USER_EMAIL LIKE '%'||?||'%' ";
 			}
 			pstmt = conn.prepareStatement(
-				"SELECT a.USER_NUM, a.USER_ID, a.USER_AUTH, "
-				+ "d.USER_NAME, d.USER_PHONE, d.USER_EMAIL, d.USER_UPDATE_AT "
-				+ "FROM USER_ACCOUNT a "
-				+ "LEFT OUTER JOIN USER_DETAIL d ON a.USER_NUM = d.USER_NUM "
-				+ sub_sql
-				+ "ORDER BY a.USER_NUM DESC "
-				+ "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY");
+					"SELECT a.USER_NUM, a.USER_ID, a.USER_AUTH, "
+							+ "d.USER_NAME, d.USER_PHONE, d.USER_EMAIL, d.USER_UPDATE_AT "
+							+ "FROM USER_ACCOUNT a "
+							+ "LEFT OUTER JOIN USER_DETAIL d ON a.USER_NUM = d.USER_NUM "
+							+ sub_sql
+							+ "ORDER BY a.USER_NUM DESC "
+							+ "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY");
 			if (keyword != null && !"".equals(keyword)) pstmt.setString(++cnt, keyword);
 			pstmt.setInt(++cnt, start - 1);
 			pstmt.setInt(++cnt, end - start + 1);
@@ -441,55 +475,88 @@ public class MemberDAO {
 		return list;
 	}
 
-	public List<MemberVO> getAdminMemberList(int start, int end,
-			String keyfield, String keyword) throws Exception {
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		ResultSet rs = null;
-		List<MemberVO> list = new ArrayList<MemberVO>();
-		boolean isSearch = false;
+	// 관리자 - 회원 목록
+		public List<MemberVO> getAdminMemberList(int start, int end, String keyfield, String keyword, String user_status) throws Exception {
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			List<MemberVO> list = new ArrayList<MemberVO>();
+			String sql = null;
+			boolean isSearch = false;
 
-		try {
-			conn = DBUtil.getConnection();
-			String sql = "SELECT d.user_num, d.user_id, a.user_auth, "
-					+ "a.stop_type, a.stop_end_date, "
-					+ "d.user_name, d.user_email, d.user_phone, d.user_created_at "
-					+ "FROM user_detail d "
-					+ "JOIN user_account a ON d.user_num = a.user_num "
-					+ "WHERE a.user_auth = 2 ";
+			try {
+				conn = DBUtil.getConnection();
 
-			if (keyword != null && !"".equals(keyword.trim())) {
-				if      ("id".equals(keyfield))    { sql += "AND d.user_id LIKE ? ";    isSearch = true; }
-				else if ("name".equals(keyfield))  { sql += "AND d.user_name LIKE ? ";  isSearch = true; }
-				else if ("email".equals(keyfield)) { sql += "AND d.user_email LIKE ? "; isSearch = true; }
+				sql = "SELECT d.user_num, d.user_id, a.user_auth, "
+						+ "a.stop_type, a.stop_end_date, "
+						+ "d.user_name, d.user_email, d.user_phone, d.user_created_at "
+						+ "FROM user_detail d "
+						+ "JOIN user_account a ON d.user_num = a.user_num "
+						+ "WHERE 1=1 "
+						+ "AND (a.user_auth = 2 OR a.user_auth = 0) ";
+
+				// 상태 필터
+				if(user_status != null && !"".equals(user_status) && !"전체".equals(user_status)) {
+					if("활성".equals(user_status)) {
+						sql += "AND a.user_auth = 2 AND NVL(a.stop_type, 0) = 0 ";
+					}else if("정지".equals(user_status)) {
+						sql += "AND a.user_auth = 2 AND a.stop_type IN (1, 2) ";
+					}else if("탈퇴".equals(user_status)) {
+						sql += "AND a.user_auth = 0 ";
+					}
+				}
+
+				// 검색 조건
+				if (keyword != null && !"".equals(keyword.trim())) {
+					if ("id".equals(keyfield)) {
+						sql += "AND d.user_id LIKE ? ";
+						isSearch = true;
+					} else if ("name".equals(keyfield)) {
+						sql += "AND d.user_name LIKE ? ";
+						isSearch = true;
+					} else if ("email".equals(keyfield)) {
+						sql += "AND d.user_email LIKE ? ";
+						isSearch = true;
+					}
+				}
+
+				sql += "ORDER BY d.user_num DESC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+
+				pstmt = conn.prepareStatement(sql);
+
+				int cnt = 0;
+
+				if (isSearch) {
+					pstmt.setString(++cnt, "%" + keyword.trim() + "%");
+				}
+
+				pstmt.setInt(++cnt, start - 1);
+				pstmt.setInt(++cnt, end - start + 1);
+
+				rs = pstmt.executeQuery();
+
+				while (rs.next()) {
+					MemberVO member = new MemberVO();
+
+					member.setUser_num(rs.getLong("user_num"));
+					member.setUser_id(rs.getString("user_id"));
+					member.setUser_auth(rs.getInt("user_auth"));
+					member.setUser_name(rs.getString("user_name"));
+					member.setUser_email(rs.getString("user_email"));
+					member.setUser_phone(rs.getString("user_phone"));
+					member.setUser_created_at(rs.getDate("user_created_at"));
+					member.setStop_type(rs.getInt("stop_type"));
+					member.setStop_end_date(rs.getDate("stop_end_date"));
+
+					list.add(member);
+				}
+			} finally {
+				DBUtil.executeClose(rs, pstmt, conn);
 			}
-			sql += "ORDER BY d.user_num DESC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
 
-			pstmt = conn.prepareStatement(sql);
-			int cnt = 0;
-			if (isSearch) pstmt.setString(++cnt, "%" + keyword.trim() + "%");
-			pstmt.setInt(++cnt, start - 1);
-			pstmt.setInt(++cnt, end - start + 1);
-			rs = pstmt.executeQuery();
-
-			while (rs.next()) {
-				MemberVO member = new MemberVO();
-				member.setUser_num(rs.getLong("user_num"));
-				member.setUser_id(rs.getString("user_id"));
-				member.setUser_auth(rs.getInt("user_auth"));
-				member.setUser_name(rs.getString("user_name"));
-				member.setUser_email(rs.getString("user_email"));
-				member.setUser_phone(rs.getString("user_phone"));
-				member.setUser_created_at(rs.getDate("user_created_at"));
-				member.setStop_type(rs.getInt("stop_type"));
-				member.setStop_end_date(rs.getDate("stop_end_date"));
-				list.add(member);
-			}
-		} finally {
-			DBUtil.executeClose(rs, pstmt, conn);
+			return list;
 		}
-		return list;
-	}
+
 
 	// ══════════════════════════════════════════
 	// 관리자 - 회원 등급 수정
@@ -501,7 +568,7 @@ public class MemberDAO {
 		try {
 			conn = DBUtil.getConnection();
 			pstmt = conn.prepareStatement(
-				"UPDATE USER_ACCOUNT SET USER_AUTH = ? WHERE USER_NUM = ?");
+					"UPDATE USER_ACCOUNT SET USER_AUTH = ? WHERE USER_NUM = ?");
 			pstmt.setInt(1, auth);
 			pstmt.setLong(2, user_num);
 			pstmt.executeUpdate();
@@ -522,7 +589,7 @@ public class MemberDAO {
 		try {
 			conn = DBUtil.getConnection();
 			pstmt = conn.prepareStatement(
-				"UPDATE USER_ACCOUNT SET USER_AUTH=0, STOP_TYPE=0, STOP_END_DATE=NULL WHERE USER_NUM=?");
+					"UPDATE USER_ACCOUNT SET USER_AUTH=0, STOP_TYPE=0, STOP_END_DATE=NULL WHERE USER_NUM=?");
 			pstmt.setLong(1, user_num);
 			pstmt.executeUpdate();
 		} catch (Exception e) {
@@ -542,8 +609,8 @@ public class MemberDAO {
 		try {
 			conn = DBUtil.getConnection();
 			String sql = stop_type == 1
-				? "UPDATE USER_ACCOUNT SET STOP_TYPE=?, STOP_END_DATE=SYSDATE+30 WHERE USER_NUM=?"
-				: "UPDATE USER_ACCOUNT SET STOP_TYPE=?, STOP_END_DATE=NULL WHERE USER_NUM=?";
+					? "UPDATE USER_ACCOUNT SET STOP_TYPE=?, STOP_END_DATE=SYSDATE+30 WHERE USER_NUM=?"
+							: "UPDATE USER_ACCOUNT SET STOP_TYPE=?, STOP_END_DATE=NULL WHERE USER_NUM=?";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setInt(1, stop_type);
 			pstmt.setLong(2, user_num);
@@ -565,7 +632,7 @@ public class MemberDAO {
 		try {
 			conn = DBUtil.getConnection();
 			pstmt = conn.prepareStatement(
-				"UPDATE USER_ACCOUNT SET STOP_TYPE=0, STOP_END_DATE=NULL WHERE USER_NUM=?");
+					"UPDATE USER_ACCOUNT SET STOP_TYPE=0, STOP_END_DATE=NULL WHERE USER_NUM=?");
 			pstmt.setLong(1, user_num);
 			pstmt.executeUpdate();
 		} catch (Exception e) {
@@ -622,45 +689,45 @@ public class MemberDAO {
 	}
 
 	// ══════════════════════════════════════════
-		// 회원정보 수정 (마이페이지)
-		// ══════════════════════════════════════════
-		public int updateUser(MemberVO vo) throws Exception {
-			Connection conn = null;
-			PreparedStatement pstmt = null;
-			int result = 0;
+	// 회원정보 수정 (마이페이지)
+	// ══════════════════════════════════════════
+	public int updateUser(MemberVO vo) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int result = 0;
 
-			try {
-				conn = DBUtil.getConnection();
-				pstmt = conn.prepareStatement("""
-						UPDATE user_detail
-						SET user_name      = ?,  -- 👈 이름 수정 컬럼 추가
-						    user_email     = ?,
-						    user_phone     = ?,
-						    user_birth_dt  = ?,
-						    user_gender_cd = ?,
-						    user_zipcode   = ?,
-						    user_addr1     = ?,
-						    user_addr2     = ?,
-						    user_update_at = SYSDATE
-						WHERE user_num = ?
-						""");
-				int cnt = 0;
-				pstmt.setString(++cnt, vo.getUser_name()); // 👈 1번 파라미터로 이름 세팅 추가
-				pstmt.setString(++cnt, vo.getUser_email());
-				pstmt.setString(++cnt, vo.getUser_phone());
-				pstmt.setString(++cnt, vo.getUser_birth_dt());
-				pstmt.setString(++cnt, vo.getUser_gender_cd() != '\0'
-						? String.valueOf(vo.getUser_gender_cd()) : "M");
-				pstmt.setString(++cnt, vo.getUser_zipcode());
-				pstmt.setString(++cnt, vo.getUser_addr1());
-				pstmt.setString(++cnt, vo.getUser_addr2());
-				pstmt.setLong(++cnt, vo.getUser_num());
-				result = pstmt.executeUpdate();
-			} catch (Exception e) {
-				throw new Exception(e);
-			} finally {
-				DBUtil.executeClose(null, pstmt, conn);
-			}
-			return result;
+		try {
+			conn = DBUtil.getConnection();
+			pstmt = conn.prepareStatement("""
+					UPDATE user_detail
+					SET user_name      = ?,  -- 👈 이름 수정 컬럼 추가
+					    user_email     = ?,
+					    user_phone     = ?,
+					    user_birth_dt  = ?,
+					    user_gender_cd = ?,
+					    user_zipcode   = ?,
+					    user_addr1     = ?,
+					    user_addr2     = ?,
+					    user_update_at = SYSDATE
+					WHERE user_num = ?
+					""");
+			int cnt = 0;
+			pstmt.setString(++cnt, vo.getUser_name()); // 👈 1번 파라미터로 이름 세팅 추가
+			pstmt.setString(++cnt, vo.getUser_email());
+			pstmt.setString(++cnt, vo.getUser_phone());
+			pstmt.setString(++cnt, vo.getUser_birth_dt());
+			pstmt.setString(++cnt, vo.getUser_gender_cd() != '\0'
+					? String.valueOf(vo.getUser_gender_cd()) : "M");
+			pstmt.setString(++cnt, vo.getUser_zipcode());
+			pstmt.setString(++cnt, vo.getUser_addr1());
+			pstmt.setString(++cnt, vo.getUser_addr2());
+			pstmt.setLong(++cnt, vo.getUser_num());
+			result = pstmt.executeUpdate();
+		} catch (Exception e) {
+			throw new Exception(e);
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
 		}
+		return result;
+	}
 }

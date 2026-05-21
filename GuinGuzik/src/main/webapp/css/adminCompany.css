@@ -552,3 +552,179 @@ body {
 	gap: 8px;
 	margin-top: 24px;
 }
+
+
+/* ===== 기업관리 버튼 디자인 - 실무형 관리자 UI ===== */
+
+.company-table input[type="button"],
+.company-modal-actions input[type="button"],
+.stop-btn-box input[type="button"] {
+	min-width: 58px !important;
+	height: 32px !important;
+	padding: 0 13px !important;
+	border: 1px solid transparent !important;
+	border-radius: 8px !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	cursor: pointer !important;
+	line-height: 30px !important;
+	letter-spacing: -0.2px !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+	transition: all 0.16s ease !important;
+}
+
+/* hover 공통 */
+.company-table input[type="button"]:hover,
+.company-modal-actions input[type="button"]:hover,
+.stop-btn-box input[type="button"]:hover {
+	transform: translateY(-1px) !important;
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.13) !important;
+}
+
+/* active 공통 */
+.company-table input[type="button"]:active,
+.company-modal-actions input[type="button"]:active,
+.stop-btn-box input[type="button"]:active {
+	transform: translateY(0) !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* 상세 - 웹사이트 대표 파랑 */
+.detail-btn {
+	background: #eef4ff !important;
+	border-color: #c7d8ff !important;
+	color: #2f5bd3 !important;
+}
+
+.detail-btn:hover {
+	background: #dfe9ff !important;
+	border-color: #9fbaff !important;
+	color: #2448b8 !important;
+}
+
+/* 승인 / 정지해제 - 부드러운 초록 */
+.approve-btn,
+.release-btn {
+	background: #edf9f0 !important;
+	border-color: #bce8c4 !important;
+	color: #2e9d4f !important;
+}
+
+.approve-btn:hover,
+.release-btn:hover {
+	background: #ddf3e3 !important;
+	border-color: #8ed99e !important;
+	color: #247d3f !important;
+}
+
+/* 반려 - 톤 다운 레드 */
+.reject-btn {
+	background: #fff0ef !important;
+	border-color: #f0c0bd !important;
+	color: #c14e46 !important;
+}
+
+.reject-btn:hover {
+	background: #ffe4e2 !important;
+	border-color: #e79a94 !important;
+	color: #a93d36 !important;
+}
+
+/* 정지 / 30일 정지 - 관리자 회색 */
+.stop-btn {
+	background: #f3f5f8 !important;
+	border-color: #cfd6df !important;
+	color: #586579 !important;
+}
+
+.stop-btn:hover {
+	background: #e8ecf2 !important;
+	border-color: #b9c2cf !important;
+	color: #465266 !important;
+}
+
+/* 탈퇴 - 위험 작업 */
+.withdraw-btn {
+	background: #fff0ef !important;
+	border-color: #eda8a2 !important;
+	color: #bd332b !important;
+}
+
+.withdraw-btn:hover {
+	background: #ffe0dd !important;
+	border-color: #dc756d !important;
+	color: #9f2923 !important;
+}
+
+/* 영구 정지 - 탈퇴와 같은 위험색 */
+.permanent-stop-btn {
+	background: #fff0ef !important;
+	border-color: #eda8a2 !important;
+	color: #bd332b !important;
+}
+
+.permanent-stop-btn:hover {
+	background: #ffe0dd !important;
+	border-color: #dc756d !important;
+	color: #9f2923 !important;
+}
+
+
+
+
+/* ===== 정지 드롭다운 ===== */
+
+.stop-dropdown {
+	position: relative;
+	display: inline-block;
+}
+
+.stop-menu {
+	display: none;
+	position: absolute;
+	top: 38px;
+	left: 0;
+	min-width: 118px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+	padding: 6px;
+	z-index: 2000;
+}
+
+.stop-dropdown.active .stop-menu {
+	display: block;
+}
+
+.stop-menu button {
+	width: 100%;
+	border: none;
+	background: #fff;
+	padding: 9px 10px;
+	border-radius: 7px;
+	text-align: left;
+	font-size: 13px;
+	font-weight: 700;
+	color: #586579;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.stop-menu button:hover {
+	background: #f3f5f8;
+}
+
+.stop-menu button.danger {
+	color: #bd332b;
+}
+
+.stop-menu button.danger:hover {
+	background: #ffe0dd;
+}
+
+.modal-stop-dropdown .stop-menu {
+	top: 38px;
+	left: auto;
+	right: 0;
+}

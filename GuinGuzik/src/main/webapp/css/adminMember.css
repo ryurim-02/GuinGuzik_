@@ -32,11 +32,41 @@ body {
 }
 
 .admin-member-content h2 {
-	margin: 0 0 24px;
+	margin: 0 0 34px;
 	font-size: 26px;
 	color: #111827;
 }
 
+.admin-member-content h2 i {
+	margin-right: 8px;
+	color: #111827;
+}
+
+/* 상태 필터 - 기업관리 company-status-filter와 동일 */
+.member-status-filter {
+	display: flex;
+	gap: 10px;
+	margin: 0 0 20px;
+}
+
+.member-status-filter a {
+	padding: 8px 16px;
+	border: 1px solid #d1d5db;
+	border-radius: 20px;
+	text-decoration: none;
+	color: #374151;
+	font-size: 14px;
+	background: #fff;
+}
+
+.member-status-filter a.active {
+	background: #2563eb;
+	border-color: #2563eb;
+	color: #fff;
+	font-weight: bold;
+}
+
+/* 검색 영역 - 기업관리 company-search-form과 동일 */
 .member-search-box {
 	background: #fff;
 	border-radius: 14px;
@@ -81,16 +111,37 @@ body {
 	background: #1d4ed8;
 }
 
+/* 테이블 박스 */
 .member-table-box {
 	background: #fff;
 	border-radius: 14px;
-	overflow: hidden;
+	overflow: visible;
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
+/* 테이블 */
 .member-table {
 	width: 100%;
-	border-collapse: collapse;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: white;
+	border-radius: 14px;
+}
+
+.member-table thead tr th:first-child {
+	border-top-left-radius: 14px;
+}
+
+.member-table thead tr th:last-child {
+	border-top-right-radius: 14px;
+}
+
+.member-table tbody tr:last-child td:first-child {
+	border-bottom-left-radius: 14px;
+}
+
+.member-table tbody tr:last-child td:last-child {
+	border-bottom-right-radius: 14px;
 }
 
 .member-table th {
@@ -99,6 +150,7 @@ body {
 	border-bottom: 1px solid #dbe3ef;
 	color: #111827;
 	font-size: 14px;
+	text-align: center;
 }
 
 .member-table td {
@@ -107,12 +159,22 @@ body {
 	text-align: center;
 	font-size: 14px;
 	color: #222;
+	background: #fff;
 }
 
-.member-table tr:hover {
+.member-table tbody tr:hover td {
 	background: #f9fbff;
 }
 
+.member-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.member-table td:last-child {
+	white-space: nowrap;
+}
+
+/* 상태 배지 - 기업관리 status와 동일 */
 .status {
 	display: inline-block;
 	padding: 4px 8px;
@@ -121,61 +183,181 @@ body {
 	font-weight: bold;
 }
 
+/* 활성 = 기업관리 approved */
 .status.active {
 	background: #e8f7ee;
 	color: #15803d;
 }
 
+/* 정지 = 기업관리 stopped 최종 */
 .status.stopped {
-	background: #fee2e2;
-	color: #dc2626;
+	background: #fef3c7;
+	color: #92400e;
 }
 
-.btn-detail,
-.btn-stop,
-.btn-delete,
-.btn-active {
-	border: none;
-	border-radius: 7px;
-	padding: 7px 12px;
-	color: white;
-	font-size: 13px;
-	font-weight: bold;
-	cursor: pointer;
+/* 탈퇴 = 기업관리 withdrawn */
+.status.deleted {
+	background: #e5e7eb;
+	color: #374151;
+}
+
+/* 버튼 공통 - adminCompany.css 최종 버튼 공통과 동일 */
+.member-table input[type="button"],
+.modal-btn-box button {
+	min-width: 58px !important;
+	height: 32px !important;
+	padding: 0 13px !important;
+	border: 1px solid transparent !important;
+	border-radius: 8px !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	cursor: pointer !important;
+	line-height: 30px !important;
+	letter-spacing: -0.2px !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+	transition: all 0.16s ease !important;
 	margin: 0 2px;
+	font-family: inherit;
+	text-align: center;
+	text-decoration: none;
+	box-sizing: border-box;
 }
 
+/* hover 공통 - 기업관리와 동일 */
+.member-table input[type="button"]:hover,
+.modal-btn-box button:hover {
+	transform: translateY(-1px) !important;
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.13) !important;
+}
+
+/* active 공통 - 기업관리와 동일 */
+.member-table input[type="button"]:active,
+.modal-btn-box button:active {
+	transform: translateY(0) !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* 상세 = 기업관리 detail-btn */
 .btn-detail {
-	background: #2563eb;
+	background: #eef4ff !important;
+	border-color: #c7d8ff !important;
+	color: #2f5bd3 !important;
 }
 
 .btn-detail:hover {
-	background: #1d4ed8;
+	background: #dfe9ff !important;
+	border-color: #9fbaff !important;
+	color: #2448b8 !important;
 }
 
-.btn-stop {
-	background: #64748b;
-}
-
-.btn-stop:hover {
-	background: #475569;
-}
-
-.btn-delete  {
-	background: #dd524c;
-}
-
-.btn-delete:hover {
-	background: #ca3a31;
-}
+/* 활성화 = 기업관리 approve-btn/release-btn */
 .btn-active {
-	background: #22c55e;
+	background: #edf9f0 !important;
+	border-color: #bce8c4 !important;
+	color: #2e9d4f !important;
 }
 
 .btn-active:hover {
-	background: #16a34a;
+	background: #ddf3e3 !important;
+	border-color: #8ed99e !important;
+	color: #247d3f !important;
 }
 
+/* 정지 = 기업관리 stop-btn */
+.btn-stop {
+	background: #f3f5f8 !important;
+	border-color: #cfd6df !important;
+	color: #586579 !important;
+}
+
+.btn-stop:hover {
+	background: #e8ecf2 !important;
+	border-color: #b9c2cf !important;
+	color: #465266 !important;
+}
+
+/* 탈퇴 = 기업관리 withdraw-btn */
+.btn-delete {
+	background: #fff0ef !important;
+	border-color: #eda8a2 !important;
+	color: #bd332b !important;
+}
+
+.btn-delete:hover {
+	background: #ffe0dd !important;
+	border-color: #dc756d !important;
+	color: #9f2923 !important;
+}
+
+/* 정지 드롭다운 - 기업관리와 동일 */
+.stop-dropdown {
+	position: relative;
+	display: inline-block;
+	margin: 0 2px;
+	vertical-align: middle;
+}
+
+.stop-menu {
+	display: none;
+	position: absolute;
+	top: 38px;
+	left: 0;
+	min-width: 118px;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+	padding: 6px;
+	z-index: 3000;
+}
+
+.stop-dropdown.active .stop-menu {
+	display: block;
+}
+
+/* 드롭다운 안 버튼은 기업관리 stop-menu button과 동일 */
+.stop-menu button {
+	width: 100%;
+	border: none;
+	background: #fff;
+	padding: 9px 10px;
+	border-radius: 7px;
+	text-align: left;
+	font-size: 13px;
+	font-weight: 700;
+	color: #586579;
+	cursor: pointer;
+	white-space: nowrap;
+	font-family: inherit;
+	box-shadow: none !important;
+	transform: none !important;
+	line-height: normal;
+	margin: 0;
+	height: auto;
+	min-width: 0;
+}
+
+.stop-menu button:hover {
+	background: #f3f5f8;
+	box-shadow: none !important;
+	transform: none !important;
+}
+
+.stop-menu button.danger {
+	color: #bd332b;
+}
+
+.stop-menu button.danger:hover {
+	background: #ffe0dd;
+}
+
+.modal-stop-dropdown .stop-menu {
+	top: 38px;
+	left: auto;
+	right: 0;
+}
+
+/* 페이지 버튼 - 기업관리와 동일 */
 .page-btn-box {
 	display: flex;
 	justify-content: center;
@@ -207,6 +389,7 @@ body {
 	background: #eff6ff;
 }
 
+/* 모달 */
 .modal-bg {
 	display: none;
 	position: fixed;
@@ -222,7 +405,7 @@ body {
 
 .member-modal {
 	width: 430px;
-	background: white;
+	background: #fff;
 	border-radius: 16px;
 	padding: 28px 32px;
 	position: relative;
@@ -246,6 +429,10 @@ body {
 	cursor: pointer;
 }
 
+.modal-close:hover {
+	color: #111827;
+}
+
 .modal-info-grid {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -257,7 +444,7 @@ body {
 	margin-bottom: 6px;
 	color: #9ca3af;
 	font-size: 13px;
-	font-weight: bold;
+	font-weight: 700;
 }
 
 .modal-info-grid strong {
@@ -268,6 +455,132 @@ body {
 
 .modal-btn-box {
 	display: flex;
+	justify-content: flex-end;
+	align-items: center;
 	gap: 8px;
 	margin-top: 24px;
+}
+
+
+/* ===== 회원관리 드롭다운/모달 버튼 최종 수정 ===== */
+
+/* 드롭다운 위치: 기업관리처럼 버튼 아래에 작게 */
+.stop-dropdown {
+	position: relative !important;
+	display: inline-block !important;
+	vertical-align: middle !important;
+	margin: 0 2px !important;
+}
+
+/* 드롭다운 박스 */
+.stop-menu {
+	display: none !important;
+	position: absolute !important;
+	top: 38px !important;
+	left: 0 !important;
+	min-width: 118px !important;
+	background: #fff !important;
+	border: 1px solid #e5e7eb !important;
+	border-radius: 10px !important;
+	box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15) !important;
+	padding: 6px !important;
+	z-index: 5000 !important;
+}
+
+/* 열렸을 때만 보이기 */
+.stop-dropdown.active .stop-menu {
+	display: block !important;
+}
+
+/* 드롭다운 안 버튼: 반드시 세로로 쌓이게 */
+.stop-menu button {
+	display: block !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	height: auto !important;
+	padding: 9px 10px !important;
+	margin: 0 !important;
+
+	border: none !important;
+	border-radius: 7px !important;
+	background: #fff !important;
+	box-shadow: none !important;
+
+	text-align: left !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	color: #586579 !important;
+	white-space: nowrap !important;
+	cursor: pointer !important;
+	font-family: inherit !important;
+	line-height: 1.2 !important;
+
+	transform: none !important;
+	transition: background-color 0.15s ease !important;
+}
+
+/* 드롭다운 안 버튼 hover */
+.stop-menu button:hover {
+	background: #f3f5f8 !important;
+	border: none !important;
+	box-shadow: none !important;
+	transform: none !important;
+	color: #586579 !important;
+}
+
+/* 영구 정지 */
+.stop-menu button.danger {
+	color: #bd332b !important;
+}
+
+.stop-menu button.danger:hover {
+	background: #ffe0dd !important;
+	color: #bd332b !important;
+}
+
+/* 테이블 오른쪽 끝에서 드롭다운이 너무 오른쪽으로 튀면 오른쪽 정렬 */
+.member-table td:last-child .stop-dropdown .stop-menu {
+	left: 0 !important;
+	right: auto !important;
+}
+
+/* 모달 안 드롭다운은 오른쪽 정렬 */
+.modal-stop-dropdown .stop-menu {
+	top: 38px !important;
+	left: auto !important;
+	right: 0 !important;
+}
+
+/* 모달 버튼 hover 시 테두리/그림자 제거 */
+.modal-btn-box button,
+.modal-btn-box button:hover,
+.modal-btn-box button:active,
+.modal-btn-box button:focus {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+/* 모달 안 버튼도 기업관리 버튼처럼 유지 */
+.modal-btn-box .btn-stop,
+.modal-btn-box .btn-delete,
+.modal-btn-box .btn-active {
+	border: 1px solid transparent !important;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+.modal-btn-box .btn-stop:hover,
+.modal-btn-box .btn-delete:hover,
+.modal-btn-box .btn-active:hover {
+	transform: translateY(-1px) !important;
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.13) !important;
+}
+
+/* 드롭다운 안 버튼은 모달 버튼 효과 절대 안 먹게 */
+.modal-btn-box .stop-menu button,
+.modal-btn-box .stop-menu button:hover,
+.member-table .stop-menu button,
+.member-table .stop-menu button:hover {
+	border: none !important;
+	box-shadow: none !important;
+	transform: none !important;
 }

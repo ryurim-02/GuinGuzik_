@@ -2,15 +2,40 @@ package kr.admin.action;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import kr.company.action.CompanyDAO;
 import kr.controller.Action;
+import kr.member.dao.MemberDAO;
 
 public class AdminMainAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		// 관리자 메인 페이지로 이동
+		
+		CompanyDAO companyDAO = CompanyDAO.companyInstance();
+		MemberDAO memberDAO = MemberDAO.getInstance();
+		
+		// 승인 완료 + 활성 기업 수
+		int activeCompanyCount = companyDAO.getAdminCompanyCount(
+				null, null, "승인", "활성");
+		
+		// 활성 구직자 수
+		int activeMemberCount = memberDAO.getAdminMemberCount(
+				null, null, "활성");
+		
+		// 가입 신청 대기 기업 수
+		int pendingCompanyCount = companyDAO.getAdminCompanyCount(
+				null, null, "대기", "전체");
+		
+		// 공고 파트는 아직 구현 전이라 0으로 둠
+		int todayJobPostCount = 0;
+		int totalJobPostCount = 0;
+		
+		request.setAttribute("activeCompanyCount", activeCompanyCount);
+		request.setAttribute("activeMemberCount", activeMemberCount);
+		request.setAttribute("pendingCompanyCount", pendingCompanyCount);
+		request.setAttribute("todayJobPostCount", todayJobPostCount);
+		request.setAttribute("totalJobPostCount", totalJobPostCount);
 		
 		return "admin/adminMain.jsp";
 	}
-
 }
