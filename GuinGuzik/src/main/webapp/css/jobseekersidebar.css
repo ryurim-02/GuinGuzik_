@@ -1,6 +1,38 @@
-/* ── 사이드바 ── */
+/* ════════════════════════════════════════
+   jobseeker.css  –  구직자 페이지 공통 스타일
+   모든 구직자 JSP 에서 이 파일만 import
+════════════════════════════════════════ */
+ 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+a { text-decoration: none; color: inherit; }
+ 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f0f2f5;
+  font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+ 
+/* ── 전체 레이아웃 래퍼 ── */
+.wrap {
+  flex: 1;
+  display: flex;
+  max-width: 1100px;
+  width: 100%;
+  margin: 72px auto 40px;
+  padding: 0 16px;
+  gap: 20px;
+  align-items: flex-start;
+}
+ 
+/* ════════════════════════
+   사이드바
+════════════════════════ */
 .jb-sidebar {
-  width: 180px;
+  width: 200px;
   flex-shrink: 0;
   background: #fff;
   border-radius: 12px;
@@ -8,13 +40,16 @@
   overflow: hidden;
   height: fit-content;
 }
-
+ 
 .jb-profile {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 16px 16px;
+  padding: 24px 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: center;
 }
+ 
 .jb-avatar {
   width: 64px;
   height: 64px;
@@ -23,43 +58,91 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  margin-bottom: 10px;
+  font-size: 30px;
+  color: #2c5fff;
+  margin: 0 auto 10px;
+  flex-shrink: 0;
 }
-.jb-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+ 
+.jb-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #222;
+  word-break: break-all;
+  line-height: 1.3;
 }
-.jb-name { font-size: 15px; font-weight: 700; color: #222; }
-.jb-role { font-size: 12px; color: #999; margin-top: 2px; }
-
+ 
+.jb-role {
+  font-size: 12px;
+  color: #999;
+  margin-top: 3px;
+}
+ 
 .jb-menu {
   list-style: none;
   padding: 6px 0;
   margin: 0;
 }
+ 
+.jb-menu li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ 
 .jb-menu li a {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
+  gap: 10px;
+  padding: 11px 16px;
   font-size: 13px;
   color: #555;
-  text-decoration: none;
+  white-space: nowrap;
   border-left: 3px solid transparent;
   transition: all 0.15s;
 }
+ 
+.jb-menu li a i {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+}
+ 
 .jb-menu li a:hover,
 .jb-menu li.active a {
   background: #f0f4ff;
   color: #2c5fff;
   border-left-color: #2c5fff;
 }
-.jb-menu li.logout-item a {
-  color: #e03c3c;
-}
+ 
+.jb-menu li.logout-item a { color: #e03c3c; }
 .jb-menu li.logout-item a:hover {
   background: #fff5f5;
   border-left-color: #e03c3c;
 }
+ 
+/* ════════════════════════
+   메인 콘텐츠
+════════════════════════ */
+.jb-main   { flex: 1; min-width: 0; }
+.jb-title  { font-size: 19px; font-weight: 700; color: #222; margin-bottom: 18px; }
+ 
+/* ════════════════════════
+   푸터
+════════════════════════ */
+.jb-footer {
+  flex-shrink: 0;
+  background: #2a2f3a;
+  color: #aaa;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.jb-footer .f-logo { font-weight: 700; color: #fff; font-size: 14px; }
+.jb-footer .f-sub  { font-size: 11px; color: #777; margin-top: 2px; }
+.jb-footer .f-links { display: flex; gap: 16px; }
+.jb-footer .f-links a { color: #aaa; }
+.jb-footer .f-links a:hover { color: #fff; }
