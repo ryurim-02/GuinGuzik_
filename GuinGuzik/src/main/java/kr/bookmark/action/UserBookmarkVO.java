@@ -1,0 +1,36 @@
+package kr.bookmark.action;
+
+import java.sql.Date;
+
+public class UserBookmarkVO {
+	private long bm_num;		//북마크 번호
+	private long user_num;		//사용자 번호
+	private long post_num;		//공고 번호
+	private Date bm_date;		//북마크 등록 날짜
+	
+	public long getBm_num() {
+		return bm_num;
+	}
+	public void setBm_num(long bm_num) {
+		this.bm_num = bm_num;
+	}
+	public long getUser_num() {
+		return user_num;
+	}
+	public void setUser_num(long user_num) {
+		this.user_num = user_num;
+	}
+	public long getPost_num() {
+		return post_num;
+	}
+	public void setPost_num(long post_num) {
+		this.post_num = post_num;
+	}
+	public Date getBm_date() {
+		return bm_date;
+	}
+	public void setBm_date(Date bm_date) {
+		this.bm_date = bm_date;
+	}
+	
+}
