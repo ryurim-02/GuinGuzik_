@@ -24,147 +24,152 @@
 
 			<div class="resume-select-container">
 
-				<div class="resume-select-header">
+				<div class="resume-select-box">
 
-					<h2>이력서 선택</h2>
+					<div class="resume-select-header">
 
-				</div>
+						<h2>이력서 선택</h2>
+						<p class="resume-select-sub">지원할 이력서를 선택해주세요</p>
 
-				<form
-					action="${pageContext.request.contextPath}/apply/applyInsert.do"
-					method="post">
+					</div>
 
-					<input type="hidden" name="post_num" value="${post_num}">
+					<form
+						action="${pageContext.request.contextPath}/apply/applyInsert.do"
+						method="post">
 
-					<c:forEach var="resume" items="${resumeList}">
+						<input type="hidden" name="post_num" value="${post_num}">
 
-						<div class="resume-card">
+						<c:forEach var="resume" items="${resumeList}">
 
-							<!-- 상단 영역 -->
-							<div class="resume-card-top">
+							<div class="resume-card">
 
-								<div class="resume-card-left">
+								<!-- 상단 영역 -->
+								<div class="resume-card-top">
 
-									<input type="radio" id="resume-${resume.resume_num}"
-										name="resume_num" value="${resume.resume_num}" required>
+									<div class="resume-card-left">
 
-									<div class="resume-info">
+										<input type="radio" id="resume-${resume.resume_num}"
+											name="resume_num" value="${resume.resume_num}" required>
 
-										<label class="resume-title" for="resume-${resume.resume_num}">
+										<div class="resume-info">
 
-											${resume.resume_title} </label>
+											<label class="resume-title" for="resume-${resume.resume_num}">
 
-										<div class="resume-meta">
+												${resume.resume_title} </label>
 
-											<span> <c:choose>
+											<div class="resume-meta">
 
-													<c:when test="${resume.is_opened == 'Y'}">
+												<span> <c:choose>
+
+														<c:when test="${resume.is_opened == 'Y'}">
 								공개
 							</c:when>
 
-													<c:otherwise>
+														<c:otherwise>
 								비공개
 							</c:otherwise>
 
-												</c:choose>
+													</c:choose>
 
-											</span>
+												</span>
+
+											</div>
 
 										</div>
 
 									</div>
 
+									<!-- ▼ 버튼 -->
+									<button type="button" class="resume-toggle-btn"
+										onclick="toggleResume(${resume.resume_num}, this)">
+										<span>▼</span>
+									</button>
+
 								</div>
 
-								<!-- ▼ 버튼 -->
-								<button type="button" class="resume-toggle-btn"
-									onclick="toggleResume(${resume.resume_num}, this)">▼</button>
+								<!-- 숨겨질 상세 -->
+								<div class="resume-detail"
+									id="resume-detail-${resume.resume_num}">
+
+									<div class="detail-section">
+
+										<h4>학력</h4>
+										<p>${resume.resume_education}</p>
+
+									</div>
+
+									<div class="detail-section">
+
+										<h4>기술 스택</h4>
+										<div class="skill-box">${resume.resume_skill}</div>
+
+									</div>
+
+									<div class="detail-section">
+
+										<h4>자기소개</h4>
+										<div class="introduce-box">${resume.resume_introduce}</div>
+
+									</div>
+
+									<div class="detail-section">
+
+										<h4>경력</h4>
+
+										<c:choose>
+
+											<c:when test="${empty resume.careerList}">
+
+												<p>등록된 경력이 없습니다.</p>
+
+											</c:when>
+
+											<c:otherwise>
+
+												<c:forEach var="career" items="${resume.careerList}">
+
+													<div class="career-item">
+
+														<p>
+															<strong>회사명:</strong> ${career.company_name}
+														</p>
+
+														<p>
+															<strong>기간:</strong> ${career.start_date} ~
+															${career.end_date}
+														</p>
+
+														<p>
+															<strong>업무:</strong> ${career.job_desc}
+														</p>
+
+													</div>
+
+												</c:forEach>
+
+											</c:otherwise>
+
+										</c:choose>
+
+									</div>
+
+								</div>
 
 							</div>
 
-							<!-- 숨겨질 상세 -->
-							<div class="resume-detail"
-								id="resume-detail-${resume.resume_num}">
+						</c:forEach>
 
-								<div class="detail-section">
+						<div class="resume-btn-area">
 
-									<h4>학력</h4>
-									<p>${resume.resume_education}</p>
+							<input type="submit" value="지원하기" class="apply-submit-btn">
 
-								</div>
-
-								<div class="detail-section">
-
-									<h4>기술 스택</h4>
-									<p>${resume.resume_skill}</p>
-
-								</div>
-
-								<div class="detail-section">
-
-									<h4>자기소개</h4>
-									<p>${resume.resume_introduce}</p>
-
-								</div>
-
-								<div class="detail-section">
-
-									<h4>경력</h4>
-
-									<c:choose>
-
-										<c:when test="${empty resume.careerList}">
-
-											<p>등록된 경력이 없습니다.</p>
-
-										</c:when>
-
-										<c:otherwise>
-
-											<c:forEach var="career" items="${resume.careerList}">
-
-												<div class="career-item">
-
-													<p>
-														<strong>회사명:</strong> ${career.company_name}
-													</p>
-
-													<p>
-														<strong>기간:</strong> ${career.start_date} ~
-														${career.end_date}
-													</p>
-
-													<p>
-														<strong>업무:</strong> ${career.job_desc}
-													</p>
-
-												</div>
-
-											</c:forEach>
-
-										</c:otherwise>
-
-									</c:choose>
-
-								</div>
-
-							</div>
+							<input type="button" value="취소" class="apply-cancel-btn"
+								onclick="location.href='${pageContext.request.contextPath}/job/jobDetail.do?post_num=${post_num}'">
 
 						</div>
 
-					</c:forEach>
-
-					<div class="resume-btn-area">
-
-						<input type="submit" value="지원하기" class="apply-submit-btn">
-
-						<input type="button" value="취소" class="apply-cancel-btn"
-							onclick="location.href='${pageContext.request.contextPath}/job/jobDetail.do?post_num=${post_num}'">
-
-					</div>
-
-				</form>
-
+					</form>
+				</div>
 			</div>
 
 		</div>
@@ -172,7 +177,7 @@
 		<jsp:include page="/WEB-INF/views/common/footer.jsp" />
 
 	</div>
-<script>
+	<script>
 function toggleResume(resumeNum, button){
 
 	// 현재 클릭한 상세 영역
