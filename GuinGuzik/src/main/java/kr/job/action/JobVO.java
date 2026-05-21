@@ -41,7 +41,7 @@ public class JobVO {
 	private int job_sort;			//직업분류번호
 	private int region_sort;		//지역분류번호
 	
-	
+	private int applied_count;		//지원 여부
 	
 	
 	public int getJob_sort() {

@@ -3,6 +3,7 @@ package kr.job.action;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import kr.apply.action.ApplyDAO;
 import kr.controller.Action;
 
 public class JobDetailAction implements Action{
@@ -23,6 +24,17 @@ public class JobDetailAction implements Action{
 
         JobVO job = dao.jobdetail(post_num);
 
+        ApplyDAO applyDAO = ApplyDAO.getInstance();
+
+        boolean applied = false;
+
+        if(user_num != null) {
+
+        	applied = applyDAO.checkApply(user_num, post_num);
+        }
+
+        request.setAttribute("applied", applied);
+        
         request.setAttribute("job", job);
 		
 		return  "job/jobDetail.jsp";

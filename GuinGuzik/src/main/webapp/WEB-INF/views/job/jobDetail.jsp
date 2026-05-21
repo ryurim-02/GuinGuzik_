@@ -18,67 +18,64 @@
 	href="${pageContext.request.contextPath }/css/MY.css" type="text/css">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script type="text/javascript">
-$(function(){
+	$(function() {
 
-	$('#bookmark-btn').click(function(){
+		$('#bookmark-btn')
+				.click(
+						function() {
 
-		const post_num =
-			$(this).data('post');
+							const post_num = $(this).data('post');
 
-		$.ajax({
+							$
+									.ajax({
 
-			url:'${pageContext.request.contextPath}/bookmark/toggleBookmark.do',
+										url : '${pageContext.request.contextPath}/bookmark/toggleBookmark.do',
 
-			type:'post',
+										type : 'post',
 
-			data:{
-				post_num:post_num
-			},
+										data : {
+											post_num : post_num
+										},
 
-			dataType:'json',
+										dataType : 'json',
 
-			success:function(param){
+										success : function(param) {
 
-				if(param.result == 'logout'){
+											if (param.result == 'logout') {
 
-					alert('로그인 후 이용하세요.');
+												alert('로그인 후 이용하세요.');
 
-					location.href =
-						'${pageContext.request.contextPath}/member/loginForm.do';
+												location.href = '${pageContext.request.contextPath}/member/loginForm.do';
 
-				}
-				else if(param.result == 'wrongAccess'){
+											} else if (param.result == 'wrongAccess') {
 
-					alert('구직자만 가능합니다.');
+												alert('구직자만 가능합니다.');
 
-				}
-				else if(param.result == 'success'){
+											} else if (param.result == 'success') {
 
-					if(param.status == 'add'){
+												if (param.status == 'add') {
 
-						$('#bookmark-icon').attr(
-							'src',
-							'${pageContext.request.contextPath}/images/bookmarked.png'
-						);
+													$('#bookmark-icon')
+															.attr('src',
+																	'${pageContext.request.contextPath}/images/bookmarked.png');
 
-					}else{
+												} else {
 
-						$('#bookmark-icon').attr(
-							'src',
-							'${pageContext.request.contextPath}/images/unbookmark.png'
-						);
-					}
-				}
-			},
+													$('#bookmark-icon')
+															.attr('src',
+																	'${pageContext.request.contextPath}/images/unbookmark.png');
+												}
+											}
+										},
 
-			error:function(){
+										error : function() {
 
-				alert('네트워크 오류 발생');
+											alert('네트워크 오류 발생');
 
-			}
-		});
+										}
+									});
+						});
 	});
-});
 </script>
 </head>
 
@@ -97,7 +94,15 @@ $(function(){
 
 					<div class="job-top-card">
 
-						<div class="job-state">게시중</div>
+						<div class="job-state-wrap">
+
+							<span class="job-badge job-state"> 게시중 </span>
+
+							<c:if test="${applied}">
+								<span class="job-badge job-applied-state"> 지원중 </span>
+							</c:if>
+
+						</div>
 
 						<h1 class="job-title">${job.post_title}</h1>
 

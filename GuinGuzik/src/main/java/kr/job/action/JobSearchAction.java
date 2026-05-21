@@ -4,6 +4,8 @@ import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import kr.apply.action.ApplyDAO;
 import kr.category.action.CategoryDAO;
 import kr.category.action.CategoryVO;
 import kr.controller.Action;
@@ -13,7 +15,12 @@ public class JobSearchAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		HttpSession session = request.getSession();
 
+		Long user_num =
+			(Long)session.getAttribute("user_num");
+		
+		
 		String pageNum = request.getParameter("pageNum");
 
 		if(pageNum == null) pageNum = "1";
@@ -123,6 +130,15 @@ public class JobSearchAction implements Action{
 
 		request.setAttribute("count", count);
 		request.setAttribute("list", list);
+		if(user_num != null) {
+
+			ApplyDAO applyDAO = ApplyDAO.getInstance();
+
+			List<Long> appliedList =
+					applyDAO.getAppliedPostList(user_num);
+
+			request.setAttribute("appliedList", appliedList);
+		}
 		request.setAttribute("page", page.getPage());
 
 		return "job/jobList.jsp";

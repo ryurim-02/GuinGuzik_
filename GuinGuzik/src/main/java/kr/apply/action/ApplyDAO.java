@@ -105,11 +105,12 @@ public class ApplyDAO {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
+		String sql = null;
 		List<ApplyVO> list = new ArrayList<>();
 		try {
 			conn = DBUtil.getConnection();
-			pstmt = conn.prepareStatement("""
-				SELECT a.apply_num, a.post_num, a.apply_status, a.apply_date,
+			sql = """
+					SELECT a.apply_num, a.post_num, a.apply_status, a.apply_date,
 				       p.post_title, cp.company_name
 				FROM job_application a
 				LEFT JOIN job_post p         ON a.post_num = p.post_num
@@ -117,7 +118,9 @@ public class ApplyDAO {
 				WHERE a.user_num = ?
 				ORDER BY a.apply_date DESC
 				FETCH FIRST ? ROWS ONLY
-				""");			pstmt.setLong(1, user_num);
+					""";
+			pstmt = conn.prepareStatement(sql);			
+			pstmt.setLong(1, user_num);
 			pstmt.setInt(2, limit);
 			rs = pstmt.executeQuery();
 			while (rs.next()) {
@@ -135,6 +138,44 @@ public class ApplyDAO {
 		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
+		return list;
+	}
+	
+	public List<Long> getAppliedPostList(long user_num)
+			throws Exception {
+
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+
+		List<Long> list = new ArrayList<Long>();
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String sql = """
+					SELECT post_num
+					FROM job_application
+					WHERE user_num = ?
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+
+			pstmt.setLong(1, user_num);
+
+			rs = pstmt.executeQuery();
+
+			while(rs.next()) {
+				list.add(rs.getLong("post_num"));
+			}
+
+		}catch(Exception e) {
+			throw new Exception(e);
+
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
 		return list;
 	}
  

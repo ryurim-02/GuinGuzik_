@@ -355,15 +355,6 @@ body{
 
 /* 상태 */
 .main-job-status{
-	display:inline-block;
-
-	padding:6px 14px;
-
-	border-radius:20px;
-
-	font-size:13px;
-	font-weight:700;
-
 	margin-bottom:18px;
 }
 
@@ -687,14 +678,8 @@ body{
 }
 
 .job-state{
-	display:inline-block;
 	background:#dcfce7;
 	color:#166534;
-	padding:6px 14px;
-	border-radius:30px;
-	font-size:13px;
-	font-weight:700;
-	margin-bottom:18px;
 }
 
 .job-title{
@@ -980,6 +965,53 @@ body{
 	text-decoration:none;
 
 	transition:all 0.2s ease;
+}
+
+.job-state,
+.job-badge{
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+
+	height:32px;
+	padding:0 14px;
+
+	border-radius:20px;
+
+	font-size:13px;
+	font-weight:700;
+
+	line-height:1;
+	box-sizing:border-box;
+}
+
+.job-state-wrap{
+	display:flex;
+	align-items:center;
+	gap:10px;
+}
+
+
+.job-applied-state{
+	background:#dbeafe;
+	color:#2563eb;
+}
+
+.job-badge{
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+
+	height:32px;
+	padding:0 14px;
+
+	border-radius:20px;
+
+	font-size:13px;
+	font-weight:700;
+
+	line-height:1;
+	box-sizing:border-box;
 }
 
 /* 일반 버튼 */
