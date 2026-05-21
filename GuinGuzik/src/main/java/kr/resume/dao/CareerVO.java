@@ -11,6 +11,7 @@ public class CareerVO {
     private Date   start_date;   // 시작일
     private Date   end_date;     // 종료일
     private String job_desc;     // 업무 내용
+    private long user_num;		 // 사용자 번호
  
     public long getCareer_num()           { return career_num; }
     public void setCareer_num(long v)     { this.career_num = v; }
