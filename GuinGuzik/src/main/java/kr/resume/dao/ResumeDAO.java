@@ -35,11 +35,31 @@ public class ResumeDAO {
             rs = pstmt.executeQuery();
             while (rs.next()) {
                 ResumeVO vo = new ResumeVO();
+
                 vo.setResume_num(rs.getLong("resume_num"));
+                vo.setUser_num(rs.getLong("user_num"));
+
                 vo.setResume_title(rs.getString("resume_title"));
-                vo.setJob_num(rs.getInt("job_num"));
+                vo.setResume_education(rs.getString("resume_education"));
+                vo.setResume_introduce(rs.getString("resume_introduce"));
+                vo.setResume_skill(rs.getString("resume_skill"));
+
+                vo.setJob_num(rs.getLong("job_num"));
+
                 vo.setIs_opened(rs.getString("is_opened"));
+                vo.setIs_deleted(rs.getString("is_deleted"));
+
                 vo.setResume_created_at(rs.getDate("resume_created_at"));
+                vo.setResume_modify_at(rs.getDate("resume_modify_dt"));
+
+                // ★ 경력 목록까지 추가
+                vo.setCareerList(
+                    getCareerListFromExperience(
+                        vo.getUser_num(),
+                        vo.getResume_num()
+                    )
+                );
+
                 list.add(vo);
             }
         } catch (Exception e) {
