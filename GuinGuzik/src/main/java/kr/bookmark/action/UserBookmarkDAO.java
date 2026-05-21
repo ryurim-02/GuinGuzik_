@@ -3,6 +3,8 @@ package kr.bookmark.action;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 import kr.util.DBUtil;
 
@@ -119,5 +121,72 @@ public class UserBookmarkDAO {
 
 			DBUtil.executeClose(null, pstmt, conn);
 		}
+	}
+	// UserBookmarkDAO.java에 추가
+	public List<UserBookmarkVO> selectBookmarkList(long user_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    List<UserBookmarkVO> list = new ArrayList<>();
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        // user_bookmark 테이블과 job_post 테이블을 조인해서 공고 정보도 가져옴
+	        String sql = """
+	        	    SELECT b.bm_num, b.user_num, b.post_num, b.bm_date,
+	        	           j.post_title, cp.company_name
+	        	    FROM user_bookmark b
+	        	    JOIN job_post j ON b.post_num = j.post_num
+	        	    JOIN company_profile cp ON j.company_num = cp.company_num
+	        	    WHERE b.user_num = ?
+	        	    ORDER BY b.bm_date DESC
+	        	    """;
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, user_num);
+	        rs = pstmt.executeQuery();
+
+	        while (rs.next()) {
+	            UserBookmarkVO vo = new UserBookmarkVO();
+	            vo.setBm_num(rs.getLong("bm_num"));
+	            vo.setUser_num(rs.getLong("user_num"));
+	            vo.setPost_num(rs.getLong("post_num"));
+	            vo.setBm_date(rs.getDate("bm_date"));
+	            vo.setPost_title(rs.getString("post_title"));    // VO에 필드 추가 필요
+	            vo.setCompany_name(rs.getString("company_name")); // VO에 필드 추가 필요
+	            list.add(vo);
+	        }
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+	    return list;
+	}
+	// UserBookmarkDAO.java 파일에 추가할 메서드
+	public int selectBookmarkCount(long user_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    int count = 0;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        
+	        // 해당 유저의 관심 공고 총 개수를 구하는 SQL
+	        String sql = "SELECT COUNT(*) FROM user_bookmark WHERE user_num = ?";
+	        
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, user_num);
+	        
+	        rs = pstmt.executeQuery();
+	        if (rs.next()) {
+	            count = rs.getInt(1);
+	        }
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+	    return count;
 	}
 }
