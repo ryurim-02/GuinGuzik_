@@ -47,7 +47,9 @@ public class ChatMessageListAction implements Action {
 			sb.append("\"room_num\":").append(message.getRoom_num()).append(",");
 			sb.append("\"sender_num\":").append(message.getSender_num()).append(",");
 			sb.append("\"msg_content\":\"").append(escapeJson(message.getMsg_content())).append("\",");
-			sb.append("\"send_date\":\"").append(message.getSend_date()).append("\"");
+			sb.append("\"send_date\":\"").append(message.getSend_date()).append("\",");
+			sb.append("\"send_time\":\"").append(message.getSend_time()).append("\",");
+			sb.append("\"unread_count\":").append(message.getUnread_count());
 			sb.append("}");
 		}
 

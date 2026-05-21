@@ -51,6 +51,8 @@ public class ChatRoomListAction implements Action {
 			sb.append("\"room_num\":").append(room.getRoom_num()).append(",");
 			sb.append("\"post_title\":\"").append(escapeJson(room.getPost_title())).append("\",");
 			sb.append("\"last_message\":\"").append(escapeJson(room.getLast_message())).append("\",");
+			sb.append("\"last_send_time\":\"").append(escapeJson(room.getLast_send_time())).append("\",");
+			sb.append("\"unread_count\":").append(room.getUnread_count()).append(",");
 
 			if(user_auth == 2) {
 				sb.append("\"name\":\"").append(escapeJson(room.getCompany_name())).append("\"");

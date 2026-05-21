@@ -8,6 +8,7 @@ public class ChatRoomVO {
 	private int company_num;   // 기업 회원 번호
 	private int post_num;      // 공고 번호
 	private Date create_date;  // 채팅방 생성일
+	
 
 	// 채팅방 목록 출력용
 	private String user_name;
@@ -15,8 +16,18 @@ public class ChatRoomVO {
 	private String post_title;
 	private String last_message;
 	private Date last_send_date;
+	private String last_send_time;
 	private int unread_count;
+	
+	
+	public String getLast_send_time() {
+		return last_send_time;
+	}
 
+	public void setLast_send_time(String last_send_time) {
+		this.last_send_time = last_send_time;
+	}
+	
 	public int getRoom_num() {
 		return room_num;
 	}

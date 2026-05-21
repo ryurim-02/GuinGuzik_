@@ -9,10 +9,29 @@ public class ChatMessageVO {
 	private String msg_content;   // 메시지 내용
 	private String is_read;          // 읽음 여부
 	private Date send_date;       // 전송 시간
+	private String send_time;
+	private int unread_count;     //읽음 여부
 
 	// 화면 출력용
 	private String sender_name;
 	private int sender_auth;
+	
+	
+	public int getUnread_count() {
+		return unread_count;
+	}
+
+	public void setUnread_count(int unread_count) {
+		this.unread_count = unread_count;
+	}
+	
+	public String getSend_time() {
+		return send_time;
+	}
+
+	public void setSend_time(String send_time) {
+		this.send_time = send_time;
+	}
 
 	public int getMsg_num() {
 		return msg_num;

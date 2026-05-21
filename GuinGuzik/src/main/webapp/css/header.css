@@ -449,7 +449,7 @@ ul {
 .chat-room-top {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
 }
 
 .chat-room-name {
@@ -483,6 +483,7 @@ ul {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    padding-right: 8px;
 }
 
 .chat-unread-badge {
@@ -682,4 +683,139 @@ ul {
 
 .chat-input-area button:hover {
     background-color: #1565d8;
+}
+.chat-time {
+    align-self: flex-end;
+    margin: 0 6px 2px 6px;
+    font-size: 11px;
+    color: #999;
+    white-space: nowrap;
+}
+.chat-room-time {
+    font-size: 12px;
+    color: #999;
+
+    white-space: nowrap;
+
+    margin-left: auto;
+    margin-right: 30px;
+}
+
+.chat-unread-badge {
+    position: absolute;
+
+    top: 50%;
+    right: 12px;
+
+    transform: translateY(-50%);
+
+    min-width: 20px;
+    height: 20px;
+
+    padding: 0 5px;
+
+    border-radius: 20px;
+
+    background-color: #ff4d4f;
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-align: center;
+    line-height: 20px;
+}
+/* 채팅방 목록 - 카톡식 우측 시간/뱃지 영역 */
+.chat-room-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    position: relative;
+
+    min-height: 82px;
+    padding: 14px 14px 14px 16px;
+}
+
+.chat-room-info {
+    flex: 1;
+    min-width: 0;
+    padding-right: 0;
+}
+
+.chat-room-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+}
+
+.chat-room-post {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #2f80ed;
+}
+
+.chat-room-last-msg {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #666;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chat-room-side {
+    width: 58px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    flex-shrink: 0;
+}
+
+.chat-room-time {
+    position: static;
+
+    margin: 0 0 8px 0;
+
+    font-size: 11px;
+    color: #999;
+    white-space: nowrap;
+}
+
+.chat-unread-badge {
+    position: static;
+
+    transform: none;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+
+    border-radius: 999px;
+
+    background-color: #ff4d4f;
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+.chat-side-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    margin: 0 6px;
+}
+
+.chat-read-count {
+    font-size: 11px;
+    color: #f59e0b;
+    font-weight: 700;
+
+    margin-bottom: 2px;
 }
