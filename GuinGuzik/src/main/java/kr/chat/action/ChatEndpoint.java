@@ -7,6 +7,10 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
 import jakarta.websocket.OnClose;
 import jakarta.websocket.OnError;
 import jakarta.websocket.OnMessage;
@@ -44,11 +48,19 @@ public class ChatEndpoint {
 
 			ChatDAO dao = ChatDAO.getInstance();
 			dao.insertMessage(vo);
+			
+			int receiver_num = dao.getReceiverNum(room_num, sender_num);
+			ChatNoticeEndpoint.sendNotice(receiver_num);
+
+			String send_time = LocalTime.now()
+					.format(DateTimeFormatter.ofPattern("a h:mm", Locale.KOREAN));
 
 			String sendJson = "{"
 					+ "\"room_num\":" + room_num + ","
 					+ "\"sender_num\":" + sender_num + ","
-					+ "\"msg_content\":\"" + escapeJson(msg_content) + "\""
+					+ "\"msg_content\":\"" + escapeJson(msg_content) + "\","
+					+ "\"send_time\":\"" + send_time + "\","
+					+ "\"unread_count\":1"
 					+ "}";
 
 			broadcast(room_num, sendJson);
@@ -121,5 +133,28 @@ public class ChatEndpoint {
 				  .replace("\"", "\\\"")
 				  .replace("\r", "")
 				  .replace("\n", "\\n");
+	}
+	public static void broadcastRead(int room_num, int reader_num) {
+		try {
+			String readJson = "{"
+					+ "\"type\":\"read\","
+					+ "\"room_num\":" + room_num + ","
+					+ "\"reader_num\":" + reader_num
+					+ "}";
+
+			Set<Session> sessions = roomSessionMap.get(room_num);
+
+			if(sessions == null) return;
+
+			synchronized (sessions) {
+				for(Session s : sessions) {
+					if(s.isOpen()) {
+						s.getBasicRemote().sendText(readJson);
+					}
+				}
+			}
+		} catch(Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

@@ -151,7 +151,10 @@ public class ChatDAO {
 
 		List<ChatMessageVO> list = new ArrayList<ChatMessageVO>();
 
-		String sql = "SELECT * FROM chat_message "
+		String sql = "SELECT msg_num, room_num, sender_num, msg_content, is_read, send_date, "
+				   + "CASE WHEN is_read = 'N' THEN 1 ELSE 0 END AS unread_count, "
+				   + "TO_CHAR(send_date, 'AM HH:MI', 'NLS_DATE_LANGUAGE=KOREAN') AS send_time "
+				   + "FROM chat_message "
 				   + "WHERE room_num=? "
 				   + "ORDER BY send_date ASC";
 
@@ -174,6 +177,8 @@ public class ChatDAO {
 				message.setMsg_content(rs.getString("msg_content"));
 				message.setIs_read(rs.getString("is_read"));
 				message.setSend_date(rs.getDate("send_date"));
+				message.setSend_time(rs.getString("send_time"));
+				message.setUnread_count(rs.getInt("unread_count"));
 
 				list.add(message);
 			}
@@ -206,7 +211,29 @@ public class ChatDAO {
 			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_message, "
 			    + "       (SELECT send_date FROM chat_message "
 			    + "        WHERE room_num = cr.room_num "
-			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_send_date "
+			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_send_date, "
+			    + "       CASE "
+			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
+			    + "                       WHERE room_num = cr.room_num "
+			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE) "
+			    + "           THEN TO_CHAR((SELECT send_date FROM chat_message "
+			    + "                         WHERE room_num = cr.room_num "
+			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
+			    + "                        'AM HH:MI', 'NLS_DATE_LANGUAGE=KOREAN') "
+			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
+			    + "                       WHERE room_num = cr.room_num "
+			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE - 1) "
+			    + "           THEN '어제' "
+			    + "           ELSE TO_CHAR((SELECT send_date FROM chat_message "
+			    + "                         WHERE room_num = cr.room_num "
+			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
+			    + "                        'YYYY-MM-DD') "
+			    + "       END AS last_send_time, "
+			    + "       (SELECT COUNT(*) "
+			    + "        FROM chat_message "
+			    + "        WHERE room_num = cr.room_num "
+			    + "        AND sender_num != ? "
+			    + "        AND is_read = 'N') AS unread_count "
 			    + "FROM chat_room cr "
 			    + "JOIN company_profile cp ON cr.company_num = cp.company_num "
 			    + "JOIN job_post jp ON cr.post_num = jp.post_num "
@@ -223,7 +250,30 @@ public class ChatDAO {
 			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_message, "
 			    + "       (SELECT send_date FROM chat_message "
 			    + "        WHERE room_num = cr.room_num "
-			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_send_date "
+			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_send_date, "
+			    + "       CASE "
+			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
+			    + "                       WHERE room_num = cr.room_num "
+			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE) "
+			    + "           THEN TO_CHAR((SELECT send_date FROM chat_message "
+			    + "                         WHERE room_num = cr.room_num "
+			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
+			    + "                        'AM HH:MI', 'NLS_DATE_LANGUAGE=KOREAN') "
+			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
+			    + "                       WHERE room_num = cr.room_num "
+			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE - 1) "
+			    + "           THEN '어제' "
+			    + "           ELSE TO_CHAR((SELECT send_date FROM chat_message "
+			    + "                         WHERE room_num = cr.room_num "
+			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
+			    + "                        'YYYY-MM-DD') "
+			    + "       END AS last_send_time, "
+			    + "       (SELECT COUNT(*) "
+			    + "        FROM chat_message "
+			    + "        WHERE room_num = cr.room_num "
+			    + "        AND sender_num != ? "
+			    + "        AND is_read = 'N') AS unread_count "
+					    
 			    + "FROM chat_room cr "
 			    + "JOIN user_detail ud ON cr.user_num = ud.user_num "
 			    + "JOIN job_post jp ON cr.post_num = jp.post_num "
@@ -236,6 +286,7 @@ public class ChatDAO {
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setInt(1, login_user_num);
+			pstmt.setInt(2, login_user_num);
 
 			rs = pstmt.executeQuery();
 
@@ -250,6 +301,8 @@ public class ChatDAO {
 				room.setPost_title(rs.getString("post_title"));
 				room.setLast_message(rs.getString("last_message"));
 				room.setLast_send_date(rs.getDate("last_send_date"));
+				room.setLast_send_time(rs.getString("last_send_time"));
+				room.setUnread_count(rs.getInt("unread_count"));
 
 				if(user_auth == 2) {
 					room.setCompany_name(rs.getString("company_name"));
@@ -269,5 +322,103 @@ public class ChatDAO {
 		}
 
 		return list;
+	}
+	// 메시지 읽음 처리
+	public void updateReadCheck(int room_num, int login_user_num) throws Exception {
+
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+
+		String sql = "UPDATE chat_message "
+				   + "SET is_read = 'Y' "
+				   + "WHERE room_num = ? "
+				   + "AND sender_num != ? "
+				   + "AND is_read = 'N'";
+
+		try {
+			conn = DBUtil.getConnection();
+
+			pstmt = conn.prepareStatement(sql);
+
+			pstmt.setInt(1, room_num);
+			pstmt.setInt(2, login_user_num);
+
+			pstmt.executeUpdate();
+
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	// 내가 보낸 메시지 안읽음 여부 확인
+	public int getUnreadCountByMessage(int msg_num) throws Exception {
+
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+
+		int count = 0;
+
+		String sql = "SELECT COUNT(*) "
+				   + "FROM chat_message "
+				   + "WHERE msg_num = ? "
+				   + "AND is_read = 'N'";
+
+		try {
+			conn = DBUtil.getConnection();
+
+			pstmt = conn.prepareStatement(sql);
+
+			pstmt.setInt(1, msg_num);
+
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
+
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return count;
+	}
+	public int getReceiverNum(int room_num, int sender_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+
+		int receiver_num = 0;
+
+		String sql = "SELECT user_num, company_num "
+				   + "FROM chat_room "
+				   + "WHERE room_num = ?";
+
+		try {
+			conn = DBUtil.getConnection();
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setInt(1, room_num);
+
+			rs = pstmt.executeQuery();
+
+			if (rs.next()) {
+				int user_num = rs.getInt("user_num");
+				int company_num = rs.getInt("company_num");
+
+				if (sender_num == user_num) {
+					receiver_num = company_num;
+				} else {
+					receiver_num = user_num;
+				}
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return receiver_num;
 	}
 }

@@ -7,7 +7,13 @@ public class UserBookmarkVO {
 	private long user_num;		//사용자 번호
 	private long post_num;		//공고 번호
 	private Date bm_date;		//북마크 등록 날짜
-	
+	private String post_title;    // 공고 제목
+	private String company_name;  // 회사명
+
+	public String getPost_title() { return post_title; }
+	public void setPost_title(String post_title) { this.post_title = post_title; }
+	public String getCompany_name() { return company_name; }
+	public void setCompany_name(String company_name) { this.company_name = company_name; }
 	public long getBm_num() {
 		return bm_num;
 	}
