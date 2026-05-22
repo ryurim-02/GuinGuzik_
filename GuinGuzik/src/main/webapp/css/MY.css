@@ -1569,3 +1569,42 @@ body{
 .report-submit-btn:hover {
 	background: #b91c1c;
 }
+
+/* 공고 상세 버튼 크기 통일 */
+.job-btn-area button {
+	height: 52px;
+	border-radius: 10px;
+	font-size: 15px;
+	font-weight: 700;
+	box-sizing: border-box;
+}
+
+/* 지원하기 버튼은 넓게 유지 */
+.job-btn-area .apply-btn {
+	flex: 1;
+}
+
+/* 관심공고 / 신고하기 / 목록 버튼 크기 통일 */
+.job-btn-area .bookmark-btn,
+.job-btn-area .report-btn,
+.job-btn-area .sub-btn {
+	width: 140px;
+	min-width: 140px;
+	height: 52px;
+	padding: 0 18px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+/* 신고하기 버튼 디자인 */
+.job-btn-area .report-btn {
+	border: 1px solid #dc2626;
+	background: #fff;
+	color: #dc2626;
+}
+
+.job-btn-area .report-btn:hover {
+	background: #fff1f2;
+}
