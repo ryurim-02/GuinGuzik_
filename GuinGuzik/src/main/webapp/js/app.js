@@ -17,7 +17,59 @@ function closeChatSocket() {
   }
 }
 
+/* 헤더 종 뱃지 숫자 변경 */
+function updateNotificationBadge(count) {
+  const notificationBtns = document.querySelectorAll(".notification-btn");
+
+  notificationBtns.forEach(function (btn) {
+    let badge = btn.querySelector(".notification-badge");
+
+    if (Number(count) > 0) {
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "notification-badge";
+        btn.appendChild(badge);
+      }
+
+      badge.innerText = count;
+    } else {
+      if (badge) {
+        badge.remove();
+      }
+    }
+  });
+}
+
+/* 안읽은 전체 채팅 수 조회 */
+function loadTotalNotificationCount() {
+  if (!loginUserNum || Number(loginUserNum) === 0) {
+    return;
+  }
+
+  fetch(contextPath + "/chat/unreadTotalCount.do")
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (data) {
+      if (data.result === "success") {
+        updateNotificationBadge(data.total_count);
+      }
+
+      if (data.result === "logout") {
+        updateNotificationBadge(0);
+      }
+    })
+    .catch(function (error) {
+      console.error("알림 뱃지 조회 오류", error);
+    });
+}
+
+/* 채팅 목록 갱신용 WebSocket */
 function connectNoticeSocket(modal) {
+  if (!loginUserNum || Number(loginUserNum) === 0) {
+    return;
+  }
+
   if (noticeSocket && noticeSocket.readyState === WebSocket.OPEN) {
     return;
   }
@@ -36,6 +88,8 @@ function connectNoticeSocket(modal) {
     const data = JSON.parse(event.data);
 
     if (data.type === "roomUpdate") {
+      loadTotalNotificationCount();
+
       const chatContent = modal.querySelector("#chatContent");
       const chatListWrap = modal.querySelector("#chatListWrap");
       const chatDetailWrap = modal.querySelector("#chatDetailWrap");
@@ -144,6 +198,13 @@ function showAlert(msg, redirect) {
 document.addEventListener("DOMContentLoaded", function () {
   // renderHeader(); // JSP에서 헤더를 렌더링하므로 사용하지 않음
   initTabs();
+
+  loadTotalNotificationCount();
+
+  const firstModal = document.querySelector(".notification-modal");
+  if (firstModal) {
+    connectNoticeSocket(firstModal);
+  }
 });
 
 /* =========================
@@ -163,36 +224,35 @@ document.addEventListener("DOMContentLoaded", function () {
       const wrap = btn.closest(".notification-wrap");
       const modal = wrap.querySelector(".notification-modal");
 
-	  modal.classList.toggle("active");
+      modal.classList.toggle("active");
 
-	  const chatDetailWrap = modal.querySelector("#chatDetailWrap");
-	  const chatListWrap = modal.querySelector("#chatListWrap");
+      const chatDetailWrap = modal.querySelector("#chatDetailWrap");
+      const chatListWrap = modal.querySelector("#chatListWrap");
 
-	  if (!modal.classList.contains("active")) {
-	    closeChatSocket();
-	    return;
-	  }
-	  
-	  connectNoticeSocket(modal);
+      if (!modal.classList.contains("active")) {
+        closeChatSocket();
+        return;
+      }
 
-	  // 모달을 다시 열었는데, 기존에 채팅방 상세가 켜져 있던 상태라면
-	  if (
-	    chatDetailWrap &&
-	    chatDetailWrap.style.display === "block" &&
-	    chatDetailWrap.dataset.roomId
-	  ) {
-	    const roomNum = chatDetailWrap.dataset.roomId;
+      connectNoticeSocket(modal);
+      loadTotalNotificationCount();
 
-	    loadChatMessages(modal, roomNum);
-	    connectChatSocket(modal, roomNum);
-	    readChatMessages(roomNum);
-	    return;
-	  }
+      if (
+        chatDetailWrap &&
+        chatDetailWrap.style.display === "block" &&
+        chatDetailWrap.dataset.roomId
+      ) {
+        const roomNum = chatDetailWrap.dataset.roomId;
 
-	  // 채팅방 상세가 아니라 목록 상태였으면 목록만 새로고침
-	  if (chatListWrap && chatListWrap.style.display === "block") {
-	    loadChatRoomList(modal);
-	  }
+        loadChatMessages(modal, roomNum);
+        connectChatSocket(modal, roomNum);
+        readChatMessages(roomNum);
+        return;
+      }
+
+      if (chatListWrap && chatListWrap.style.display === "block") {
+        loadChatRoomList(modal);
+      }
     });
   });
 
@@ -237,18 +297,20 @@ document.addEventListener("DOMContentLoaded", function () {
           chatDetailWrap.style.display = "none";
 
           loadChatRoomList(modal);
+          loadTotalNotificationCount();
         }
       });
     });
 
-	chatBackBtn.addEventListener("click", function () {
-	  chatDetailWrap.style.display = "none";
-	  chatListWrap.style.display = "block";
+    chatBackBtn.addEventListener("click", function () {
+      chatDetailWrap.style.display = "none";
+      chatListWrap.style.display = "block";
 
-	  closeChatSocket();
+      closeChatSocket();
 
-	  loadChatRoomList(modal);
-	});
+      loadChatRoomList(modal);
+      loadTotalNotificationCount();
+    });
 
     chatSendBtn.addEventListener("click", function () {
       sendChatMessage(modal);
@@ -301,44 +363,44 @@ function loadChatMessages(modal, roomNum) {
           messageDiv.className = "chat-message other";
         }
 
-		const bubbleDiv = document.createElement("div");
-		bubbleDiv.className = "chat-bubble";
-		bubbleDiv.innerText = message.msg_content;
+        const bubbleDiv = document.createElement("div");
+        bubbleDiv.className = "chat-bubble";
+        bubbleDiv.innerText = message.msg_content;
 
-		const timeDiv = document.createElement("div");
-		timeDiv.className = "chat-time";
-		timeDiv.innerText = message.send_time || "";
-		
-		const unreadDiv = document.createElement("div");
-		unreadDiv.className = "chat-read-count";
+        const timeDiv = document.createElement("div");
+        timeDiv.className = "chat-time";
+        timeDiv.innerText = message.send_time || "";
 
-		if (
-		  Number(message.sender_num) === Number(loginUserNum) &&
-		  Number(message.unread_count) > 0
-		) {
-		  unreadDiv.innerText = "1";
-		}
+        const unreadDiv = document.createElement("div");
+        unreadDiv.className = "chat-read-count";
 
-		if (Number(message.sender_num) === Number(loginUserNum)) {
-			const sideDiv = document.createElement("div");
-			sideDiv.className = "chat-side-info";
+        if (
+          Number(message.sender_num) === Number(loginUserNum) &&
+          Number(message.unread_count) > 0
+        ) {
+          unreadDiv.innerText = "1";
+        }
 
-			sideDiv.appendChild(unreadDiv);
-			sideDiv.appendChild(timeDiv);
+        if (Number(message.sender_num) === Number(loginUserNum)) {
+          const sideDiv = document.createElement("div");
+          sideDiv.className = "chat-side-info";
 
-			messageDiv.appendChild(sideDiv);
-			messageDiv.appendChild(bubbleDiv);
-		} else {
-			const sideDiv = document.createElement("div");
-			sideDiv.className = "chat-side-info";
+          sideDiv.appendChild(unreadDiv);
+          sideDiv.appendChild(timeDiv);
 
-			sideDiv.appendChild(timeDiv);
+          messageDiv.appendChild(sideDiv);
+          messageDiv.appendChild(bubbleDiv);
+        } else {
+          const sideDiv = document.createElement("div");
+          sideDiv.className = "chat-side-info";
 
-			messageDiv.appendChild(bubbleDiv);
-			messageDiv.appendChild(sideDiv);
-		}
+          sideDiv.appendChild(timeDiv);
 
-		chatMessageArea.appendChild(messageDiv);
+          messageDiv.appendChild(bubbleDiv);
+          messageDiv.appendChild(sideDiv);
+        }
+
+        chatMessageArea.appendChild(messageDiv);
       });
 
       chatMessageArea.scrollTop = chatMessageArea.scrollHeight;
@@ -408,38 +470,38 @@ function loadChatRoomList(modal) {
         roomDiv.className = "chat-room-item";
         roomDiv.dataset.roomId = room.room_num;
 
-		let unreadBadge = "";
+        let unreadBadge = "";
 
-		if (Number(room.unread_count) > 0) {
-		  unreadBadge =
-		    '<span class="chat-unread-badge">' +
-		    room.unread_count +
-		    "</span>";
-		}
+        if (Number(room.unread_count) > 0) {
+          unreadBadge =
+            '<span class="chat-unread-badge">' +
+            room.unread_count +
+            "</span>";
+        }
 
-		roomDiv.innerHTML =
-		  '<div class="chat-room-info">' +
+        roomDiv.innerHTML =
+          '<div class="chat-room-info">' +
 
-		    '<div class="chat-room-name">' +
-		      escapeHtml(room.name) +
-		    "</div>" +
+            '<div class="chat-room-name">' +
+              escapeHtml(room.name) +
+            "</div>" +
 
-		    '<div class="chat-room-post">' +
-		      escapeHtml(room.post_title || "") +
-		    "</div>" +
+            '<div class="chat-room-post">' +
+              escapeHtml(room.post_title || "") +
+            "</div>" +
 
-		    '<div class="chat-room-last-msg">' +
-		      escapeHtml(room.last_message || "아직 메시지가 없습니다.") +
-		    "</div>" +
+            '<div class="chat-room-last-msg">' +
+              escapeHtml(room.last_message || "아직 메시지가 없습니다.") +
+            "</div>" +
 
-		  "</div>" +
+          "</div>" +
 
-		  '<div class="chat-room-side">' +
-		    '<div class="chat-room-time">' +
-		      escapeHtml(room.last_send_time || "") +
-		    "</div>" +
-		    unreadBadge +
-		  "</div>";
+          '<div class="chat-room-side">' +
+            '<div class="chat-room-time">' +
+              escapeHtml(room.last_send_time || "") +
+            "</div>" +
+            unreadBadge +
+          "</div>";
 
         roomDiv.addEventListener("click", function () {
           const chatDetailName = modal.querySelector("#chatDetailName");
@@ -455,12 +517,14 @@ function loadChatRoomList(modal) {
           chatDetailWrap.style.display = "block";
 
           loadChatMessages(modal, room.room_num);
-		  connectChatSocket(modal, room.room_num);
-		  readChatMessages(room.room_num);
+          connectChatSocket(modal, room.room_num);
+          readChatMessages(room.room_num);
         });
 
         chatListWrap.appendChild(roomDiv);
       });
+
+      loadTotalNotificationCount();
     })
     .catch(function (error) {
       console.error(error);
@@ -479,6 +543,7 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 }
+
 /* 채팅 WebSocket 연결 */
 function connectChatSocket(modal, roomNum) {
   const chatMessageArea = modal.querySelector("#chatMessageArea");
@@ -508,12 +573,9 @@ function connectChatSocket(modal, roomNum) {
   };
 
   chatSocket.onmessage = function (event) {
-
     const message = JSON.parse(event.data);
 
-    // ===== 읽음 처리 이벤트 =====
     if (message.type === "read") {
-
       document
         .querySelectorAll(".chat-message.mine .chat-read-count")
         .forEach(function (el) {
@@ -521,10 +583,10 @@ function connectChatSocket(modal, roomNum) {
         });
 
       loadChatRoomList(modal);
+      loadTotalNotificationCount();
       return;
     }
 
-    // ===== 기존 메시지 처리 =====
     const messageDiv = document.createElement("div");
 
     if (Number(message.sender_num) === Number(loginUserNum)) {
@@ -533,57 +595,50 @@ function connectChatSocket(modal, roomNum) {
       messageDiv.className = "chat-message other";
     }
 
-    if (Number(message.sender_num) === Number(loginUserNum)) {
-      messageDiv.className = "chat-message mine";
-    } else {
-      messageDiv.className = "chat-message other";
+    const bubbleDiv = document.createElement("div");
+    bubbleDiv.className = "chat-bubble";
+    bubbleDiv.innerText = message.msg_content;
+
+    const timeDiv = document.createElement("div");
+    timeDiv.className = "chat-time";
+    timeDiv.innerText = message.send_time || "";
+
+    const unreadDiv = document.createElement("div");
+    unreadDiv.className = "chat-read-count";
+
+    if (
+      Number(message.sender_num) === Number(loginUserNum) &&
+      Number(message.unread_count) > 0
+    ) {
+      unreadDiv.innerText = "1";
     }
 
-	const bubbleDiv = document.createElement("div");
-	bubbleDiv.className = "chat-bubble";
-	bubbleDiv.innerText = message.msg_content;
+    const sideDiv = document.createElement("div");
+    sideDiv.className = "chat-side-info";
 
-	const timeDiv = document.createElement("div");
-	timeDiv.className = "chat-time";
-	timeDiv.innerText = message.send_time || "";
+    if (Number(message.sender_num) === Number(loginUserNum)) {
+      sideDiv.appendChild(unreadDiv);
+      sideDiv.appendChild(timeDiv);
 
-	const unreadDiv = document.createElement("div");
-	unreadDiv.className = "chat-read-count";
+      messageDiv.appendChild(sideDiv);
+      messageDiv.appendChild(bubbleDiv);
+    } else {
+      sideDiv.appendChild(timeDiv);
 
-	if (
-	  Number(message.sender_num) === Number(loginUserNum) &&
-	  Number(message.unread_count) > 0
-	) {
-	  unreadDiv.innerText = "1";
-	}
+      messageDiv.appendChild(bubbleDiv);
+      messageDiv.appendChild(sideDiv);
+    }
 
-	const sideDiv = document.createElement("div");
-	sideDiv.className = "chat-side-info";
+    chatMessageArea.appendChild(messageDiv);
 
-	if (Number(message.sender_num) === Number(loginUserNum)) {
-	  sideDiv.appendChild(unreadDiv);
-	  sideDiv.appendChild(timeDiv);
+    chatMessageArea.scrollTop = chatMessageArea.scrollHeight;
 
-	  messageDiv.appendChild(sideDiv);
-	  messageDiv.appendChild(bubbleDiv);
-	} else {
-	  sideDiv.appendChild(timeDiv);
+    if (Number(message.sender_num) !== Number(loginUserNum)) {
+      readChatMessages(roomNum);
+    }
 
-	  messageDiv.appendChild(bubbleDiv);
-	  messageDiv.appendChild(sideDiv);
-	}
-
-	chatMessageArea.appendChild(messageDiv);
-
-	chatMessageArea.scrollTop = chatMessageArea.scrollHeight;
-
-	// 내가 받은 메시지면 즉시 읽음 처리
-	if (Number(message.sender_num) !== Number(loginUserNum)) {
-	  readChatMessages(roomNum);
-	}
-
-	// 채팅방 목록 갱신
-	loadChatRoomList(modal);
+    loadChatRoomList(modal);
+    loadTotalNotificationCount();
   };
 
   chatSocket.onclose = function () {
@@ -594,6 +649,7 @@ function connectChatSocket(modal, roomNum) {
     console.error("채팅 WebSocket 오류", error);
   };
 }
+
 /* 채팅 메시지 읽음 처리 */
 function readChatMessages(roomNum) {
   fetch(contextPath + "/chat/read.do", {
@@ -602,7 +658,65 @@ function readChatMessages(roomNum) {
       "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
     },
     body: "room_num=" + encodeURIComponent(roomNum),
-  }).catch(function (error) {
-    console.error(error);
-  });
+  })
+    .then(function () {
+      loadTotalNotificationCount();
+    })
+    .catch(function (error) {
+      console.error(error);
+    });
 }
+
+let previousNotificationCount = 0;
+
+function updateNotificationBadge() {
+	fetch(contextPath + "/chat/unreadTotalCount.do")
+		.then(response => response.json())
+		.then(data => {
+			const badge = document.getElementById("notificationBadge");
+			if (!badge) return;
+
+			const count = Number(data.total_count);
+
+			if (data.result === "success" && count > 0) {
+				badge.textContent = count;
+				badge.style.display = "flex";
+
+				// 숫자가 증가했을 때만 종 흔들기
+				if (count > previousNotificationCount) {
+					const notificationBtn = document.getElementById("notificationBtn");
+
+					if (notificationBtn) {
+						notificationBtn.classList.remove("has-new-alert");
+						void notificationBtn.offsetWidth;
+						notificationBtn.classList.add("has-new-alert");
+					}
+				}
+
+				previousNotificationCount = count;
+			} else {
+				badge.textContent = "0";
+				badge.style.display = "none";
+				previousNotificationCount = 0;
+			}
+		})
+		.catch(error => {
+			console.log("알림 뱃지 조회 오류:", error);
+		});
+}
+
+window.addEventListener("load", function() {
+	updateNotificationBadge();
+	setInterval(updateNotificationBadge, 5000);
+});
+
+window.addEventListener("load", function() {
+	updateNotificationBadge();
+	setInterval(updateNotificationBadge, 5000);
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+  updateNotificationBadge();
+
+  setInterval(updateNotificationBadge, 5000);
+});

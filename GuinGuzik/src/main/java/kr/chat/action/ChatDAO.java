@@ -421,4 +421,37 @@ public class ChatDAO {
 
 		return receiver_num;
 	}
+	
+	// 로그인 회원의 안읽은 채팅 총 개수
+	public int getUnreadChatTotalCount(int loginUserNum) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		int count = 0;
+
+		String sql = "SELECT COUNT(*) "
+				   + "FROM chat_message m "
+				   + "JOIN chat_room r ON m.room_num = r.room_num "
+				   + "WHERE m.is_read = 'N' "
+				   + "AND m.sender_num <> ? "
+				   + "AND (r.user_num = ? OR r.company_num = ?)";
+
+		try {
+			conn = DBUtil.getConnection();
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setInt(1, loginUserNum);
+			pstmt.setInt(2, loginUserNum);
+			pstmt.setInt(3, loginUserNum);
+
+			rs = pstmt.executeQuery();
+
+			if (rs.next()) {
+				count = rs.getInt(1);
+			}
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return count;
+	}
 }

@@ -82,9 +82,7 @@
 		          aria-label="알림">
 		    <span class="material-symbols-outlined">notifications</span>
 		
-		    <c:if test="${notification_count > 0}">
-		      <span class="notification-badge">${notification_count}</span>
-		    </c:if>
+		    <span class="notification-badge" id="notificationBadge">0</span>
 		  </button>
 		
 		  <%@ include file="/WEB-INF/views/common/notificationModal.jsp" %>
@@ -111,9 +109,7 @@
 		          aria-label="알림">
 		    <span class="material-symbols-outlined">notifications</span>
 		
-		    <c:if test="${notification_count > 0}">
-		      <span class="notification-badge">${notification_count}</span>
-		    </c:if>
+		    <span class="notification-badge" id="notificationBadge">0</span>
 		  </button>
 		
 		  <%@ include file="/WEB-INF/views/common/notificationModal.jsp" %>
