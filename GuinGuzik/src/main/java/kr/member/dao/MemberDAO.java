@@ -637,7 +637,13 @@ public class MemberDAO {
 				member.setUser_email(rs.getString("user_email"));
 				member.setUser_phone(rs.getString("user_phone"));
 				member.setUser_birth_dt(rs.getString("user_birth_dt"));
-				member.setUser_gender_cd(rs.getString("user_gender_cd").charAt(0));
+				String gender = rs.getString("user_gender_cd");
+
+				if(gender != null && !"".equals(gender)) {
+					member.setUser_gender_cd(gender.charAt(0));
+				}else {
+					member.setUser_gender_cd(' ');
+				}
 				member.setUser_created_at(rs.getDate("user_created_at"));
 
 				list.add(member);

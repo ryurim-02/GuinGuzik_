@@ -43,7 +43,15 @@ public class JobVO {
 
 	private int applied_count;		//지원 여부
 	private int apply_count; // 지원자 수
+	private int report_count; // 신고 수
+	
+	public int getReport_count() {
+		return report_count;
+	}
 
+	public void setReport_count(int report_count) {
+		this.report_count = report_count;
+	}
 
 	public int getApply_count() {
 		return apply_count;

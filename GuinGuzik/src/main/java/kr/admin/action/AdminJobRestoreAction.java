@@ -42,7 +42,7 @@ public class AdminJobRestoreAction implements Action {
 		return "redirect:/admin/adminJobManage.do?pageNum=" + pageNum
 				+ "&keyfield=" + URLEncoder.encode(keyfield, "UTF-8")
 				+ "&keyword=" + URLEncoder.encode(keyword, "UTF-8")
-				+ "&post_status=" + URLEncoder.encode(current_status, "UTF-8")
+				+ "&post_status=" + URLEncoder.encode("게시중", "UTF-8")
 				+ "&scrollY=" + scrollY;
 	}
 }

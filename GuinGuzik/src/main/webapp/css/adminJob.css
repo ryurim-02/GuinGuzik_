@@ -581,3 +581,29 @@ body {
 	border-color: #8ed99e;
 	color: #247d3f;
 }
+/* 신고 수 */
+.report-count {
+	font-weight: 700;
+	color: #6b7280;
+}
+
+.report-count.warning {
+	display: inline-block;
+	min-width: 26px;
+	padding: 4px 8px;
+	border-radius: 999px;
+	background: #fff0ef;
+	color: #bd332b;
+	font-weight: 800;
+}
+
+/* 신고 수 링크 */
+.report-link {
+	text-decoration: none;
+	color: inherit;
+}
+
+.report-link:hover .report-count.warning {
+	background: #ffe0dd;
+	color: #9f2923;
+}

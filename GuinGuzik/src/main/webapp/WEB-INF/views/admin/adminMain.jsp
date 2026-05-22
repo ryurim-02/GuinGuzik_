@@ -78,7 +78,7 @@
 						</div>
 
 						<div class="dashboard-box">
-							<h3>승인 대기</h3>
+							<h3>관리 필요 항목</h3>
 							<table>
 								<tr>
 									<th>항목</th>
@@ -97,6 +97,13 @@
 									<td>${deletedJobPostCount}건</td>
 									<td><a
 										href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=삭제">
+											보기 </a></td>
+								</tr>
+								<tr>
+									<td>신고된 공고</td>
+									<td>${pendingJobReportCount}건</td>
+									<td><a
+										href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=신고됨">
 											보기 </a></td>
 								</tr>
 								<tr>

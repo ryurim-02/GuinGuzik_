@@ -32,6 +32,7 @@ public class AdminMainAction implements Action{
 		int todayJobPostCount = jobDAO.getTodayJobPostCount();
 		int totalJobPostCount = jobDAO.getTotalJobPostCount();
 		int deletedJobPostCount = jobDAO.getDeletedJobPostCount();
+		int pendingJobReportCount = jobDAO.getPendingJobReportCount();
 		
 		request.setAttribute("activeCompanyCount", activeCompanyCount);
 		request.setAttribute("activeMemberCount", activeMemberCount);
@@ -39,6 +40,7 @@ public class AdminMainAction implements Action{
 		request.setAttribute("todayJobPostCount", todayJobPostCount);
 		request.setAttribute("totalJobPostCount", totalJobPostCount);
 		request.setAttribute("deletedJobPostCount", deletedJobPostCount);
+		request.setAttribute("pendingJobReportCount", pendingJobReportCount);
 		
 		return "admin/adminMain.jsp";
 	}

@@ -13,10 +13,10 @@ public class JobDAO {
 	public static JobDAO getJobInstance () {
 		return jobInstance;
 	}
-	
+
 	private JobDAO() {}
-	
-	
+
+
 	//공고 등록
 	public void insertJobPost(JobVO job) throws Exception {
 		Connection conn = null;
@@ -44,9 +44,9 @@ public class JobDAO {
 			pstmt.setDate(++cnt, job.getEnd_date());
 			pstmt.setString(++cnt, job.getContract());
 			pstmt.setString(++cnt, job.getPost_content());
-			
+
 			pstmt.executeUpdate();
-			
+
 		}catch(Exception e) {
 			throw new Exception(e);
 		}finally {
@@ -57,94 +57,94 @@ public class JobDAO {
 	//공고 삭제(논리 삭제)
 	//공고 개수 반환
 	public int getJobCount(String keyfield, String keyword)
-	        throws Exception {
+			throws Exception {
 
-	    Connection conn = null;
-	    PreparedStatement pstmt = null;
-	    ResultSet rs = null;
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
 
-	    String sql = null;
-	    String sub_sql = "";
+		String sql = null;
+		String sub_sql = "";
 
-	    int cnt = 0;
-	    int count = 0;
+		int cnt = 0;
+		int count = 0;
 
-	    try {
-	        conn = DBUtil.getConnection();
+		try {
+			conn = DBUtil.getConnection();
 
-	        if(keyword != null && !"".equals(keyword)) {
+			if(keyword != null && !"".equals(keyword)) {
 
-	            if("1".equals(keyfield)) {
-	                sub_sql +=
-	                    " AND jp.post_title LIKE '%' || ? || '%'";
-	            }
+				if("1".equals(keyfield)) {
+					sub_sql +=
+							" AND jp.post_title LIKE '%' || ? || '%'";
+				}
 
-	            else if("2".equals(keyfield)) {
-	                sub_sql +=
-	                    " AND cp.company_name LIKE '%' || ? || '%'";
-	            }
+				else if("2".equals(keyfield)) {
+					sub_sql +=
+							" AND cp.company_name LIKE '%' || ? || '%'";
+				}
 
-	            else if("3".equals(keyfield)) {
-	                sub_sql += """
-	                    AND (
-	                        jc.job_name LIKE '%' || ? || '%'
-	                        OR jc.job_details_name LIKE '%' || ? || '%'
-	                    )
-	                    """;
-	            }
+				else if("3".equals(keyfield)) {
+					sub_sql += """
+							AND (
+							    jc.job_name LIKE '%' || ? || '%'
+							    OR jc.job_details_name LIKE '%' || ? || '%'
+							)
+							""";
+				}
 
-	            else if("4".equals(keyfield)) {
-	                sub_sql += """
-	                    AND (
-	                        rc.region_name LIKE '%' || ? || '%'
-	                        OR rc.region_details_name LIKE '%' || ? || '%'
-	                    )
-	                    """;
-	            }
-	        }
+				else if("4".equals(keyfield)) {
+					sub_sql += """
+							AND (
+							    rc.region_name LIKE '%' || ? || '%'
+							    OR rc.region_details_name LIKE '%' || ? || '%'
+							)
+							""";
+				}
+			}
 
-	        sql = """
-	            SELECT COUNT(*)
-	            FROM job_post jp
-	            JOIN company_profile cp
-	            ON jp.company_num = cp.company_num
+			sql = """
+					SELECT COUNT(*)
+					FROM job_post jp
+					JOIN company_profile cp
+					ON jp.company_num = cp.company_num
 
-	            JOIN job_category jc
-	            ON jp.job_num = jc.job_num
+					JOIN job_category jc
+					ON jp.job_num = jc.job_num
 
-	            JOIN region_category rc
-	            ON jp.region_num = rc.region_num
+					JOIN region_category rc
+					ON jp.region_num = rc.region_num
 
-	            WHERE jp.post_status IN ('APPROVED','CLOSE')
-	            """
-	            + sub_sql;
+					WHERE jp.post_status IN ('APPROVED','CLOSE')
+					"""
+					+ sub_sql;
 
-	        pstmt = conn.prepareStatement(sql);
+			pstmt = conn.prepareStatement(sql);
 
-	        if(keyword != null && !"".equals(keyword)) {
+			if(keyword != null && !"".equals(keyword)) {
 
-	            pstmt.setString(++cnt, keyword);
+				pstmt.setString(++cnt, keyword);
 
-	            if("3".equals(keyfield) || "4".equals(keyfield)) {
+				if("3".equals(keyfield) || "4".equals(keyfield)) {
 
-	                pstmt.setString(++cnt, keyword);
-	            }
-	        }
+					pstmt.setString(++cnt, keyword);
+				}
+			}
 
-	        rs = pstmt.executeQuery();
+			rs = pstmt.executeQuery();
 
-	        if(rs.next()) {
-	            count = rs.getInt(1);
-	        }
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
 
-	    } catch(Exception e) {
-	        throw new Exception(e);
+		} catch(Exception e) {
+			throw new Exception(e);
 
-	    } finally {
-	        DBUtil.executeClose(rs, pstmt, conn);
-	    }
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
 
-	    return count;
+		return count;
 	}
 	//기본 공고글 목록
 	public List<JobVO> getJobList(int start, int end, String keyfield, String keyword) throws Exception {
@@ -155,10 +155,10 @@ public class JobDAO {
 		String sub_sql = "";
 		List<JobVO> list = null;
 		ResultSet rs = null;
-		
+
 		try {
 			conn = DBUtil.getConnection();
-			
+
 			//키필드에 따른 키워드 검색 처리
 			if(keyword != null && !"".equals(keyword)) {
 
@@ -172,23 +172,23 @@ public class JobDAO {
 
 				else if("3".equals(keyfield)) {
 					sub_sql += """
-					 AND (
-					 	jc.job_name LIKE '%' || ? || '%'
-					 	OR jc.job_details_name LIKE '%' || ? || '%'
-					 )
-					""";
+							 AND (
+							 	jc.job_name LIKE '%' || ? || '%'
+							 	OR jc.job_details_name LIKE '%' || ? || '%'
+							 )
+							""";
 				}
 
 				else if("4".equals(keyfield)) {
 					sub_sql += """
-					 AND (
-					 	rc.region_name LIKE '%' || ? || '%'
-					 	OR rc.region_details_name LIKE '%' || ? || '%'
-					 )
-					""";
+							 AND (
+							 	rc.region_name LIKE '%' || ? || '%'
+							 	OR rc.region_details_name LIKE '%' || ? || '%'
+							 )
+							""";
 				}
 			}
-			
+
 			sql = """
 					SELECT jp.*, cp.company_name,
 					jc.job_name, jc.job_details_name,
@@ -202,9 +202,9 @@ public class JobDAO {
 					ON jp.region_num = rc.region_num 
 					WHERE jp.post_status IN ('APPROVED','CLOSE') """
 					+ sub_sql + """
-					 ORDER BY jp.post_num DESC
-					OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
-							""";
+							 ORDER BY jp.post_num DESC
+							OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
+									""";
 			pstmt = conn.prepareStatement(sql);
 			if(keyword != null && !"".equals(keyword)) {
 				pstmt.setString(++cnt, keyword);
@@ -214,7 +214,7 @@ public class JobDAO {
 			}
 			pstmt.setInt(++cnt, start - 1);//건너뛸 개수
 			pstmt.setInt(++cnt, end - start + 1);//가져올 개수
-			
+
 			rs = pstmt.executeQuery();
 			list = new ArrayList<JobVO>();
 			while(rs.next()) {
@@ -235,7 +235,7 @@ public class JobDAO {
 				job.setWork_end_time(rs.getInt("work_end_time"));		//근무 종료일
 				job.setBenefit(rs.getString("benefit"));
 				job.setPost_content(rs.getString("post_content"));
-				
+
 				list.add(job);
 			}
 
@@ -244,7 +244,7 @@ public class JobDAO {
 		}finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
-		
+
 		return list;
 	}
 	//아래 서치리스트 메서드 활용을 위한 뉴 카운트 메서드
@@ -294,80 +294,80 @@ public class JobDAO {
 				if("title".equals(keyfield)) {
 
 					sub_sql += """
-						AND jp.post_title
-						LIKE '%' || ? || '%'
-					""";
+								AND jp.post_title
+								LIKE '%' || ? || '%'
+							""";
 				}
 
 				//회사명
 				else if("company".equals(keyfield)) {
 
 					sub_sql += """
-						AND cp.company_name
-						LIKE '%' || ? || '%'
-					""";
+								AND cp.company_name
+								LIKE '%' || ? || '%'
+							""";
 				}
 
 				//직무
 				else if("job".equals(keyfield)) {
 
 					sub_sql += """
-						AND (
-							jc.job_name
-							LIKE '%' || ? || '%'
+								AND (
+									jc.job_name
+									LIKE '%' || ? || '%'
 
-							OR
+									OR
 
-							jc.job_details_name
-							LIKE '%' || ? || '%'
-						)
-					""";
+									jc.job_details_name
+									LIKE '%' || ? || '%'
+								)
+							""";
 				}
 
 				//지역
 				else if("region".equals(keyfield)) {
 
 					sub_sql += """
-						AND (
-							rc.region_name
-							LIKE '%' || ? || '%'
+								AND (
+									rc.region_name
+									LIKE '%' || ? || '%'
 
-							OR
+									OR
 
-							rc.region_details_name
-							LIKE '%' || ? || '%'
-						)
-					""";
+									rc.region_details_name
+									LIKE '%' || ? || '%'
+								)
+							""";
 				}
 
 				//기본값
 				else {
 
 					sub_sql += """
-						AND jp.post_title
-						LIKE '%' || ? || '%'
-					""";
+								AND jp.post_title
+								LIKE '%' || ? || '%'
+							""";
 				}
 			}
 
 			sql = """
-					SELECT COUNT(*)
+						SELECT COUNT(*)
 
-					FROM job_post jp
+						FROM job_post jp
 
-					JOIN company_profile cp
-					ON jp.company_num = cp.company_num
+						JOIN company_profile cp
+						ON jp.company_num = cp.company_num
 
-					JOIN job_category jc
-					ON jp.job_num = jc.job_num
+						JOIN job_category jc
+						ON jp.job_num = jc.job_num
 
-					JOIN region_category rc
-					ON jp.region_num = rc.region_num
+						JOIN region_category rc
+						ON jp.region_num = rc.region_num
 
-					WHERE jp.post_status
-					IN ('APPROVED','CLOSE')
-				"""
-				+ sub_sql;
+						WHERE jp.post_status
+						IN ('APPROVED','CLOSE')
+					"""
+					+ sub_sql;
 
 			pstmt = conn.prepareStatement(sql);
 
@@ -430,8 +430,8 @@ public class JobDAO {
 
 		return count;
 	}
-	
-	
+
+
 	//독립적인 키필드를 통한 세분화 검색
 	public List<JobVO> getJobSearchList(
 			int start,
@@ -478,32 +478,32 @@ public class JobDAO {
 			//키워드 검색
 			if(keyword != null && !"".equals(keyword.trim())) {
 
-			    //제목
-			    if("title".equals(keyfield)) {
-			        sub_sql += " AND jp.post_title LIKE '%' || ? || '%'";
-			    }
+				//제목
+				if("title".equals(keyfield)) {
+					sub_sql += " AND jp.post_title LIKE '%' || ? || '%'";
+				}
 
-			    //회사명
-			    else if("company".equals(keyfield)) {
-			        sub_sql += " AND cp.company_name LIKE '%' || ? || '%'";
-			    }
+				//회사명
+				else if("company".equals(keyfield)) {
+					sub_sql += " AND cp.company_name LIKE '%' || ? || '%'";
+				}
 
-			    //직무
-			    else if("job".equals(keyfield)) {
-			        sub_sql += " AND (jc.job_name LIKE '%' || ? || '%' "
-			                 + "OR jc.job_details_name LIKE '%' || ? || '%')";
-			    }
+				//직무
+				else if("job".equals(keyfield)) {
+					sub_sql += " AND (jc.job_name LIKE '%' || ? || '%' "
+							+ "OR jc.job_details_name LIKE '%' || ? || '%')";
+				}
 
-			    //지역
-			    else if("region".equals(keyfield)) {
-			        sub_sql += " AND (rc.region_name LIKE '%' || ? || '%' "
-			                 + "OR rc.region_details_name LIKE '%' || ? || '%')";
-			    }
+				//지역
+				else if("region".equals(keyfield)) {
+					sub_sql += " AND (rc.region_name LIKE '%' || ? || '%' "
+							+ "OR rc.region_details_name LIKE '%' || ? || '%')";
+				}
 
-			    //기본값
-			    else {
-			        sub_sql += " AND jp.post_title LIKE '%' || ? || '%'";
-			    }
+				//기본값
+				else {
+					sub_sql += " AND jp.post_title LIKE '%' || ? || '%'";
+				}
 			}
 
 			//정렬
@@ -548,11 +548,11 @@ public class JobDAO {
 					+ sub_sql
 					+ order_sql
 					+
-					"""
-					OFFSET ? ROWS
-					FETCH NEXT ? ROWS ONLY
-					""";
-			
+							"""
+							OFFSET ? ROWS
+							FETCH NEXT ? ROWS ONLY
+							""";
+
 			pstmt = conn.prepareStatement(sql);
 
 			//직무
@@ -649,7 +649,7 @@ public class JobDAO {
 
 		return list;
 	}
-	
+
 	//공고 상세조회
 	public JobVO jobdetail (long post_num) throws Exception{
 		Connection conn = null;
@@ -657,7 +657,7 @@ public class JobDAO {
 		ResultSet rs = null;
 		String sql = null;
 		JobVO job = null;
-		
+
 		try {
 			conn = DBUtil.getConnection();
 			sql = """
@@ -676,9 +676,9 @@ public class JobDAO {
 					""";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, post_num);
-			
+
 			rs = pstmt.executeQuery();
-			
+
 			if(rs.next()) {
 				job = new JobVO();
 				job.setPost_title(rs.getString("post_title"));
@@ -704,22 +704,22 @@ public class JobDAO {
 				job.setContract(rs.getString("contract"));
 				job.setFounded_Date(rs.getDate("founded_date"));
 				job.setPost_status(rs.getString("post_status"));
-				
+
 			}
 		}catch(Exception e) {
 			throw new Exception(e);
 		}finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
-		
-		
+
+
 		return job;
 	}
 	//공고 검색조회
-	
-	
-	
-	
+
+
+
+
 	// 림
 	// 관리자 - 공고 수 조회
 	public int getAdminJobCount(String keyfield, String keyword, String post_status) throws Exception {
@@ -739,9 +739,22 @@ public class JobDAO {
 				if("게시중".equals(post_status)) {
 					sub_sql += " AND NVL(jp.is_delete, 'N') = 'N' ";
 					sub_sql += " AND jp.post_status = 'APPROVED' ";
+
 				}else if("마감".equals(post_status)) {
 					sub_sql += " AND NVL(jp.is_delete, 'N') = 'N' ";
 					sub_sql += " AND jp.post_status = 'CLOSE' ";
+
+				}else if("신고됨".equals(post_status)) {
+					sub_sql += " AND NVL(jp.is_delete, 'N') = 'N' ";
+					sub_sql += """
+						AND EXISTS (
+							SELECT 1
+							FROM job_post_report r
+							WHERE r.post_num = jp.post_num
+							AND r.report_status = '대기'
+						)
+						""";
+
 				}else if("삭제".equals(post_status)) {
 					sub_sql += " AND jp.is_delete = 'Y' ";
 				}
@@ -767,16 +780,16 @@ public class JobDAO {
 			}
 
 			sql = """
-				SELECT COUNT(*)
-				FROM job_post jp
-				JOIN company_profile cp
-				ON jp.company_num = cp.company_num
-				JOIN job_category jc
-				ON jp.job_num = jc.job_num
-				JOIN region_category rc
-				ON jp.region_num = rc.region_num
-				WHERE 1=1
-				""" + sub_sql;
+					SELECT COUNT(*)
+					FROM job_post jp
+					JOIN company_profile cp
+					ON jp.company_num = cp.company_num
+					JOIN job_category jc
+					ON jp.job_num = jc.job_num
+					JOIN region_category rc
+					ON jp.region_num = rc.region_num
+					WHERE 1=1
+					""" + sub_sql;
 
 			pstmt = conn.prepareStatement(sql);
 
@@ -803,8 +816,8 @@ public class JobDAO {
 
 		return count;
 	}
-	
-	// 관리자 - 공고 목록 조회
+
+
 	// 관리자 - 공고 목록 조회
 	public List<JobVO> getAdminJobList(int start, int end,
 			String keyfield, String keyword, String post_status) throws Exception {
@@ -825,9 +838,22 @@ public class JobDAO {
 				if("게시중".equals(post_status)) {
 					sub_sql += " AND NVL(jp.is_delete, 'N') = 'N' ";
 					sub_sql += " AND jp.post_status = 'APPROVED' ";
+
 				}else if("마감".equals(post_status)) {
 					sub_sql += " AND NVL(jp.is_delete, 'N') = 'N' ";
 					sub_sql += " AND jp.post_status = 'CLOSE' ";
+
+				}else if("신고됨".equals(post_status)) {
+					sub_sql += " AND NVL(jp.is_delete, 'N') = 'N' ";
+					sub_sql += """
+						AND EXISTS (
+							SELECT 1
+							FROM job_post_report r
+							WHERE r.post_num = jp.post_num
+							AND r.report_status = '대기'
+						)
+						""";
+
 				}else if("삭제".equals(post_status)) {
 					sub_sql += " AND jp.is_delete = 'Y' ";
 				}
@@ -853,31 +879,38 @@ public class JobDAO {
 			}
 
 			sql = """
-				SELECT jp.*,
-				       cp.company_name,
-				       jc.job_name,
-				       jc.job_details_name,
-				       rc.region_name,
-				       rc.region_details_name,
-				       NVL(app.apply_count, 0) AS apply_count
-				FROM job_post jp
-				JOIN company_profile cp
-				ON jp.company_num = cp.company_num
-				JOIN job_category jc
-				ON jp.job_num = jc.job_num
-				JOIN region_category rc
-				ON jp.region_num = rc.region_num
-				LEFT OUTER JOIN (
-				    SELECT post_num, COUNT(*) AS apply_count
-				    FROM job_application
-				    GROUP BY post_num
-				) app
-				ON jp.post_num = app.post_num
-				WHERE 1=1
-				""" + sub_sql + """
-				ORDER BY jp.post_num DESC
-				OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
-				""";
+					SELECT jp.*,
+					       cp.company_name,
+					       jc.job_name,
+					       jc.job_details_name,
+					       rc.region_name,
+					       rc.region_details_name,
+					       NVL(app.apply_count, 0) AS apply_count,
+					       NVL(rep.report_count, 0) AS report_count
+					FROM job_post jp
+					JOIN company_profile cp
+					ON jp.company_num = cp.company_num
+					JOIN job_category jc
+					ON jp.job_num = jc.job_num
+					JOIN region_category rc
+					ON jp.region_num = rc.region_num
+					LEFT OUTER JOIN (
+					    SELECT post_num, COUNT(*) AS apply_count
+					    FROM job_application
+					    GROUP BY post_num
+					) app
+					ON jp.post_num = app.post_num
+					LEFT OUTER JOIN (
+					    SELECT post_num, COUNT(*) AS report_count
+					    FROM job_post_report
+					    GROUP BY post_num
+					) rep
+					ON jp.post_num = rep.post_num
+					WHERE 1=1
+					""" + sub_sql + """
+					ORDER BY jp.post_num DESC
+					OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 
@@ -925,6 +958,7 @@ public class JobDAO {
 				job.setRegion_details_name(rs.getString("region_details_name"));
 
 				job.setApply_count(rs.getInt("apply_count"));
+				job.setReport_count(rs.getInt("report_count"));
 
 				list.add(job);
 			}
@@ -945,11 +979,11 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			sql = """
-				UPDATE job_post
-				SET post_status = 'APPROVED',
-				    post_updated_at = SYSDATE
-				WHERE post_num = ?
-				""";
+					UPDATE job_post
+					SET post_status = 'APPROVED',
+					    post_updated_at = SYSDATE
+					WHERE post_num = ?
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, post_num);
@@ -971,12 +1005,12 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			sql = """
-				UPDATE job_post
-				SET post_status = 'REJECTED',
-				    delete_reason = ?,
-				    post_updated_at = SYSDATE
-				WHERE post_num = ?
-				""";
+					UPDATE job_post
+					SET post_status = 'REJECTED',
+					    delete_reason = ?,
+					    post_updated_at = SYSDATE
+					WHERE post_num = ?
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setString(++cnt, reject_reason);
@@ -999,12 +1033,12 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			sql = """
-				UPDATE job_post
-				SET is_delete = 'Y',
-				    delete_reason = ?,
-				    post_updated_at = SYSDATE
-				WHERE post_num = ?
-				""";
+					UPDATE job_post
+					SET is_delete = 'Y',
+					    delete_reason = ?,
+					    post_updated_at = SYSDATE
+					WHERE post_num = ?
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setString(++cnt, delete_reason);
@@ -1027,30 +1061,30 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			sql = """
-				SELECT
-					a.apply_num,
-					a.post_num,
-					a.user_num,
-					a.apply_status,
-					a.apply_date,
-					a.resume_num,
-					a.is_read,
-					a.apply_memo,
-					u.user_name,
-					u.user_email,
-					u.user_phone,
-					p.post_title,
-					cp.company_name
-				FROM job_application a
-				JOIN user_detail u
-				ON a.user_num = u.user_num
-				JOIN job_post p
-				ON a.post_num = p.post_num
-				JOIN company_profile cp
-				ON p.company_num = cp.company_num
-				WHERE a.post_num = ?
-				ORDER BY a.apply_num DESC
-				""";
+					SELECT
+						a.apply_num,
+						a.post_num,
+						a.user_num,
+						a.apply_status,
+						a.apply_date,
+						a.resume_num,
+						a.is_read,
+						a.apply_memo,
+						u.user_name,
+						u.user_email,
+						u.user_phone,
+						p.post_title,
+						cp.company_name
+					FROM job_application a
+					JOIN user_detail u
+					ON a.user_num = u.user_num
+					JOIN job_post p
+					ON a.post_num = p.post_num
+					JOIN company_profile cp
+					ON p.company_num = cp.company_num
+					WHERE a.post_num = ?
+					ORDER BY a.apply_num DESC
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, post_num);
@@ -1096,11 +1130,11 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			String sql = """
-				SELECT COUNT(*)
-				FROM job_post
-				WHERE TRUNC(post_updated_at) = TRUNC(SYSDATE)
-				AND NVL(is_delete, 'N') = 'N'
-				""";
+					SELECT COUNT(*)
+					FROM job_post
+					WHERE TRUNC(post_updated_at) = TRUNC(SYSDATE)
+					AND NVL(is_delete, 'N') = 'N'
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			rs = pstmt.executeQuery();
@@ -1126,10 +1160,10 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			String sql = """
-				SELECT COUNT(*)
-				FROM job_post
-				WHERE NVL(is_delete, 'N') = 'N'
-				""";
+					SELECT COUNT(*)
+					FROM job_post
+					WHERE NVL(is_delete, 'N') = 'N'
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			rs = pstmt.executeQuery();
@@ -1156,11 +1190,11 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			String sql = """
-				SELECT COUNT(*)
-				FROM job_post
-				WHERE post_status = 'PENDING'
-				AND NVL(is_delete, 'N') = 'N'
-				""";
+					SELECT COUNT(*)
+					FROM job_post
+					WHERE post_status = 'PENDING'
+					AND NVL(is_delete, 'N') = 'N'
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			rs = pstmt.executeQuery();
@@ -1185,13 +1219,13 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			sql = """
-				UPDATE job_post
-				SET is_delete = 'N',
-				    post_status = 'APPROVED',
-				    delete_reason = NULL,
-				    post_updated_at = SYSDATE
-				WHERE post_num = ?
-				""";
+					UPDATE job_post
+					SET is_delete = 'N',
+					    post_status = 'APPROVED',
+					    delete_reason = NULL,
+					    post_updated_at = SYSDATE
+					WHERE post_num = ?
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, post_num);
@@ -1212,10 +1246,10 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			String sql = """
-				SELECT COUNT(*)
-				FROM job_post
-				WHERE is_delete = 'Y'
-				""";
+					SELECT COUNT(*)
+					FROM job_post
+					WHERE is_delete = 'Y'
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			rs = pstmt.executeQuery();
@@ -1230,7 +1264,7 @@ public class JobDAO {
 
 		return count;
 	}
-	
+
 	// 구직자 - 공고 신고 등록
 	public void insertJobReport(JobReportVO report) throws Exception {
 		Connection conn = null;
@@ -1242,17 +1276,17 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			sql = """
-				INSERT INTO job_post_report (
-					report_num,
-					post_num,
-					user_num,
-					report_reason,
-					report_content
-				) VALUES (
-					job_post_report_seq.nextval,
-					?, ?, ?, ?
-				)
-				""";
+					INSERT INTO job_post_report (
+						report_num,
+						post_num,
+						user_num,
+						report_reason,
+						report_content
+					) VALUES (
+						job_post_report_seq.nextval,
+						?, ?, ?, ?
+					)
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(++cnt, report.getPost_num());
@@ -1266,7 +1300,7 @@ public class JobDAO {
 			DBUtil.executeClose(null, pstmt, conn);
 		}
 	}
-	
+
 	// 구직자 - 같은 공고 신고 여부 확인
 	public int getJobReportCountByUser(long post_num, long user_num) throws Exception {
 		Connection conn = null;
@@ -1278,16 +1312,139 @@ public class JobDAO {
 			conn = DBUtil.getConnection();
 
 			String sql = """
-				SELECT COUNT(*)
-				FROM job_post_report
-				WHERE post_num = ?
-				AND user_num = ?
-				""";
+					SELECT COUNT(*)
+					FROM job_post_report
+					WHERE post_num = ?
+					AND user_num = ?
+					""";
 
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, post_num);
 			pstmt.setLong(2, user_num);
 
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return count;
+	}
+	// 관리자 - 특정 공고 신고 내역 조회
+	public List<JobReportVO> getAdminJobReportList(long post_num) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<JobReportVO> list = new ArrayList<JobReportVO>();
+		String sql = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			sql = """
+				SELECT
+					r.report_num,
+					r.post_num,
+					r.user_num,
+					r.report_reason,
+					r.report_content,
+					r.report_status,
+					r.report_date,
+					r.process_date,
+					j.post_title,
+					c.company_name,
+					u.user_name,
+					u.user_email
+				FROM job_post_report r
+				JOIN job_post j
+				ON r.post_num = j.post_num
+				JOIN company_profile c
+				ON j.company_num = c.company_num
+				JOIN user_detail u
+				ON r.user_num = u.user_num
+				WHERE r.post_num = ?
+				ORDER BY r.report_num DESC
+				""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, post_num);
+
+			rs = pstmt.executeQuery();
+
+			while(rs.next()) {
+				JobReportVO report = new JobReportVO();
+
+				report.setReport_num(rs.getLong("report_num"));
+				report.setPost_num(rs.getLong("post_num"));
+				report.setUser_num(rs.getLong("user_num"));
+				report.setReport_reason(rs.getString("report_reason"));
+				report.setReport_content(rs.getString("report_content"));
+				report.setReport_status(rs.getString("report_status"));
+				report.setReport_date(rs.getDate("report_date"));
+				report.setProcess_date(rs.getDate("process_date"));
+
+				report.setPost_title(rs.getString("post_title"));
+				report.setCompany_name(rs.getString("company_name"));
+				report.setUser_name(rs.getString("user_name"));
+				report.setUser_email(rs.getString("user_email"));
+
+				list.add(report);
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return list;
+	}
+	// 관리자 - 신고 상태 변경
+	public void updateJobReportStatus(long report_num, String report_status) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		int cnt = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			sql = """
+				UPDATE job_post_report
+				SET report_status = ?,
+				    process_date = SYSDATE
+				WHERE report_num = ?
+				""";
+
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(++cnt, report_status);
+			pstmt.setLong(++cnt, report_num);
+
+			pstmt.executeUpdate();
+
+		} finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	// 관리자 대시보드 - 처리 대기 신고 수
+	public int getPendingJobReportCount() throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		int count = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			String sql = """
+				SELECT COUNT(*)
+				FROM job_post_report
+				WHERE report_status = '대기'
+				""";
+
+			pstmt = conn.prepareStatement(sql);
 			rs = pstmt.executeQuery();
 
 			if(rs.next()) {
