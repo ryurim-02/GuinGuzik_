@@ -42,25 +42,17 @@
 
 						<a class="dashboard-card dashboard-card-link"
 							href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=승인&company_status=활성">
-							<p>기업 회원 수</p>
-							<strong>${activeCompanyCount}</strong>
-						</a>
-
-						<a class="dashboard-card dashboard-card-link"
+							<p>기업 회원 수</p> <strong>${activeCompanyCount}</strong>
+						</a> <a class="dashboard-card dashboard-card-link"
 							href="${pageContext.request.contextPath}/admin/memberManage.do?user_status=활성">
-							<p>구직자 수</p>
-							<strong>${activeMemberCount}</strong>
+							<p>구직자 수</p> <strong>${activeMemberCount}</strong>
+						</a> <a class="dashboard-card dashboard-card-link"
+							href="${pageContext.request.contextPath}/admin/adminJobManage.do">
+							<p>오늘 등록된 공고</p> <strong>${todayJobPostCount}</strong>
+						</a><a class="dashboard-card dashboard-card-link"
+							href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=전체">
+							<p>총 공고 수</p> <strong>${totalJobPostCount}</strong>
 						</a>
-
-						<div class="dashboard-card">
-							<p>오늘 등록된 공고</p>
-							<strong>${todayJobPostCount}</strong>
-						</div>
-
-						<div class="dashboard-card">
-							<p>총 공고 수</p>
-							<strong>${totalJobPostCount}</strong>
-						</div>
 					</div>
 
 					<div class="dashboard-row">
@@ -96,16 +88,16 @@
 								<tr>
 									<td>기업 가입 신청</td>
 									<td>${pendingCompanyCount}건</td>
-									<td>
-										<a href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=대기">
-											보기
-										</a>
-									</td>
+									<td><a
+										href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=대기">
+											보기 </a></td>
 								</tr>
 								<tr>
-									<td>공고 승인 대기</td>
-									<td>0건</td>
-									<td><a href="#">보기</a></td>
+									<td>삭제된 공고</td>
+									<td>${deletedJobPostCount}건</td>
+									<td><a
+										href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=삭제">
+											보기 </a></td>
 								</tr>
 								<tr>
 									<td>답변 대기 문의</td>

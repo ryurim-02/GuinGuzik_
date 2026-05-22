@@ -389,6 +389,67 @@ public class MemberDAO {
 		}
 		return count;
 	}
+	// 관리자 - 회원 수 조회(상태 필터 포함) - 림
+	public int getAdminMemberCount(String keyfield, String keyword, String user_status) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		String sub_sql = "";
+		int count = 0;
+		int cnt = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			// 상태 필터
+			if(user_status != null && !"".equals(user_status) && !"전체".equals(user_status)) {
+				if("활성".equals(user_status)) {
+					sub_sql += " AND m.user_auth = 2 ";
+				}else if("정지".equals(user_status)) {
+					sub_sql += " AND m.user_auth = 1 ";
+				}else if("탈퇴".equals(user_status)) {
+					sub_sql += " AND m.user_auth = 0 ";
+				}
+			}
+
+			// 검색
+			if(keyword != null && !"".equals(keyword.trim())) {
+				if("id".equals(keyfield)) {
+					sub_sql += " AND m.user_id LIKE '%' || ? || '%' ";
+				}else if("name".equals(keyfield)) {
+					sub_sql += " AND d.user_name LIKE '%' || ? || '%' ";
+				}else if("email".equals(keyfield)) {
+					sub_sql += " AND d.user_email LIKE '%' || ? || '%' ";
+				}
+			}
+
+			sql = """
+				SELECT COUNT(*)
+				FROM user_account m
+				JOIN user_detail d
+				ON m.user_num = d.user_num
+				WHERE m.user_auth IN (0, 1, 2)
+				""" + sub_sql;
+
+			pstmt = conn.prepareStatement(sql);
+
+			if(keyword != null && !"".equals(keyword.trim())) {
+				pstmt.setString(++cnt, keyword.trim());
+			}
+
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return count;
+	}
 
 	// ══════════════════════════════════════════
 	// 관리자 - 회원 목록
@@ -488,6 +549,104 @@ public class MemberDAO {
 		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
+		return list;
+	}
+	
+	// 관리자 - 회원 목록 조회(상태 필터 포함) - 림
+	public List<MemberVO> getAdminMemberList(int start, int end,
+			String keyfield, String keyword, String user_status) throws Exception {
+
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MemberVO> list = new ArrayList<MemberVO>();
+		String sql = null;
+		String sub_sql = "";
+		int cnt = 0;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			// 상태 필터
+			if(user_status != null && !"".equals(user_status) && !"전체".equals(user_status)) {
+				if("활성".equals(user_status)) {
+					sub_sql += " AND m.user_auth = 2 ";
+				}else if("정지".equals(user_status)) {
+					sub_sql += " AND m.user_auth = 1 ";
+				}else if("탈퇴".equals(user_status)) {
+					sub_sql += " AND m.user_auth = 0 ";
+				}
+			}
+
+			// 검색
+			if(keyword != null && !"".equals(keyword.trim())) {
+				if("id".equals(keyfield)) {
+					sub_sql += " AND m.user_id LIKE '%' || ? || '%' ";
+				}else if("name".equals(keyfield)) {
+					sub_sql += " AND d.user_name LIKE '%' || ? || '%' ";
+				}else if("email".equals(keyfield)) {
+					sub_sql += " AND d.user_email LIKE '%' || ? || '%' ";
+				}
+			}
+
+			sql = """
+				SELECT *
+				FROM (
+					SELECT a.*, rownum rnum
+					FROM (
+						SELECT 
+							m.user_num,
+							m.user_id,
+							m.user_auth,
+							d.user_name,
+							d.user_email,
+							d.user_phone,
+							d.user_birth_dt,
+							d.user_gender_cd,
+							d.user_created_at
+						FROM user_account m
+						JOIN user_detail d
+						ON m.user_num = d.user_num
+						WHERE m.user_auth IN (0, 1, 2)
+				""" + sub_sql + """
+						ORDER BY m.user_num DESC
+					) a
+					WHERE rownum <= ?
+				)
+				WHERE rnum >= ?
+				""";
+
+			pstmt = conn.prepareStatement(sql);
+
+			if(keyword != null && !"".equals(keyword.trim())) {
+				pstmt.setString(++cnt, keyword.trim());
+			}
+
+			pstmt.setInt(++cnt, end);
+			pstmt.setInt(++cnt, start);
+
+			rs = pstmt.executeQuery();
+
+			while(rs.next()) {
+				MemberVO member = new MemberVO();
+
+				member.setUser_num(rs.getLong("user_num"));
+				member.setUser_id(rs.getString("user_id"));
+				member.setUser_auth(rs.getInt("user_auth"));
+				member.setUser_name(rs.getString("user_name"));
+				member.setUser_email(rs.getString("user_email"));
+				member.setUser_phone(rs.getString("user_phone"));
+				member.setUser_birth_dt(rs.getString("user_birth_dt"));
+				member.setUser_gender_cd(rs.getString("user_gender_cd").charAt(0));
+				member.setUser_created_at(rs.getDate("user_created_at"));
+
+				list.add(member);
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
 		return list;
 	}
 

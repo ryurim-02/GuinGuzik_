@@ -20,7 +20,7 @@ public class JobVO {
 	private String delete_reason;	//삭제 사유
 	private String is_delete;		//삭제 여부
 	private Date post_updated_at;	//공고 정보 업데이트 날짜
-	
+
 	private String company_name;	//회사이름
 	private String job_name;		//직무이름
 	private String job_details_name;	//직무상세
@@ -35,15 +35,25 @@ public class JobVO {
 	private long net_profit;		//순이익
 	private long sales_profit;		//매출이익
 	private String biz_reg_no;		//사업자 번호
-	
+
 	private String region_name;		//지역이름
 	private String region_details_name;	//지역상세
 	private int job_sort;			//직업분류번호
 	private int region_sort;		//지역분류번호
-	
+
 	private int applied_count;		//지원 여부
-	
-	
+	private int apply_count; // 지원자 수
+
+
+	public int getApply_count() {
+		return apply_count;
+	}
+
+	public void setApply_count(int apply_count) {
+		this.apply_count = apply_count;
+	}
+
+
 	public int getJob_sort() {
 		return job_sort;
 	}
@@ -254,6 +264,6 @@ public class JobVO {
 	public void setPost_updated_at(Date post_updated_at) {
 		this.post_updated_at = post_updated_at;
 	}
-	
-	
+
+
 }

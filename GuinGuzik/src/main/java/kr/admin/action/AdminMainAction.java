@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.company.action.CompanyDAO;
 import kr.controller.Action;
+import kr.job.action.JobDAO;
 import kr.member.dao.MemberDAO;
 
 public class AdminMainAction implements Action{
@@ -13,6 +14,7 @@ public class AdminMainAction implements Action{
 		
 		CompanyDAO companyDAO = CompanyDAO.companyInstance();
 		MemberDAO memberDAO = MemberDAO.getInstance();
+		JobDAO jobDAO = JobDAO.getJobInstance();
 		
 		// 승인 완료 + 활성 기업 수
 		int activeCompanyCount = companyDAO.getAdminCompanyCount(
@@ -26,15 +28,17 @@ public class AdminMainAction implements Action{
 		int pendingCompanyCount = companyDAO.getAdminCompanyCount(
 				null, null, "대기", "전체");
 		
-		// 공고 파트는 아직 구현 전이라 0으로 둠
-		int todayJobPostCount = 0;
-		int totalJobPostCount = 0;
+		// 공고 수
+		int todayJobPostCount = jobDAO.getTodayJobPostCount();
+		int totalJobPostCount = jobDAO.getTotalJobPostCount();
+		int deletedJobPostCount = jobDAO.getDeletedJobPostCount();
 		
 		request.setAttribute("activeCompanyCount", activeCompanyCount);
 		request.setAttribute("activeMemberCount", activeMemberCount);
 		request.setAttribute("pendingCompanyCount", pendingCompanyCount);
 		request.setAttribute("todayJobPostCount", todayJobPostCount);
 		request.setAttribute("totalJobPostCount", totalJobPostCount);
+		request.setAttribute("deletedJobPostCount", deletedJobPostCount);
 		
 		return "admin/adminMain.jsp";
 	}
