@@ -1,1610 +1,1517 @@
-html,
-body{
-	min-height:100%;
-	height:100%; 
+/* ====================================
+   MY.css - 전체 통합본
+   헤더/풋터 원본 유지 + 메인페이지 리디자인
+==================================== */
+
+/* ── CSS 변수 ── */
+:root {
+  --bg: #f9f8f5;
+  --primary: #1a56db;
+  --primary-dark: #1240a8;
+  --accent: #f0a500;
+  --text: #1a1a1a;
+  --text-muted: #6b7280;
+  --border: #e5e3dd;
+  --card-bg: #ffffff;
+  --black: #0d0d0d;
+  --tag-open-bg: #d1fae5;
+  --tag-open-color: #065f46;
+  --tag-close-bg: #fee2e2;
+  --tag-close-color: #991b1b;
+  --radius: 16px;
+  --radius-sm: 10px;
 }
 
-body{
-	display:flex;
-	flex-direction:column;
-	min-height:100vh;
+/* ── 기본 리셋 ── */
+html, body {
+  min-height: 100%;
+  height: 100%;
 }
 
-.page-main{
-	flex:1;
-	display:flex;
-	flex-direction:column;
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'Pretendard', sans-serif;
 }
 
-body{
-	background:#f3f3f5;
-	font-family:'Pretendard', sans-serif;
+.page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-/* 전체 영역 */
-.page-wrap{
-	max-width:1100px;
-	margin:40px auto;
-	display:flex;
-	gap:30px;
-	align-items:flex-start;
-}
-
-/* 오른쪽 콘텐츠 */
-.content-area{
-	flex:1;
-}
-
-.page-title{
-	font-size:28px;
-	font-weight:bold;
-	margin-bottom:25px;
-}
-
-/* 통계 카드 */
-.status-wrap{
-	display:flex;
-	gap:25px;
-	margin-bottom:30px;
-}
-
-.status-card{
-	flex:1;
-	background:#fff;
-	border-radius:14px;
-	padding:25px;
-	text-align:center;
-	box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.status-icon{
-	font-size:28px;
-	margin-bottom:8px;
-}
-
-.status-number{
-	font-size:32px;
-	font-weight:bold;
-	color:#3b82f6;
-}
-
-.status-title{
-	color:#777;
-	font-size:15px;
-	margin-top:5px;
-}
-
-/* 정보 카드 */
-.info-card{
-	background:#fff;
-	border-radius:14px;
-	padding:30px;
-	box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.info-title{
-	font-size:20px;
-	font-weight:bold;
-	margin-bottom:25px;
-}
-
-.form-label{
-	font-weight:600;
-	margin-bottom:8px;
-}
-
-.form-control{
-	height:48px;
-	border-radius:10px;
-}
-
-.btn-area{
-	text-align:right;
-	margin-top:20px;
-}
-
-.btn-primary{
-	padding:10px 24px;
-	border-radius:10px;
-}
-/*마이페이지 회사 기본 정보 부분 수정*/
-.info-value{
-	height:48px;
-	background:#fff;
-
-	border:1px solid #dcdfe6;
-	border-radius:10px;
-
-	padding:0 14px;
-
-	display:flex;
-	align-items:center;
-
-	font-size:15px;
-	color:#333;
-}
-
-/* 채용공고 등록 */
-.recruit-title{
-	font-size:28px;
-	font-weight:700;
-	margin-bottom:20px;
-	color:#222;
-}
-
-.recruit-card{
-	background:#fff;
-	border-radius:18px;
-	padding:30px;
-	box-shadow:0 2px 12px rgba(0,0,0,0.08);
-}
-
-.required::after{
-	content:'*';
-	color:#ef4444;
-	margin-left:2px;
-}
-
-.form-select{
-	height:48px;
-	border-radius:10px;
-}
-
-.salary-wrap{
-	display:flex;
-	align-items:center;
-	gap:10px;
-}
-
-.salary-type{
-	width:120px;
-	flex-shrink:0;
-}
-
-.salary-unit{
-	font-size:15px;
-	color:#555;
-	white-space:nowrap;
-}
-
-.work-time-wrap{
-	display:flex;
-	align-items:center;
-	gap:10px;
-}
-
-.time-divider{
-	font-size:18px;
-	font-weight:600;
-	color:#666;
-}
-
-.recruit-textarea{
-	height:140px !important;
-	resize:none;
-	padding-top:14px;
-}
-
-.recruit-btn-wrap{
-	display:flex;
-	justify-content:flex-end;
-	gap:10px;
-	margin-top:25px;
-}
-
-.recruit-btn{
-	width:160px;
-	height:48px;
-	border-radius:10px;
-	font-weight:600;
-}
-
-.cancel-btn{
-	width:120px;
-	height:48px;
-	border-radius:10px;
-	font-weight:600;
-}
 
 /* =========================
-   메인페이지
+   전체 영역
+========================= */
+.page-wrap {
+  max-width: 1100px;
+  margin: 40px auto;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.content-area {
+  flex: 1;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   통계 카드
+========================= */
+.status-wrap {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.status-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 14px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.status-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.status-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #3b82f6;
+}
+
+.status-title {
+  color: #777;
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+
+/* =========================
+   정보 카드
+========================= */
+.info-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.info-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.form-label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  height: 48px;
+  border-radius: 10px;
+}
+
+.btn-area {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.btn-primary {
+  padding: 10px 24px;
+  border-radius: 10px;
+}
+
+.info-value {
+  height: 48px;
+  background: #fff;
+  border: 1px solid #dcdfe6;
+  border-radius: 10px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #333;
+}
+
+
+/* =========================
+   채용공고 등록
+========================= */
+.recruit-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.recruit-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.required::after {
+  content: '*';
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.form-select {
+  height: 48px;
+  border-radius: 10px;
+}
+
+.salary-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.salary-type {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.salary-unit {
+  font-size: 15px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.work-time-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-divider {
+  font-size: 18px;
+  font-weight: 600;
+  color: #666;
+}
+
+.recruit-textarea {
+  height: 140px !important;
+  resize: none;
+  padding-top: 14px;
+}
+
+.recruit-btn-wrap {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.recruit-btn {
+  width: 160px;
+  height: 48px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  width: 120px;
+  height: 48px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   메인페이지 - 리디자인
 ========================= */
 
-.main-container{
-	width:1200px;
-	margin:40px auto;
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  width: 100%;
 }
 
-/* 검색 영역 */
-.main-search-box{
-	background:linear-gradient(135deg,#2563eb,#1d4ed8);
-	border-radius:20px;
-	padding:50px;
-	box-shadow:0 6px 20px rgba(0,0,0,0.12);
-
-	text-align:center;
-	color:#fff;
-
-	margin-bottom:50px;
+/* ── 히어로 검색 영역 ── */
+.main-search-box {
+  background: var(--black);
+  border-radius: 24px;
+  padding: 72px 56px 60px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 56px;
 }
 
-.main-search-title{
-	font-size:38px;
-	font-weight:700;
-	margin-bottom:12px;
+/* 배경 장식 */
+.main-search-box::before {
+  content: 'JOBS';
+  font-size: 320px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.03);
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -10px;
 }
 
-.main-search-sub{
-	font-size:16px;
-	color:#dbeafe;
-	margin-bottom:35px;
+/* 라이브 배지 */
+.main-search-box::after {
+  content: '● 지금 채용 중';
+  position: absolute;
+  top: 28px;
+  left: 56px;
+  background: rgba(240,165,0,0.12);
+  border: 1px solid rgba(240,165,0,0.3);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.main-search-form{
-	display:flex;
-	gap:15px;
-	justify-content:center;
-	align-items:center;
+.main-search-title {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  margin-top: 24px;
+  letter-spacing: -0.02em;
 }
 
-.main-search-select{
-	width:180px;
-	height:52px;
-
-	border:none;
-	border-radius:10px;
-
-	padding:0 12px;
-	font-size:15px;
+.main-search-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 36px;
+  font-weight: 400;
 }
 
-.main-search-input{
-	width:500px;
-	height:52px;
-
-	border:none;
-	border-radius:10px;
-
-	padding:0 18px;
-	font-size:15px;
+.main-search-form {
+  display: flex;
+  gap: 10px;
+  max-width: 720px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 10px;
 }
 
-.main-search-btn{
-	width:120px;
-	height:52px;
-
-	border:none;
-	border-radius:10px;
-
-	background:#111827;
-	color:#fff;
-
-	font-size:15px;
-	font-weight:600;
-
-	transition:0.2s;
+.main-search-select {
+  width: 150px;
+  height: 46px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.main-search-btn:hover{
-	background:#000;
+.main-search-select option {
+  background: #1a1a1a;
+  color: #fff;
 }
 
-/* 섹션 타이틀 */
-.main-section-title{
-	display:flex;
-	justify-content:space-between;
-	align-items:center;
-
-	margin-bottom:20px;
+.main-search-input {
+  flex: 1;
+  height: 46px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  padding: 0 14px;
+  outline: none;
 }
 
-.main-section-title span{
-	font-size:26px;
-	font-weight:700;
-	color:#222;
+.main-search-input::placeholder {
+  color: rgba(255,255,255,0.32);
 }
 
-/* 전체 공고 버튼 */
-.main-more-btn{
-	border:none;
-	background:#2563eb;
-	color:#fff;
-
-	padding:10px 18px;
-
-	border-radius:10px;
-
-	font-size:14px;
-	font-weight:600;
-
-	transition:0.2s;
+.main-search-btn {
+  height: 46px;
+  padding: 0 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  flex-shrink: 0;
 }
 
-.main-more-btn:hover{
-	background:#1d4ed8;
+.main-search-btn:hover {
+  background: var(--primary-dark);
 }
 
-/* 공고 리스트 */
-.main-job-list{
-	display:grid;
-	grid-template-columns:1fr 1fr;
-	gap:24px;
-}
-.main-job-link{
-	text-decoration:none;
-	color:inherit;
-	display:block;
+/* ── 섹션 타이틀 ── */
+.main-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
 }
 
-/* 공고 카드 */
-.main-job-card{
-	background:#fff;
-	border-radius:18px;
-	padding:28px;
-
-	box-shadow:0 4px 14px rgba(0,0,0,0.08);
-
-	transition:0.2s;
-	cursor:pointer;
+.main-section-title span {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.main-job-card:hover{
-	transform:translateY(-4px);
-	box-shadow:0 8px 20px rgba(0,0,0,0.12);
+.main-section-title span i {
+  color: var(--primary);
 }
 
-/* 상태 */
-.main-job-status{
-	margin-bottom:18px;
+.main-more-btn {
+  height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.main-status-open{
-	background:#dcfce7;
-	color:#166534;
+.main-more-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: transparent;
 }
 
-.main-status-close{
-	background:#e5e7eb;
-	color:#6b7280;
+/* ── 공고 카드 그리드 ── */
+.main-job-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
 }
 
-/* 제목 */
-.main-job-title{
-	font-size:24px;
-	font-weight:700;
-	color:#111827;
+.main-job-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
 
-	margin-bottom:18px;
+.main-job-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid var(--border);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 호버 시 하단 컬러 바 */
+.main-job-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.3s ease;
+}
+
+.main-job-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.09);
+  border-color: transparent;
+}
+
+.main-job-card:hover::after {
+  width: 100%;
+}
+
+/* 카드 상단: 뱃지 + 날짜 */
+.main-job-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* 상태 뱃지 */
+.main-job-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+.main-status-open {
+  background: var(--tag-open-bg);
+  color: var(--tag-open-color);
+}
+
+.main-status-open::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--tag-open-color);
+  border-radius: 50%;
+}
+
+.main-status-close {
+  background: var(--tag-close-bg);
+  color: var(--tag-close-color);
+}
+
+/* 카드 제목 */
+.main-job-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* 급여 */
-.main-job-salary{
-	font-size:30px;
-	font-weight:800;
-	color:#2563eb;
-
-	margin-bottom:20px;
+.main-job-salary {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
 }
 
-/* 정보 */
-.main-job-info{
-	font-size:15px;
-	color:#444;
+/* 구분선 */
+.main-job-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 16px;
+}
 
-	margin-bottom:14px;
-	line-height:1.8;
+/* 메타 정보 */
+.main-job-info {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 0;
+}
+
+.main-job-info i {
+  color: #94a3b8;
 }
 
 /* 날짜 */
-.main-job-date{
-	font-size:14px;
-	color:#888;
+.main-job-date {
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 /* 반응형 */
-@media(max-width:1200px){
+@media (max-width: 1200px) {
+  .main-container {
+    width: 95%;
+    padding: 40px 16px 60px;
+  }
 
-	.main-container{
-		width:95%;
-	}
+  .main-search-box {
+    padding: 56px 32px 48px;
+  }
 
-	.main-search-form{
-		flex-direction:column;
-	}
+  .main-search-box::after {
+    left: 32px;
+  }
 
-	.main-search-select,
-	.main-search-input,
-	.main-search-btn{
-		width:100%;
-	}
+  .main-search-form {
+    flex-wrap: wrap;
+  }
 
-	.main-job-list{
-		grid-template-columns:1fr;
-	}
+  .main-search-select,
+  .main-search-input,
+  .main-search-btn {
+    width: 100%;
+    flex: unset;
+  }
+
+  .main-job-list {
+    grid-template-columns: 1fr;
+  }
 }
+
+@media (max-width: 768px) {
+  .main-search-title {
+    font-size: 28px;
+  }
+
+  .main-search-box::before {
+    display: none;
+  }
+}
+
 
 /* =========================
    기업 회원가입 페이지
 ========================= */
-
-/* 전체 영역 */
-#registerForm{
-	max-width:900px;
-	margin:40px auto;
-	background:#fff;
-	padding:45px 55px;
-	border-radius:20px;
-	box-shadow:0 4px 18px rgba(0,0,0,0.08);
-	flex-shrink:0;
+#registerForm {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 45px 55px;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+  flex-shrink: 0;
 }
 
-/* 제목 */
-#registerFormTitle{
-	text-align:center;
-	font-size:34px;
-	font-weight:800;
-	color:#222;
-	margin-top:40px;
-	margin-bottom:35px;
+#registerFormTitle {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 800;
+  color: #222;
+  margin-top: 40px;
+  margin-bottom: 35px;
 }
 
-/* ul 기본 제거 */
-#registerForm ul{
-	list-style:none;
-	padding:0;
-	margin:0;
+#registerForm ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-/* 각 입력 줄 */
-#registerForm li{
-	margin-bottom:24px;
+#registerForm li {
+  margin-bottom: 24px;
 }
 
-/* 라벨 */
-#registerForm label{
-	display:block;
-	font-size:15px;
-	font-weight:700;
-	color:#333;
-	margin-bottom:8px;
+#registerForm label {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
 }
 
-/* input 공통 */
 #registerForm input[type="text"],
 #registerForm input[type="password"],
 #registerForm input[type="number"],
 #registerForm input[type="date"],
 #registerForm select,
-#registerForm textarea{
-	width:100%;
-	height:48px;
-	border:1px solid #d6dbe5;
-	border-radius:12px;
-	padding:0 14px;
-	font-size:15px;
-	background:#fff;
-	transition:all 0.2s;
+#registerForm textarea {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #d6dbe5;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 15px;
+  background: #fff;
+  transition: all 0.2s;
 }
 
-/* textarea */
-#registerForm textarea{
-	height:160px;
-	padding:14px;
-	resize:none;
+#registerForm textarea {
+  height: 160px;
+  padding: 14px;
+  resize: none;
 }
 
-/* 포커스 */
 #registerForm input:focus,
 #registerForm select:focus,
-#registerForm textarea:focus{
-	outline:none;
-	border-color:#2563eb;
-	box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+#registerForm textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
 }
 
-/* 아이디 input + 중복체크 버튼 한줄 정렬 */
-#company_id{
-	width:calc(100% - 130px) !important;
-	display:inline-block;
-	vertical-align:middle;
+#company_id {
+  width: calc(100% - 130px) !important;
+  display: inline-block;
+  vertical-align: middle;
 }
 
-#checkId{
-	width:110px;
-	margin-left:10px;
-	display:inline-block;
-	vertical-align:middle;
+#checkId {
+  width: 110px;
+  margin-left: 10px;
+  display: inline-block;
+  vertical-align: middle;
 }
 
-/* 줄바꿈 제거 */
-#company_id + #checkId + br{
-	display:none;
+#company_id + #checkId + br {
+  display: none;
 }
 
-/* 주소 입력칸 간격 */
-#company_addr1{
-	margin-top:10px;
+#company_addr1 { margin-top: 10px; }
+#company_addr2 { margin-top: 10px; }
+
+#registerForm span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #888;
 }
 
-#company_addr2{
-	margin-top:10px;
-}
-
-/* 설명 문구 */
-#registerForm span{
-	display:block;
-	margin-top:6px;
-	font-size:13px;
-	color:#888;
-}
-
-
-/* 버튼 공통 */
 #registerForm input[type="button"],
-#registerForm input[type="submit"]{
-	height:46px;
-	border:none;
-	border-radius:12px;
-	padding:0 20px;
-	font-size:14px;
-	font-weight:700;
-	cursor:pointer;
-	transition:all 0.2s;
+#registerForm input[type="submit"] {
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-/* 중복체크 버튼 */
-#checkId{
-	background:#2563eb;
-	color:#fff;
-	margin-left:8px;
+#checkId {
+  background: #2563eb;
+  color: #fff;
+  margin-left: 8px;
 }
 
-#checkId:hover{
-	background:#1d4ed8;
+#checkId:hover { background: #1d4ed8; }
+
+#registerForm input[value="우편 번호 검색"] {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  margin-left: 8px;
 }
 
-/* 주소 검색 버튼 */
-#registerForm input[value="우편 번호 검색"]{
-	background:#eff6ff;
-	color:#2563eb;
-	border:1px solid #bfdbfe;
-	margin-left:8px;
+#registerForm input[value="우편 번호 검색"]:hover {
+  background: #dbeafe;
 }
 
-#registerForm input[value="우편 번호 검색"]:hover{
-	background:#dbeafe;
+#registerForm > div:last-child {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
 }
 
-/* 하단 버튼 영역 */
-#registerForm > div:last-child{
-	margin-top:40px;
-	display:flex;
-	justify-content:center;
-	gap:14px;
+#registerForm input[type="submit"] {
+  width: 180px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 16px;
 }
 
-/* 회원가입 버튼 */
-#registerForm input[type="submit"]{
-	width:180px;
-	background:#2563eb;
-	color:#fff;
-	font-size:16px;
+#registerForm input[type="submit"]:hover { background: #1d4ed8; }
+
+#registerForm input[type="button"][value="돌아가기"] {
+  width: 140px;
+  background: #e5e7eb;
+  color: #374151;
 }
 
-#registerForm input[type="submit"]:hover{
-	background:#1d4ed8;
+#registerForm input[type="button"][value="돌아가기"]:hover {
+  background: #d1d5db;
 }
 
-/* 돌아가기 버튼 */
-#registerForm input[type="button"][value="돌아가기"]{
-	width:140px;
-	background:#e5e7eb;
-	color:#374151;
-}
-
-#registerForm input[type="button"][value="돌아가기"]:hover{
-	background:#d1d5db;
-}
-
-/* 직무/지역 select 정렬 */
 #mainJobCategory,
 #subJobCategory,
 #mainRegionCategory,
-#subRegionCategory{
-	margin-bottom:10px;
+#subRegionCategory {
+  margin-bottom: 10px;
 }
 
-/* 우편번호 영역 */
-#company_zipcode{
-	width:220px !important;
-	display:inline-block;
+#company_zipcode {
+  width: 220px !important;
+  display: inline-block;
 }
 
-/* 반응형 */
-@media (max-width:768px){
+@media (max-width: 768px) {
+  #registerForm {
+    padding: 30px 22px;
+    margin: 20px;
+  }
 
-	#registerForm{
-		padding:30px 22px;
-		margin:20px;
-	}
+  body h2 { font-size: 28px; }
 
-	body h2{
-		font-size:28px;
-	}
+  #registerForm > div:last-child {
+    flex-direction: column;
+    align-items: center;
+  }
 
-	#registerForm > div:last-child{
-		flex-direction:column;
-		align-items:center;
-	}
-
-	#registerForm input[type="submit"],
-	#registerForm input[type="button"][value="돌아가기"]{
-		width:100%;
-	}
+  #registerForm input[type="submit"],
+  #registerForm input[type="button"][value="돌아가기"] {
+    width: 100%;
+  }
 }
+
+
 /* =========================
    공고 상세
 ========================= */
-
-.job-detail-container{
-	width:1200px;
-	margin:40px auto;
-	display:flex;
-	gap:24px;
-	align-items:flex-start;
+.job-detail-container {
+  width: 1200px;
+  margin: 40px auto;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
 }
 
-.job-left{
-	flex:2;
-}
-
-.job-right{
-	width:340px;
-	flex-shrink:0;
-}
+.job-left  { flex: 2; }
+.job-right { width: 340px; flex-shrink: 0; }
 
 .job-top-card,
 .job-section,
-.company-card{
-	background:#fff;
-	border-radius:18px;
-	box-shadow:0 4px 14px rgba(0,0,0,0.08);
-	margin-bottom:20px;
-	overflow:hidden;
+.company-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+  overflow: hidden;
 }
 
-.job-top-card{
-	padding:32px;
+.job-top-card { padding: 32px; }
+
+.job-state {
+  background: #dcfce7;
+  color: #166534;
 }
 
-.job-state{
-	background:#dcfce7;
-	color:#166534;
+.job-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 14px;
 }
 
-.job-title{
-	font-size:38px;
-	font-weight:800;
-	color:#111827;
-	margin-bottom:14px;
+.job-company {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 20px;
 }
 
-.job-company{
-	font-size:16px;
-	color:#666;
-	margin-bottom:20px;
+.job-salary {
+  font-size: 34px;
+  font-weight: 800;
+  color: #2563eb;
 }
 
-.job-salary{
-	font-size:34px;
-	font-weight:800;
-	color:#2563eb;
+.section-header {
+  padding: 18px 24px;
+  font-size: 18px;
+  font-weight: 700;
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
 }
 
-.section-header{
-	padding:18px 24px;
-	font-size:18px;
-	font-weight:700;
-	border-bottom:1px solid #eee;
-	background:#fafafa;
+.section-body { padding: 24px; }
+
+.job-info-item { margin-bottom: 24px; }
+.job-info-item:last-child { margin-bottom: 0; }
+
+.job-info-label {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 8px;
 }
 
-.section-body{
-	padding:24px;
+.job-info-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #222;
 }
 
-.job-info-item{
-	margin-bottom:24px;
+.content-box {
+  line-height: 1.9;
+  font-size: 15px;
+  color: #333;
+  white-space: pre-line;
 }
 
-.job-info-item:last-child{
-	margin-bottom:0;
+.job-btn-area {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
 }
 
-.job-info-label{
-	font-size:14px;
-	color:#888;
-	margin-bottom:8px;
+.apply-btn {
+  flex: 1;
+  height: 54px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
 }
 
-.job-info-value{
-	font-size:18px;
-	font-weight:700;
-	color:#222;
+.sub-btn {
+  width: 120px;
+  height: 54px;
+  border: 1px solid #2563eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #2563eb;
+  font-weight: 700;
 }
 
-.content-box{
-	line-height:1.9;
-	font-size:15px;
-	color:#333;
-	white-space:pre-line;
+.company-body { padding: 24px; }
+
+.company-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 15px;
+  color: #444;
 }
 
-.job-btn-area{
-	display:flex;
-	gap:12px;
-	margin-top:20px;
+.company-row span {
+  font-weight: 700;
+  color: #111;
 }
 
-.apply-btn{
-	flex:1;
-	height:54px;
-	border:none;
-	border-radius:12px;
-	background:#2563eb;
-	color:#fff;
-	font-size:16px;
-	font-weight:700;
+.company-desc {
+  margin-top: 20px;
+  line-height: 1.8;
+  font-size: 14px;
+  color: #555;
+  white-space: pre-line;
 }
 
-.sub-btn{
-	width:120px;
-	height:54px;
-	border:1px solid #2563eb;
-	border-radius:12px;
-	background:#fff;
-	color:#2563eb;
-	font-weight:700;
-}
-
-.company-body{
-	padding:24px;
-}
-
-.company-row{
-	display:flex;
-	justify-content:space-between;
-	padding:14px 0;
-	border-bottom:1px solid #f1f1f1;
-	font-size:15px;
-	color:#444;
-}
-
-.company-row span{
-	font-weight:700;
-	color:#111;
-}
-
-.company-desc{
-	margin-top:20px;
-	line-height:1.8;
-	font-size:14px;
-	color:#555;
-	white-space:pre-line;
-}
 
 /* =========================
-   채용공고페이지 검색
+   채용공고 검색
 ========================= */
-
-.job-search-box{
-	background:linear-gradient(135deg,#eff6ff,#dbeafe);
-	border:1px solid #bfdbfe;
-	border-radius:20px;
-	padding:32px;
-	box-shadow:0 6px 20px rgba(37,99,235,0.10);
-	margin-bottom:40px;
+.job-search-box {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 1px solid #bfdbfe;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 6px 20px rgba(37,99,235,0.10);
+  margin-bottom: 40px;
 }
 
-.job-search-title{
-	font-size:28px;
-	font-weight:800;
-	color:#111827;
-	margin-bottom:8px;
+.job-search-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 8px;
 }
 
-.job-search-sub{
-	font-size:15px;
-	color:#777;
-	margin-bottom:28px;
+.job-search-sub {
+  font-size: 15px;
+  color: #777;
+  margin-bottom: 28px;
 }
 
-.job-search-form{
-	display:flex;
-	flex-direction:column;
-	gap:18px;
+.job-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.job-filter-row{
-	display:grid;
-	grid-template-columns:repeat(6, 1fr);
-	gap:14px;
+.job-filter-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
 }
 
-.job-filter-select{
-	height:48px;
-	border:1px solid #d6dbe5;
-	border-radius:12px;
-	padding:0 14px;
-	font-size:14px;
-	background:#fff;
+.job-filter-select {
+  height: 48px;
+  border: 1px solid #d6dbe5;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 14px;
+  background: #fff;
 }
 
-.job-filter-select:focus{
-	outline:none;
-	border-color:#2563eb;
-	box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+.job-filter-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
 }
 
-.job-keyword-row{
-	display:flex;
-	gap:14px;
+.job-keyword-row {
+  display: flex;
+  gap: 14px;
 }
 
-.job-keyword-input{
-	flex:1;
-	height:52px;
-	border:1px solid #d6dbe5;
-	border-radius:12px;
-	padding:0 18px;
-	font-size:15px;
+.job-keyword-input {
+  flex: 1;
+  height: 52px;
+  border: 1px solid #d6dbe5;
+  border-radius: 12px;
+  padding: 0 18px;
+  font-size: 15px;
 }
 
-.job-keyword-input:focus{
-	outline:none;
-	border-color:#2563eb;
-	box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+.job-keyword-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.12);
 }
 
-.job-search-btn{
-	width:140px;
-	height:52px;
-	border:none;
-	border-radius:12px;
-	background:#2563eb;
-	color:#fff;
-	font-size:15px;
-	font-weight:700;
-	transition:0.2s;
+.job-search-btn {
+  width: 140px;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s;
 }
 
-.job-search-btn:hover{
-	background:#1d4ed8;
+.job-search-btn:hover { background: #1d4ed8; }
+
+@media (max-width: 1200px) {
+  .job-filter-row { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* 반응형 */
-@media(max-width:1200px){
-
-	.job-filter-row{
-		grid-template-columns:repeat(3, 1fr);
-	}
+.bookmark-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 140px;
+  height: 54px;
+  border: 1px solid #facc15;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  color: #444;
+  transition: 0.2s;
 }
 
-.bookmark-btn{
-	display:flex;
-	align-items:center;
-	justify-content:center;
-	gap:8px;
+.bookmark-btn:hover { background: #fffbeb; }
 
-	width:140px;
-	height:54px;
-
-	border:1px solid #facc15;
-	border-radius:12px;
-
-	background:#fff;
-
-	font-size:15px;
-	font-weight:700;
-
-	color:#444;
-
-	transition:0.2s;
+.bookmark-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
 }
 
-.bookmark-btn:hover{
-	background:#fffbeb;
+@media (max-width: 768px) {
+  .job-filter-row { grid-template-columns: 1fr; }
+
+  .job-keyword-row { flex-direction: column; }
+
+  .job-search-btn { width: 100%; }
 }
 
-.bookmark-btn img{
-	width:22px;
-	height:22px;
-	object-fit:contain;
+
+/* =========================
+   페이지네이션
+========================= */
+.main-page-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 40px 0;
+  flex-wrap: wrap;
 }
 
-@media(max-width:768px){
-
-	.job-filter-row{
-		grid-template-columns:1fr;
-	}
-
-	.job-keyword-row{
-		flex-direction:column;
-	}
-
-	.job-search-btn{
-		width:100%;
-	}
-}
-
-/* 페이지네이션 영역 */
-.main-page-box{
-	display:flex;
-	justify-content:center;
-	align-items:center;
-	gap:8px;
-	margin:40px 0;
-	flex-wrap:wrap;
-}
-
-/* 페이지 버튼 */
 .main-page-box a,
-.main-page-box span{
-	display:flex;
-	align-items:center;
-	justify-content:center;
-
-	min-width:42px;
-	height:42px;
-	padding:0 14px;
-
-	border-radius:12px;
-
-	font-size:15px;
-	font-weight:600;
-	text-decoration:none;
-
-	transition:all 0.2s ease;
+.main-page-box span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .job-state,
-.job-badge{
-	display:inline-flex;
-	align-items:center;
-	justify-content:center;
-
-	height:32px;
-	padding:0 14px;
-
-	border-radius:20px;
-
-	font-size:13px;
-	font-weight:700;
-
-	line-height:1;
-	box-sizing:border-box;
+.job-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  box-sizing: border-box;
 }
 
-.job-state-wrap{
-	display:flex;
-	align-items:center;
-	gap:10px;
+.job-state-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-
-.job-applied-state{
-	background:#dbeafe;
-	color:#2563eb;
+.job-applied-state {
+  background: #dbeafe;
+  color: #2563eb;
 }
 
-.job-badge{
-	display:inline-flex;
-	align-items:center;
-	justify-content:center;
-
-	height:32px;
-	padding:0 14px;
-
-	border-radius:20px;
-
-	font-size:13px;
-	font-weight:700;
-
-	line-height:1;
-	box-sizing:border-box;
+.main-page-box a {
+  background: #fff;
+  color: #333;
+  border: 1px solid #dcdfe4;
 }
 
-/* 일반 버튼 */
-.main-page-box a{
-	background:#fff;
-	color:#333;
-	border:1px solid #dcdfe4;
+.main-page-box a:hover {
+  background: #4f46e5;
+  color: #fff;
+  border-color: #4f46e5;
+  transform: translateY(-2px);
 }
 
-/* hover */
-.main-page-box a:hover{
-	background:#4f46e5;
-	color:#fff;
-	border-color:#4f46e5;
-	transform:translateY(-2px);
+.main-page-box span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #4f46e5;
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid #4f46e5;
+  box-shadow: 0 4px 10px rgba(79,70,229,0.2);
 }
 
-/* 현재 페이지 */
-.main-page-box span{
-	display:flex;
-	align-items:center;
-	justify-content:center;
-
-	min-width:42px;
-	height:42px;
-	padding:0 14px;
-
-	border-radius:12px;
-
-	background:#4f46e5;
-	color:#fff !important;
-
-	font-size:15px;
-	font-weight:600;
-
-	border:1px solid #4f46e5;
-	box-shadow:0 4px 10px rgba(79,70,229,0.2);
-}
 
 /* =========================
    지원 이력서 선택
 ========================= */
-
-
-.resume-select-container{
-	width:100%;
-	max-width:1200px;
-	margin:50px auto;
+.resume-select-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 50px auto;
 }
 
-.resume-select-box{
-
-	background:#fff;
-	border-radius:24px;
-	padding:40px;
-	box-shadow:	0 8px 28px rgba(0,0,0,0.08);
-
+.resume-select-box {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
 }
 
-.resume-select-header{
-	text-align:center;
-	margin-bottom:40px;
+.resume-select-header {
+  text-align: center;
+  margin-bottom: 40px;
 }
 
-.resume-select-sub{
-	font-size:15px;
-	color:#777;
-
-	margin-top:10px;
+.resume-select-sub {
+  font-size: 15px;
+  color: #777;
+  margin-top: 10px;
 }
 
-.resume-select-header h2{
-	font-size:40px;
-	font-weight:800;
-
-	color:#111827;
-
-	margin-bottom:10px;
+.resume-select-header h2 {
+  font-size: 40px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 10px;
 }
 
-/* 카드 */
-
-.resume-card{
-	border:1px solid #ddd;
-	border-radius:10px;
-	padding:15px;
-	margin-bottom:20px;
-
-	display:block;
-
-	background:#fff;
-
-	transition:
-		transform 0.2s ease,
-		box-shadow 0.2s ease,
-		background 0.2s ease,
-		border 0.2s ease;
+.resume-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  display: block;
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              background 0.2s ease, border 0.2s ease;
 }
 
-.resume-card:hover{
-	transform:translateY(-2px);
-	box-shadow:0 8px 18px rgba(0,0,0,0.08);
+.resume-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
 }
 
-/* 선택 시 */
-
-.resume-card:has(input[type="radio"]:checked){
-
-	border:2px solid #2563eb;
-
-	background:#eff6ff;
-
-	box-shadow:
-		0 6px 18px rgba(37,99,235,0.15);
-
-	transform:translateY(-2px);
+.resume-card:has(input[type="radio"]:checked) {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.15);
+  transform: translateY(-2px);
 }
 
-/* 왼쪽 */
-
-.resume-card-left{
-	display:flex;
-	align-items:center;
-	gap:20px;
-	width:100%;
+.resume-card-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
 }
 
-/* 라디오 */
-
-.resume-card input[type="radio"]{
-
-	appearance:none;
-	-webkit-appearance:none;
-
-	width:22px;
-	height:22px;
-
-	border:2px solid #cbd5e1;
-	border-radius:50%;
-
-	background:#fff;
-
-	cursor:pointer;
-
-	position:relative;
-
-	transition:
-		border 0.2s ease,
-		box-shadow 0.2s ease,
-		background 0.2s ease;
-
-	flex-shrink:0;
+.resume-card input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  flex-shrink: 0;
 }
 
-.resume-card input[type="radio"]:checked{
-
-	border:6px solid #2563eb;
-
-	box-shadow:
-		0 0 0 4px rgba(37,99,235,0.15);
+.resume-card input[type="radio"]:checked {
+  border: 6px solid #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
 }
 
-.resume-card input[type="radio"]:hover{
-	border-color:#2563eb;
+.resume-card input[type="radio"]:hover  { border-color: #2563eb; }
+
+.resume-card input[type="radio"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
 }
 
-.resume-card input[type="radio"]:focus{
-	outline:none;
-
-	box-shadow:
-		0 0 0 4px rgba(37,99,235,0.18);
+.resume-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* 정보 영역 */
-
-.resume-info{
-	display:flex;
-	flex-direction:column;
-	gap:10px;
+.resume-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
 }
 
-/* 제목 */
-
-.resume-title{
-	font-size:30px;
-	font-weight:700;
-	color:#111827;
+.resume-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 15px;
+  color: #777;
 }
 
-/* 메타 */
-
-.resume-meta{
-	display:flex;
-	align-items:center;
-	gap:20px;
-
-	font-size:15px;
-	color:#777;
+.resume-btn-area {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
 }
 
-/* 버튼 영역 */
-
-.resume-btn-area{
-	display:flex;
-	justify-content:flex-end;
-	gap:12px;
-
-	margin-top:30px;
+.apply-submit-btn {
+  width: 140px;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s;
 }
 
-/* 지원 버튼 */
+.apply-submit-btn:hover { background: #1d4ed8; }
 
-.apply-submit-btn{
-	width:140px;
-	height:48px;
-
-	border:none;
-	border-radius:10px;
-
-	background:#2563eb;
-	color:#fff;
-
-	font-size:15px;
-	font-weight:700;
-
-	transition:0.2s;
+.apply-cancel-btn {
+  width: 120px;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s;
 }
 
-.apply-submit-btn:hover{
-	background:#1d4ed8;
+.apply-cancel-btn:hover { background: #d1d5db; }
+
+.resume-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
 }
 
-/* 취소 버튼 */
-
-.apply-cancel-btn{
-	width:120px;
-	height:48px;
-
-	border:none;
-	border-radius:10px;
-
-	background:#e5e7eb;
-	color:#374151;
-
-	font-size:15px;
-	font-weight:700;
-
-	transition:0.2s;
+.resume-toggle-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 18px;
+  color: #555;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.apply-cancel-btn:hover{
-	background:#d1d5db;
+.resume-toggle-btn:hover {
+  background: #e0e7ff;
+  color: #2563eb;
 }
 
-.resume-card{
-	border:1px solid #ddd;
-	border-radius:10px;
-	padding:15px;
-	margin-bottom:15px;
+.resume-toggle-btn:active { transform: scale(0.92); }
 
-	display:block;
+.resume-toggle-btn.rotate span {
+  display: inline-block;
+  transform: rotate(180deg);
 }
 
-.resume-card-top{
-	display:flex;
-	justify-content:space-between;
-	align-items:center;
-	width:100%;
+.resume-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease, padding 0.3s ease;
+  padding: 0 10px;
+  border-top: 1px solid #f1f1f1;
+  background: #fafafa;
 }
 
-.resume-card-left{
-	display:flex;
-	align-items:center;
-	gap:15px;
-	flex:1;
+.resume-detail.open {
+  max-height: 2000px;
+  padding: 25px 10px 10px 10px;
 }
 
-.resume-toggle-btn{
-	width:42px;
-	height:42px;
-
-	border:none;
-	border-radius:50%;
-
-	background:transparent;
-
-	font-size:18px;
-	color:#555;
-
-	cursor:pointer;
-
-	display:flex;
-	align-items:center;
-	justify-content:center;
-
-	transition:
-		transform 0.3s ease,
-		background 0.2s ease,
-		color 0.2s ease;
+.detail-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
 }
 
-.resume-toggle-btn:hover{
-	background:#e0e7ff;
-
-	color:#2563eb;
+.detail-section h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 14px;
 }
 
-.resume-toggle-btn:active{
-	transform:scale(0.92);
+.career-item {
+  background: #fff;
+  border-left: 5px solid #2563eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-top: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-.resume-toggle-btn.rotate span{
-	display:inline-block;
-	transform:rotate(180deg);
+.career-item p {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: #444;
 }
 
-.resume-title{
-	cursor:pointer;
+.career-item p:last-child { margin-bottom: 0; }
+
+.skill-box {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 30px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.resume-detail{
-	max-height:0;
-	overflow:hidden;
-
-	transition:
-		max-height 0.45s ease,
-		padding 0.3s ease;
-
-	padding:0 10px;
-
-	border-top:1px solid #f1f1f1;
-
-	background:#fafafa;
-}
-.resume-detail.open{
-	max-height:2000px;
-
-	padding:25px 10px 10px 10px;
-}
-
-.detail-section{
-	background:#fff;
-
-	border-radius:12px;
-
-	padding:18px 20px;
-
-	margin-bottom:18px;
-
-	box-shadow:
-		0 2px 6px rgba(0,0,0,0.04);
-}
-
-.detail-section h4{
-	font-size:18px;
-	font-weight:700;
-
-	color:#111827;
-
-	margin-bottom:14px;
-}
-
-.career-item{
-	background:#fff;
-
-	border-left:5px solid #2563eb;
-
-	border-radius:12px;
-
-	padding:18px 20px;
-
-	margin-top:14px;
-
-	box-shadow:
-		0 2px 8px rgba(0,0,0,0.05);
-}
-
-.career-item p{
-	margin-bottom:8px;
-
-	font-size:15px;
-
-	color:#444;
-}
-
-.career-item p:last-child{
-	margin-bottom:0;
-}
-
-.skill-box{
-	display:inline-block;
-
-	padding:10px 14px;
-
-	border-radius:30px;
-
-	background:#dbeafe;
-	color:#1d4ed8;
-
-	font-size:14px;
-	font-weight:600;
-}
-.introduce-box{
-	line-height:1.8;
-
-	color:#333;
-
-	white-space:pre-line;
+.introduce-box {
+  line-height: 1.8;
+  color: #333;
+  white-space: pre-line;
 }
 
 
-
-
-
-
-
-
-
-
-/*림*/
-/* 공고 신고 버튼 */
+/* =========================
+   공고 신고 버튼 / 모달
+========================= */
 .report-btn {
-	height: 42px;
-	padding: 0 18px;
-	border: 1px solid #dc2626;
-	border-radius: 8px;
-	background: #fff;
-	color: #dc2626;
-	font-size: 14px;
-	font-weight: 700;
-	cursor: pointer;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background: #fff;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.report-btn:hover {
-	background: #fff1f2;
-}
+.report-btn:hover { background: #fff1f2; }
 
-/* 신고 모달 */
 .report-modal-bg {
-	display: none;
-	position: fixed;
-	left: 0;
-	top: 0;
-	width: 100%;
-	height: 100%;
-	background: rgba(0, 0, 0, 0.45);
-	z-index: 9999;
-	align-items: center;
-	justify-content: center;
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
 }
 
 .report-modal {
-	width: 430px;
-	background: #fff;
-	border-radius: 16px;
-	padding: 28px 32px;
-	position: relative;
-	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  width: 430px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 32px;
+  position: relative;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
 }
 
 .report-modal h3 {
-	margin: 0 0 22px;
-	font-size: 20px;
-	color: #111827;
+  margin: 0 0 22px;
+  font-size: 20px;
+  color: #111827;
 }
 
 .report-modal h3 i {
-	margin-right: 6px;
-	color: #dc2626;
+  margin-right: 6px;
+  color: #dc2626;
 }
 
 .report-modal-close {
-	position: absolute;
-	right: 22px;
-	top: 18px;
-	border: none;
-	background: none;
-	font-size: 24px;
-	color: #64748b;
-	cursor: pointer;
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  color: #64748b;
+  cursor: pointer;
 }
 
-.report-modal-close:hover {
-	color: #111827;
-}
+.report-modal-close:hover { color: #111827; }
 
-.report-form-row {
-	margin-bottom: 18px;
-}
+.report-form-row { margin-bottom: 18px; }
 
 .report-form-row label {
-	display: block;
-	margin-bottom: 8px;
-	font-size: 14px;
-	font-weight: 700;
-	color: #374151;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #374151;
 }
 
 .report-form-row select {
-	width: 100%;
-	height: 42px;
-	border: 1px solid #d1d5db;
-	border-radius: 8px;
-	padding: 0 10px;
-	font-size: 14px;
-	box-sizing: border-box;
-	background: #fff;
+  width: 100%;
+  height: 42px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: #fff;
 }
 
 .report-form-row textarea {
-	width: 100%;
-	height: 120px;
-	border: 1px solid #d1d5db;
-	border-radius: 8px;
-	padding: 12px;
-	font-size: 14px;
-	resize: none;
-	box-sizing: border-box;
-	font-family: inherit;
+  width: 100%;
+  height: 120px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  resize: none;
+  box-sizing: border-box;
+  font-family: inherit;
 }
 
 .report-btn-box {
-	display: flex;
-	justify-content: flex-end;
-	gap: 8px;
-	margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 22px;
 }
 
 .report-cancel-btn,
 .report-submit-btn {
-	height: 38px;
-	padding: 0 16px;
-	border-radius: 8px;
-	font-size: 14px;
-	font-weight: 700;
-	cursor: pointer;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .report-cancel-btn {
-	border: 1px solid #d1d5db;
-	background: #fff;
-	color: #374151;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
 }
 
-.report-cancel-btn:hover {
-	background: #f3f4f6;
-}
+.report-cancel-btn:hover { background: #f3f4f6; }
 
 .report-submit-btn {
-	border: 1px solid #dc2626;
-	background: #dc2626;
-	color: #fff;
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #fff;
 }
 
-.report-submit-btn:hover {
-	background: #b91c1c;
-}
+.report-submit-btn:hover { background: #b91c1c; }
 
 /* 공고 상세 버튼 크기 통일 */
 .job-btn-area button {
-	height: 52px;
-	border-radius: 10px;
-	font-size: 15px;
-	font-weight: 700;
-	box-sizing: border-box;
+  height: 52px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  box-sizing: border-box;
 }
 
-/* 지원하기 버튼은 넓게 유지 */
-.job-btn-area .apply-btn {
-	flex: 1;
-}
+.job-btn-area .apply-btn { flex: 1; }
 
-/* 관심공고 / 신고하기 / 목록 버튼 크기 통일 */
 .job-btn-area .bookmark-btn,
 .job-btn-area .report-btn,
 .job-btn-area .sub-btn {
-	width: 140px;
-	min-width: 140px;
-	height: 52px;
-	padding: 0 18px;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
+  width: 140px;
+  min-width: 140px;
+  height: 52px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
-/* 신고하기 버튼 디자인 */
 .job-btn-area .report-btn {
-	border: 1px solid #dc2626;
-	background: #fff;
-	color: #dc2626;
+  border: 1px solid #dc2626;
+  background: #fff;
+  color: #dc2626;
 }
 
-.job-btn-area .report-btn:hover {
-	background: #fff1f2;
-}
+.job-btn-area .report-btn:hover { background: #fff1f2; }

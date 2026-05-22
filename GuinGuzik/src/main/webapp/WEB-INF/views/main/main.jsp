@@ -13,13 +13,10 @@
 
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet"
-href="${pageContext.request.contextPath }/css/style.css"
-type="text/css">
-<link rel="stylesheet"
-	href="${pageContext.request.contextPath }/css/MY.css"
-	type="text/css">
 
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/MY.css"
+	type="text/css">
 </head>
 
 <body>
@@ -45,24 +42,11 @@ type="text/css">
 				  action="${pageContext.request.contextPath}/company/jobList.do"
 				  method="get">
 
-				<select name="keyfield"
-						class="main-search-select">
-
-					<option value="title">
-						제목
-					</option>
-
-					<option value="company">
-						회사
-					</option>
-
-					<option value="job">
-						직무
-					</option>
-
-					<option value="region">
-						지역
-					</option>
+				<select name="keyfield" class="main-search-select">
+					<option value="title">제목</option>
+					<option value="company">회사</option>
+					<option value="job">직무</option>
+					<option value="region">지역</option>
 				</select>
 
 				<input type="text"
@@ -77,9 +61,8 @@ type="text/css">
 
 		</div>
 
-		<!-- 채용 공고 -->
+		<!-- 최신 채용공고 타이틀 -->
 		<div class="main-section-title">
-
 			<span>
 				<i class="bi bi-megaphone-fill"></i>
 				최신 채용공고
@@ -88,75 +71,79 @@ type="text/css">
 			<button type="button"
 					class="main-more-btn"
 					onclick="location.href='${pageContext.request.contextPath}/company/jobPostList.do'">
-
 				전체 공고 보기
 			</button>
-
 		</div>
-		
-		<a href="${pageContext.request.contextPath }/job/jobDetail.do?post_num=${job.post_num}"
-            class="main-job-link">
+
 		<!-- 공고 카드 리스트 -->
 		<div class="main-job-list">
-			
+
 			<c:forEach var="job" items="${list}">
 
-	<div class="main-job-card">
+			<a href="${pageContext.request.contextPath}/job/jobDetail.do?post_num=${job.post_num}"
+			   class="main-job-link">
 
-		<div class="main-job-status 
-			${job.post_status == 'APPROVED' ? 'main-status-open' : 'main-status-close'}">
+				<div class="main-job-card">
 
-			${job.post_status == 'APPROVED' ? '게시중' : '마감'}
-		</div>
+					<!-- 상단: 상태 뱃지 + 날짜 -->
+					<div class="main-job-card-top">
 
-		<div class="main-job-title">
-			${job.post_title}
-		</div>
+						<span class="main-job-status
+							${job.post_status == 'APPROVED' ? 'main-status-open' : 'main-status-close'}">
+							${job.post_status == 'APPROVED' ? '게시중' : '마감'}
+						</span>
 
-		<div class="main-job-salary">
-			연봉 ${job.post_salary}원
-		</div>
+						<span class="main-job-date">
+							${job.start_date} ~ ${job.end_date}
+						</span>
 
-		<div class="main-job-info">
+					</div>
 
-			<i class="bi bi-building"></i>
-			${job.company_name}
+					<!-- 제목 -->
+					<div class="main-job-title">
+						${job.post_title}
+					</div>
 
-			&nbsp;&nbsp;
+					<!-- 급여 -->
+					<div class="main-job-salary">
+						연봉 ${job.post_salary}원
+					</div>
 
-			<i class="bi bi-geo-alt-fill"></i>
-			${job.region_name} ${job.region_details_name}
+					<!-- 구분선 -->
+					<div class="main-job-divider"></div>
 
-			&nbsp;&nbsp;
+					<!-- 회사 / 지역 / 고용형태 -->
+					<div class="main-job-info">
 
-			<i class="bi bi-briefcase-fill"></i>
+						<span>
+							<i class="bi bi-building"></i>
+							${job.company_name}
+						</span>
 
-			<c:choose>
-				<c:when test="${job.contract == 'PERMANENT'}">
-					정규직
-				</c:when>
+						<span>
+							<i class="bi bi-geo-alt-fill"></i>
+							${job.region_name} ${job.region_details_name}
+						</span>
 
-				<c:when test="${job.contract == 'CONTRACT'}">
-					계약직
-				</c:when>
+						<span>
+							<i class="bi bi-briefcase-fill"></i>
+							<c:choose>
+								<c:when test="${job.contract == 'PERMANENT'}">정규직</c:when>
+								<c:when test="${job.contract == 'CONTRACT'}">계약직</c:when>
+								<c:otherwise>아르바이트</c:otherwise>
+							</c:choose>
+						</span>
 
-				<c:otherwise>
-					아르바이트
-				</c:otherwise>
-			</c:choose>
+					</div>
 
-		</div>
+				</div>
 
-		<div class="main-job-date">
-			${job.start_date} ~ ${job.end_date}
-		</div>
-
-	</div>
+			</a>
 
 			</c:forEach>
 
 		</div>
-		</a>
+
 	</div>
 
 	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
