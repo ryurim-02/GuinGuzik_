@@ -16,6 +16,10 @@ public class AdminJobReportStatusAction implements Action {
 		long post_num = Long.parseLong(request.getParameter("post_num"));
 		String report_status = request.getParameter("report_status");
 
+		if(report_status == null || "".equals(report_status)) {
+			report_status = "대기";
+		}
+		
 		String pageNum = request.getParameter("pageNum");
 		String keyfield = request.getParameter("keyfield");
 		String keyword = request.getParameter("keyword");

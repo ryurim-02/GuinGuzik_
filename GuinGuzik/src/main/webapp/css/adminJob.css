@@ -34,6 +34,7 @@ body {
 
 .admin-job-content {
 	flex: 1;
+	min-width: 0;
 }
 
 .admin-job-content h2 {
@@ -69,6 +70,16 @@ body {
 	border-color: #2563eb;
 	color: #fff;
 	font-weight: bold;
+}
+
+.job-status-filter a:hover {
+	background: #eff6ff;
+	color: #2563eb;
+}
+
+.job-status-filter a.active:hover {
+	background: #2563eb;
+	color: #fff;
 }
 
 /* 검색 */
@@ -116,14 +127,417 @@ body {
 	background: #1d4ed8;
 }
 
-/* 테이블 */
+/* 공고관리 테이블 */
 .job-table-box {
 	background: #fff;
 	border-radius: 14px;
-	overflow: visible;
+	overflow: hidden;
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
+.job-manage-table,
+.simple-job-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+	background: #fff;
+}
+
+.simple-job-table th,
+.simple-job-table td {
+	height: 64px;
+	padding: 12px 8px;
+	border-bottom: 1px solid #edf0f5;
+	text-align: center;
+	vertical-align: middle;
+	font-size: 14px;
+	color: #222;
+	line-height: 1.4;
+	background: #fff;
+	box-sizing: border-box;
+}
+
+.simple-job-table th {
+	height: 48px;
+	background: #f8fafc;
+	border-bottom: 1px solid #dbe3ef;
+	color: #111827;
+	font-weight: 700;
+}
+
+.simple-job-table tbody tr:hover td {
+	background: #f9fbff;
+}
+
+.simple-job-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+/* 7컬럼 최종 비율 */
+.simple-job-table col.title {
+	width: 28%;
+}
+
+.simple-job-table col.company {
+	width: 11%;
+}
+
+.simple-job-table col.deadline {
+	width: 13%;
+}
+
+.simple-job-table col.status {
+	width: 12%;
+}
+
+.simple-job-table col.apply {
+	width: 10%;
+}
+
+.simple-job-table col.report {
+	width: 10%;
+}
+
+.simple-job-table col.manage {
+	width: 10%;
+}
+	
+/* 공고 제목 클릭 */
+.simple-job-table th.title-col,
+.simple-job-table td.title-col {
+	text-align: left;
+	padding-left: 30px;
+	padding-right: 12px;
+}
+
+.job-title-button {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: none;
+	background: transparent;
+	text-align: left;
+	cursor: pointer;
+	font-family: inherit;
+}
+
+.job-title-button:hover .job-title-main {
+	color: #2563eb;
+	text-decoration: underline;
+}
+
+.job-title-main {
+	display: block;
+	font-size: 14px;
+	font-weight: 700;
+	color: #111827;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-bottom: 5px;
+}
+
+.job-title-sub {
+	display: block;
+	font-size: 12px;
+	color: #6b7280;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* 각 칸 정렬 */
+.simple-job-table td.company-col,
+.simple-job-table td.deadline-col,
+.simple-job-table td.status-col,
+.simple-job-table td.apply-col,
+.simple-job-table td.report-col,
+.simple-job-table td.manage-col {
+	text-align: center;
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+.empty-row {
+	padding: 40px 0 !important;
+	color: #6b7280;
+	text-align: center;
+}
+
+/* 상태 배지 */
+.post-status-badge,
+.status {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 56px;
+	height: 30px;
+	padding: 0 10px;
+	border-radius: 10px;
+	font-size: 13px;
+	font-weight: 700;
+	box-sizing: border-box;
+	white-space: nowrap;
+}
+
+.post-status-approved,
+.status.approved {
+	background: #e8f7ea;
+	color: #1f8f4d;
+}
+
+.post-status-closed,
+.status.closed {
+	background: #e0f2fe;
+	color: #0369a1;
+}
+
+.post-status-deleted,
+.status.deleted {
+	background: #eef2f7;
+	color: #475569;
+}
+
+.post-status-reported,
+.status.rejected {
+	background: #fdecec;
+	color: #d14343;
+}
+
+.status.pending {
+	background: #fff3cd;
+	color: #9a6700;
+}
+
+/* 지원자 */
+.apply-count-link,
+.apply-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #2563eb;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.apply-count-link:hover {
+	text-decoration: underline;
+}
+
+/* 신고 */
+.report-count-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	text-decoration: none;
+	white-space: nowrap;
+	color: #111827;
+}
+
+.report-count-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: #fdecec;
+	color: #d14343;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.report-count-text,
+.report-zero {
+	font-size: 13px;
+	color: #374151;
+	white-space: nowrap;
+}
+
+.report-count {
+	font-weight: 700;
+	color: #6b7280;
+}
+
+.report-count.warning {
+	display: inline-block;
+	min-width: 26px;
+	padding: 4px 8px;
+	border-radius: 999px;
+	background: #fff0ef;
+	color: #bd332b;
+	font-weight: 800;
+}
+
+.report-link {
+	text-decoration: none;
+	color: inherit;
+}
+
+.report-link:hover .report-count.warning {
+	background: #ffe0dd;
+	color: #9f2923;
+}
+
+/* 관리 버튼 - 지원자/삭제 또는 지원자/복구 */
+.job-action-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	white-space: nowrap;
+}
+
+.job-manage-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 56px;
+	height: 31px;
+	padding: 0 10px;
+	border-radius: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	border: none;
+	box-sizing: border-box;
+	white-space: nowrap;
+	cursor: pointer;
+	font-family: inherit;
+	text-decoration: none;
+}
+
+.btn-applicant {
+	background: #f1f5f9;
+	color: #475569;
+}
+
+.btn-applicant:hover {
+	background: #e2e8f0;
+}
+
+.btn-delete {
+	background: #fdecec;
+	color: #d14343;
+}
+
+.btn-delete:hover {
+	background: #f9d7d7;
+}
+
+.btn-restore {
+	background: #e8f7ea;
+	color: #1f8f4d;
+}
+
+.btn-restore:hover {
+	background: #d8f0dc;
+}
+
+/* 기존 input 버튼 사용하는 페이지용 */
+.job-table input[type="button"] {
+	min-width: 58px;
+	height: 32px;
+	padding: 0 13px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	line-height: 30px;
+	letter-spacing: -0.2px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+	transition: all 0.16s ease;
+	margin: 0 2px;
+	font-family: inherit;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.job-table input[type="button"]:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.13);
+}
+
+.job-table input[type="button"]:active {
+	transform: translateY(0);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.detail-btn,
+.job-table .detail-btn {
+	background: #eef4ff;
+	border-color: #c7d8ff;
+	color: #2f5bd3;
+}
+
+.detail-btn:hover,
+.job-table .detail-btn:hover {
+	background: #dfe9ff;
+	border-color: #9fbaff;
+	color: #2448b8;
+}
+
+.applicant-btn {
+	background: #f3f5f8;
+	border-color: #cfd6df;
+	color: #586579;
+}
+
+.applicant-btn:hover {
+	background: #e8ecf2;
+	border-color: #b9c2cf;
+	color: #465266;
+}
+
+.approve-btn,
+.job-table .approve-btn {
+	background: #edf9f0;
+	border-color: #bce8c4;
+	color: #2e9d4f;
+}
+
+.approve-btn:hover,
+.job-table .approve-btn:hover {
+	background: #ddf3e3;
+	border-color: #8ed99e;
+	color: #247d3f;
+}
+
+.reject-btn,
+.delete-btn,
+.job-table .reject-btn,
+.job-table .delete-btn {
+	background: #fff0ef;
+	border-color: #eda8a2;
+	color: #bd332b;
+}
+
+.reject-btn:hover,
+.delete-btn:hover,
+.job-table .reject-btn:hover,
+.job-table .delete-btn:hover {
+	background: #ffe0dd;
+	border-color: #dc756d;
+	color: #9f2923;
+}
+
+.restore-btn {
+	background: #edf9f0;
+	border-color: #bce8c4;
+	color: #2e9d4f;
+}
+
+.restore-btn:hover {
+	background: #ddf3e3;
+	border-color: #8ed99e;
+	color: #247d3f;
+}
+
+/* 일반 테이블 - 지원자/신고 내역 페이지 */
 .job-table {
 	width: 100%;
 	border-collapse: separate;
@@ -161,6 +575,7 @@ body {
 	padding: 15px 10px;
 	border-bottom: 1px solid #edf0f5;
 	text-align: center;
+	vertical-align: middle;
 	font-size: 14px;
 	color: #222;
 	background: #fff;
@@ -174,130 +589,18 @@ body {
 	border-bottom: none;
 }
 
-.title-cell {
-	max-width: 180px;
+.job-table td:nth-child(4) {
+	max-width: 150px;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
-.empty-row {
-	padding: 40px 0 !important;
-	color: #6b7280;
-}
-
-/* 상태 배지 */
-.status {
-	display: inline-block;
-	padding: 4px 8px;
-	border-radius: 6px;
-	font-size: 13px;
-	font-weight: bold;
-}
-
-.status.approved {
-	background: #e8f7ee;
-	color: #15803d;
-}
-
-.status.pending {
-	background: #fff3cd;
-	color: #9a6700;
-}
-
-.status.rejected {
-	background: #fff0ef;
-	color: #bd332b;
-}
-
-.status.deleted {
-	background: #e5e7eb;
-	color: #374151;
-}
-
-.apply-count {
-	font-weight: bold;
-	color: #2563eb;
-}
-
-/* 버튼 */
-.job-table input[type="button"] {
-	min-width: 58px;
-	height: 32px;
-	padding: 0 13px;
-	border: 1px solid transparent;
-	border-radius: 8px;
-	font-size: 13px;
-	font-weight: 700;
-	cursor: pointer;
-	line-height: 30px;
-	letter-spacing: -0.2px;
-	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-	transition: all 0.16s ease;
-	margin: 0 2px;
-	font-family: inherit;
-	text-align: center;
-	box-sizing: border-box;
-}
-
-.job-table input[type="button"]:hover {
-	transform: translateY(-1px);
-	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.13);
-}
-
-.job-table input[type="button"]:active {
-	transform: translateY(0);
-	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-}
-
-.detail-btn {
-	background: #eef4ff;
-	border-color: #c7d8ff;
-	color: #2f5bd3;
-}
-
-.detail-btn:hover {
-	background: #dfe9ff;
-	border-color: #9fbaff;
-	color: #2448b8;
-}
-
-.applicant-btn {
-	background: #f3f5f8;
-	border-color: #cfd6df;
-	color: #586579;
-}
-
-.applicant-btn:hover {
-	background: #e8ecf2;
-	border-color: #b9c2cf;
-	color: #465266;
-}
-
-.approve-btn {
-	background: #edf9f0;
-	border-color: #bce8c4;
-	color: #2e9d4f;
-}
-
-.approve-btn:hover {
-	background: #ddf3e3;
-	border-color: #8ed99e;
-	color: #247d3f;
-}
-
-.reject-btn,
-.delete-btn {
-	background: #fff0ef;
-	border-color: #eda8a2;
-	color: #bd332b;
-}
-
-.reject-btn:hover,
-.delete-btn:hover {
-	background: #ffe0dd;
-	border-color: #dc756d;
-	color: #9f2923;
+.title-cell {
+	max-width: 180px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 /* 페이징 */
@@ -417,9 +720,10 @@ body {
 	border: 1px solid #e5e7eb;
 	line-height: 1.6;
 	white-space: pre-line;
+	color: #374151;
 }
 
-/* 지원자 페이지 상단 요약 박스 */
+/* 지원자/신고 내역 상단 요약 박스 */
 .job-summary-box {
 	background: #fff;
 	border-radius: 14px;
@@ -561,49 +865,4 @@ body {
 
 .resume-career-table tbody tr:last-child td {
 	border-bottom: none;
-}
-
-/* 마감 상태 */
-.status.closed {
-	background: #e0f2fe;
-	color: #0369a1;
-}
-
-/* 복구 버튼 */
-.restore-btn {
-	background: #edf9f0;
-	border-color: #bce8c4;
-	color: #2e9d4f;
-}
-
-.restore-btn:hover {
-	background: #ddf3e3;
-	border-color: #8ed99e;
-	color: #247d3f;
-}
-/* 신고 수 */
-.report-count {
-	font-weight: 700;
-	color: #6b7280;
-}
-
-.report-count.warning {
-	display: inline-block;
-	min-width: 26px;
-	padding: 4px 8px;
-	border-radius: 999px;
-	background: #fff0ef;
-	color: #bd332b;
-	font-weight: 800;
-}
-
-/* 신고 수 링크 */
-.report-link {
-	text-decoration: none;
-	color: inherit;
-}
-
-.report-link:hover .report-count.warning {
-	background: #ffe0dd;
-	color: #9f2923;
 }
