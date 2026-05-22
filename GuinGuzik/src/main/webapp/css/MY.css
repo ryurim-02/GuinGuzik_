@@ -1,21 +1,22 @@
 /* ====================================
-   MY.css - 전체 통합본
-   헤더/풋터 원본 유지 + 메인페이지 리디자인
+   MY.css - 전체 통합본 (B. 소프트 블루 테마)
 ==================================== */
 
 /* ── CSS 변수 ── */
 :root {
-  --bg: #f9f8f5;
+  --bg: #f0f6ff;
   --primary: #1a56db;
   --primary-dark: #1240a8;
-  --accent: #f0a500;
-  --text: #1a1a1a;
-  --text-muted: #6b7280;
-  --border: #e5e3dd;
-  --card-bg: #ffffff;
-  --black: #0d0d0d;
-  --tag-open-bg: #d1fae5;
-  --tag-open-color: #065f46;
+  --primary-light: #eff6ff;
+  --accent: #1a56db;
+  --text: #1e3a5f;
+  --text-muted: #64748b;
+  --border: #bfdbfe;
+  --border-soft: #e2e8f0;
+  --card-bg: #f8fafc;
+  --white: #ffffff;
+  --tag-open-bg: #dcfce7;
+  --tag-open-color: #166534;
   --tag-close-bg: #fee2e2;
   --tag-close-color: #991b1b;
   --radius: 16px;
@@ -236,105 +237,114 @@ body {
 
 
 /* =========================
-   메인페이지 - 리디자인
+   메인페이지 - B. 소프트 블루
 ========================= */
 
 .main-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 56px 24px 80px;
+  padding: 0 24px 80px;
   width: 100%;
 }
 
 /* ── 히어로 검색 영역 ── */
 .main-search-box {
-  background: var(--black);
-  border-radius: 24px;
-  padding: 72px 56px 60px;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0f2fe 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 24px 60px;
   position: relative;
   overflow: hidden;
   margin-bottom: 56px;
 }
 
-/* 배경 장식 */
-.main-search-box::before {
-  content: 'JOBS';
-  font-size: 320px;
-  font-weight: 900;
-  color: rgba(255,255,255,0.03);
-  position: absolute;
-  right: -10px;
-  top: 50%;
-  transform: translateY(-50%);
-  line-height: 1;
-  pointer-events: none;
-  letter-spacing: -10px;
+/* 내용 가운데 정렬 래퍼 */
+.main-search-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
 }
 
-/* 라이브 배지 */
-.main-search-box::after {
-  content: '● 지금 채용 중';
+.main-search-form {
+  margin: 0 auto;
+}
+
+/* 배경 원형 장식 */
+.main-search-box::before {
+  content: '';
   position: absolute;
-  top: 28px;
-  left: 56px;
-  background: rgba(240,165,0,0.12);
-  border: 1px solid rgba(240,165,0,0.3);
-  border-radius: 999px;
-  padding: 5px 14px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.main-search-box::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: 60px;
+  width: 200px;
+  height: 200px;
+  background: rgba(14, 165, 233, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .main-search-title {
-  font-size: clamp(32px, 4vw, 52px);
+  font-size: clamp(28px, 3.5vw, 46px);
   font-weight: 900;
-  color: #ffffff;
-  line-height: 1.2;
+  color: var(--text);
+  line-height: 1.25;
   margin-bottom: 12px;
-  margin-top: 24px;
   letter-spacing: -0.02em;
+}
+
+/* 제목 안 강조 span이 있을 경우 */
+.main-search-title .hl {
+  color: var(--primary);
 }
 
 .main-search-sub {
   font-size: 15px;
-  color: rgba(255,255,255,0.45);
+  color: var(--text-muted);
   margin-bottom: 36px;
   font-weight: 400;
 }
 
 .main-search-form {
   display: flex;
-  gap: 10px;
+  gap: 0;
   max-width: 720px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
+  background: var(--white);
   border-radius: 14px;
-  padding: 10px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.10);
 }
 
 .main-search-select {
-  width: 150px;
+  width: 140px;
   height: 46px;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   padding: 0 14px;
   font-size: 14px;
   font-weight: 600;
-  background: rgba(255,255,255,0.08);
-  color: #fff;
+  background: #f1f5f9;
+  color: var(--text);
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
   flex-shrink: 0;
 }
 
-.main-search-select option {
-  background: #1a1a1a;
-  color: #fff;
+.main-search-select:focus {
+  outline: none;
 }
 
 .main-search-input {
@@ -342,21 +352,21 @@ body {
   height: 46px;
   border: none;
   background: transparent;
-  color: #fff;
+  color: var(--text);
   font-size: 15px;
-  padding: 0 14px;
+  padding: 0 16px;
   outline: none;
 }
 
 .main-search-input::placeholder {
-  color: rgba(255,255,255,0.32);
+  color: #94a3b8;
 }
 
 .main-search-btn {
   height: 46px;
-  padding: 0 26px;
+  padding: 0 28px;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   background: var(--primary);
   color: #fff;
   font-size: 14px;
@@ -395,20 +405,19 @@ body {
 .main-more-btn {
   height: 36px;
   padding: 0 16px;
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--primary-light);
   font-size: 13px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--primary);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .main-more-btn:hover {
+  background: #dbeafe;
   border-color: var(--primary);
-  color: var(--primary);
-  background: transparent;
 }
 
 /* ── 공고 카드 그리드 ── */
@@ -425,35 +434,20 @@ body {
 }
 
 .main-job-card {
-  background: var(--card-bg);
+  background: var(--white);
   border-radius: var(--radius);
   padding: 28px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-soft);
   transition: all 0.25s ease;
   position: relative;
   overflow: hidden;
-}
-
-/* 호버 시 하단 컬러 바 */
-.main-job-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  transition: width 0.3s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.04);
 }
 
 .main-job-card:hover {
   transform: translateY(-5px) !important;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.09);
-  border-color: transparent;
-}
-
-.main-job-card:hover::after {
-  width: 100%;
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.12);
+  border-color: var(--border);
 }
 
 /* 카드 상단: 뱃지 + 날짜 */
@@ -521,7 +515,7 @@ body {
 /* 구분선 */
 .main-job-divider {
   height: 1px;
-  background: var(--border);
+  background: var(--border-soft);
   margin-bottom: 16px;
 }
 
@@ -536,37 +530,38 @@ body {
 }
 
 .main-job-info i {
-  color: #94a3b8;
+  color: #93c5fd;
 }
 
 /* 날짜 */
 .main-job-date {
   font-size: 12px;
-  color: var(--text-muted);
+  color: #94a3b8;
 }
 
 /* 반응형 */
 @media (max-width: 1200px) {
   .main-container {
     width: 95%;
-    padding: 40px 16px 60px;
+    padding: 0 16px 60px;
   }
 
   .main-search-box {
     padding: 56px 32px 48px;
   }
 
-  .main-search-box::after {
-    left: 32px;
-  }
-
   .main-search-form {
     flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
   }
 
   .main-search-select,
-  .main-search-input,
   .main-search-btn {
+    width: 100%;
+  }
+
+  .main-search-input {
     width: 100%;
     flex: unset;
   }
@@ -578,10 +573,11 @@ body {
 
 @media (max-width: 768px) {
   .main-search-title {
-    font-size: 28px;
+    font-size: 26px;
   }
 
-  .main-search-box::before {
+  .main-search-box::before,
+  .main-search-box::after {
     display: none;
   }
 }
@@ -670,9 +666,7 @@ body {
   vertical-align: middle;
 }
 
-#company_id + #checkId + br {
-  display: none;
-}
+#company_id + #checkId + br { display: none; }
 
 #company_addr1 { margin-top: 10px; }
 #company_addr2 { margin-top: 10px; }
@@ -711,9 +705,7 @@ body {
   margin-left: 8px;
 }
 
-#registerForm input[value="우편 번호 검색"]:hover {
-  background: #dbeafe;
-}
+#registerForm input[value="우편 번호 검색"]:hover { background: #dbeafe; }
 
 #registerForm > div:last-child {
   margin-top: 40px;
@@ -737,16 +729,12 @@ body {
   color: #374151;
 }
 
-#registerForm input[type="button"][value="돌아가기"]:hover {
-  background: #d1d5db;
-}
+#registerForm input[type="button"][value="돌아가기"]:hover { background: #d1d5db; }
 
 #mainJobCategory,
 #subJobCategory,
 #mainRegionCategory,
-#subRegionCategory {
-  margin-bottom: 10px;
-}
+#subRegionCategory { margin-bottom: 10px; }
 
 #company_zipcode {
   width: 220px !important;
@@ -1023,9 +1011,7 @@ body {
 
 @media (max-width: 768px) {
   .job-filter-row { grid-template-columns: 1fr; }
-
   .job-keyword-row { flex-direction: column; }
-
   .job-search-btn { width: 100%; }
 }
 
@@ -1096,13 +1082,6 @@ body {
 }
 
 .main-page-box span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 42px;
-  height: 42px;
-  padding: 0 14px;
-  border-radius: 12px;
   background: #4f46e5;
   color: #fff !important;
   font-size: 15px;
@@ -1375,10 +1354,8 @@ body {
 .report-modal-bg {
   display: none;
   position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
   background: rgba(0,0,0,0.45);
   z-index: 9999;
   align-items: center;
@@ -1407,8 +1384,7 @@ body {
 
 .report-modal-close {
   position: absolute;
-  right: 22px;
-  top: 18px;
+  right: 22px; top: 18px;
   border: none;
   background: none;
   font-size: 24px;
@@ -1484,7 +1460,6 @@ body {
 
 .report-submit-btn:hover { background: #b91c1c; }
 
-/* 공고 상세 버튼 크기 통일 */
 .job-btn-area button {
   height: 52px;
   border-radius: 10px;
