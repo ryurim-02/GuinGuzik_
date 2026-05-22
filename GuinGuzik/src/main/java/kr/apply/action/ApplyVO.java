@@ -16,6 +16,20 @@ public class ApplyVO {
 	private String post_title;    // 공고명
 	private String company_name;  // 기업명
 	private String job_title;     // 직무명 (호환용)
+	
+    private String user_name;     // 지원자 이름   (user_detail.user_name)
+    private String user_email;    // 지원자 이메일  (user_detail.user_email)
+    private String user_phone;    // 지원자 연락처  (user_detail.user_phone)
+    private String resume_title;  // 이력서 제목    (user_resume.resume_title)
+ 
+    public String getUser_name()            { return user_name; }
+    public void setUser_name(String v)      { this.user_name = v; }
+    public String getUser_email()           { return user_email; }
+    public void setUser_email(String v)     { this.user_email = v; }
+    public String getUser_phone()           { return user_phone; }
+    public void setUser_phone(String v)     { this.user_phone = v; }
+    public String getResume_title()         { return resume_title; }
+    public void setResume_title(String v)   { this.resume_title = v; }
  
 	public long getApply_num()              { return apply_num; }
 	public void setApply_num(long v)        { this.apply_num = v; }
