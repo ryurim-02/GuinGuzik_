@@ -61,7 +61,7 @@
 			</span>
 			<button type="button"
 					class="main-more-btn"
-					onclick="location.href='${pageContext.request.contextPath}/company/jobPostList.do'">
+					onclick="location.href='${pageContext.request.contextPath}/company/jobList.do'">
 				전체 공고 보기
 			</button>
 		</div>

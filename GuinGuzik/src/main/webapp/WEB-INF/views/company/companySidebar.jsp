@@ -35,7 +35,7 @@
 	</li>
 
 	<li>
-		<a href="#"
+		<a href="jobManageList.do"
 		   class="${menu == 'postmanage' ? 'active' : ''}">
 			<i class="bi bi-clipboard-check-fill"></i>
 			공고 관리
@@ -43,7 +43,7 @@
 	</li>
 
 	<li>
-		<a href="#"
+		<a href="${pageContext.request.contextPath}/apply/applyList.do"
 		   class="${menu == 'applymanage' ? 'active' : ''}">
 			<i class="bi bi-people-fill"></i>
 			지원자 관리
@@ -62,7 +62,7 @@
 		<a href="#"
 		   class="${menu == 'alarm' ? 'active' : ''}">
 			<i class="bi bi-bell-fill"></i>
-			알림함
+			알림함 이었던것
 		</a>
 	</li>
 
