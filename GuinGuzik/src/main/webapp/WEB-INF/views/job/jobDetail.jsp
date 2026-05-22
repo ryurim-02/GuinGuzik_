@@ -17,64 +17,91 @@
 <link rel="stylesheet"
 	href="${pageContext.request.contextPath }/css/MY.css" type="text/css">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 <script type="text/javascript">
 	$(function() {
 
-		$('#bookmark-btn')
-				.click(
-						function() {
+		$('#bookmark-btn').click(function() {
 
-							const post_num = $(this).data('post');
+			const post_num = $(this).data('post');
 
-							$
-									.ajax({
+			$.ajax({
+				url : '${pageContext.request.contextPath}/bookmark/toggleBookmark.do',
+				type : 'post',
+				data : {
+					post_num : post_num
+				},
+				dataType : 'json',
+				success : function(param) {
 
-										url : '${pageContext.request.contextPath}/bookmark/toggleBookmark.do',
+					if (param.result == 'logout') {
 
-										type : 'post',
+						alert('로그인 후 이용하세요.');
 
-										data : {
-											post_num : post_num
-										},
+						location.href = '${pageContext.request.contextPath}/member/loginForm.do';
 
-										dataType : 'json',
+					} else if (param.result == 'wrongAccess') {
 
-										success : function(param) {
+						alert('구직자만 가능합니다.');
 
-											if (param.result == 'logout') {
+					} else if (param.result == 'success') {
 
-												alert('로그인 후 이용하세요.');
+						if (param.status == 'add') {
 
-												location.href = '${pageContext.request.contextPath}/member/loginForm.do';
+							$('#bookmark-icon').attr('src',
+								'${pageContext.request.contextPath}/images/bookmarked.png');
 
-											} else if (param.result == 'wrongAccess') {
+						} else {
 
-												alert('구직자만 가능합니다.');
+							$('#bookmark-icon').attr('src',
+								'${pageContext.request.contextPath}/images/unbookmark.png');
+						}
+					}
+				},
+				error : function() {
+					alert('네트워크 오류 발생');
+				}
+			});
+		});
+	});
 
-											} else if (param.result == 'success') {
+	function openReportModal() {
+		document.getElementById('reportModal').style.display = 'flex';
+	}
 
-												if (param.status == 'add') {
+	function closeReportModal() {
+		document.getElementById('reportModal').style.display = 'none';
+	}
 
-													$('#bookmark-icon')
-															.attr('src',
-																	'${pageContext.request.contextPath}/images/bookmarked.png');
+	function checkReportForm() {
+		const reason = document.getElementById('report_reason');
+		const content = document.getElementById('report_content');
 
-												} else {
+		if(reason.value.trim() == '') {
+			alert('신고 사유를 선택하세요.');
+			reason.focus();
+			return false;
+		}
 
-													$('#bookmark-icon')
-															.attr('src',
-																	'${pageContext.request.contextPath}/images/unbookmark.png');
-												}
-											}
-										},
+		if(content.value.trim() == '') {
+			alert('상세 내용을 입력하세요.');
+			content.focus();
+			return false;
+		}
 
-										error : function() {
+		return confirm('이 공고를 신고하시겠습니까?');
+	}
 
-											alert('네트워크 오류 발생');
+	window.addEventListener('load', function() {
+		const reportModal = document.getElementById('reportModal');
 
-										}
-									});
-						});
+		if(reportModal) {
+			reportModal.addEventListener('click', function(event) {
+				if(event.target === this) {
+					closeReportModal();
+				}
+			});
+		}
 	});
 </script>
 </head>
@@ -116,8 +143,6 @@
 
 					</div>
 
-
-
 					<div class="job-section">
 
 						<div class="section-header">📌 기본 정보</div>
@@ -127,15 +152,17 @@
 							<div class="job-info-item">
 								<div class="job-info-label">직무</div>
 
-								<div class="job-info-value">${job.job_name}
-									${job.job_details_name}</div>
+								<div class="job-info-value">
+									${job.job_name} ${job.job_details_name}
+								</div>
 							</div>
 
 							<div class="job-info-item">
 								<div class="job-info-label">지역</div>
 
-								<div class="job-info-value">${job.region_name}
-									${job.region_details_name}</div>
+								<div class="job-info-value">
+									${job.region_name} ${job.region_details_name}
+								</div>
 							</div>
 
 							<div class="job-info-item">
@@ -165,22 +192,22 @@
 							<div class="job-info-item">
 								<div class="job-info-label">근무시간</div>
 
-								<div class="job-info-value">${job.work_start_time}시~
-									${job.work_end_time}시</div>
+								<div class="job-info-value">
+									${job.work_start_time}시~ ${job.work_end_time}시
+								</div>
 							</div>
 
 							<div class="job-info-item">
 								<div class="job-info-label">모집기간</div>
 
-								<div class="job-info-value">${job.start_date}~
-									${job.end_date}</div>
+								<div class="job-info-value">
+									${job.start_date}~ ${job.end_date}
+								</div>
 							</div>
 
 						</div>
 
 					</div>
-
-
 
 					<div class="job-section">
 
@@ -194,8 +221,6 @@
 
 					</div>
 
-
-
 					<div class="job-section">
 
 						<div class="section-header">🎁 복리후생</div>
@@ -208,14 +233,12 @@
 
 					</div>
 
-
-
 					<div class="job-btn-area">
 
 						<button type="button" class="apply-btn"
 							onclick="location.href='${pageContext.request.contextPath}/apply/applyInsertForm.do?post_num=${job.post_num}'">
-
-							지원하기</button>
+							지원하기
+						</button>
 
 						<button type="button" class="bookmark-btn" id="bookmark-btn"
 							data-post="${job.post_num}">
@@ -233,18 +256,19 @@
 
 						</button>
 
+						<button type="button" class="report-btn"
+							onclick="openReportModal()">
+							신고하기
+						</button>
+
 						<button type="button" class="sub-btn"
 							onclick="location.href='${pageContext.request.contextPath}/company/jobList.do'">
-
-							목록</button>
+							목록
+						</button>
 
 					</div>
 
 				</div>
-
-
-
-
 
 				<!-- 우측 -->
 				<div class="job-right">
@@ -293,6 +317,55 @@
 
 		<jsp:include page="/WEB-INF/views/common/footer.jsp" />
 
+	</div>
+
+	<!-- 공고 신고 모달 -->
+	<div class="report-modal-bg" id="reportModal">
+		<div class="report-modal">
+
+			<button type="button" class="report-modal-close"
+				onclick="closeReportModal()">×</button>
+
+			<h3>
+				<i class="bi bi-exclamation-triangle-fill"></i> 공고 신고
+			</h3>
+
+			<form action="${pageContext.request.contextPath}/job/jobReport.do"
+				method="post" onsubmit="return checkReportForm()">
+
+				<input type="hidden" name="post_num" value="${job.post_num}">
+
+				<div class="report-form-row">
+					<label for="report_reason">신고 사유</label>
+
+					<select name="report_reason" id="report_reason">
+						<option value="">신고 사유 선택</option>
+						<option value="허위 공고">허위 공고</option>
+						<option value="부적절한 내용">부적절한 내용</option>
+						<option value="임금 정보 불명확">임금 정보 불명확</option>
+						<option value="중복 공고">중복 공고</option>
+						<option value="연락처 직접 기재">연락처 직접 기재</option>
+						<option value="기타">기타</option>
+					</select>
+				</div>
+
+				<div class="report-form-row">
+					<label for="report_content">상세 내용</label>
+
+					<textarea name="report_content" id="report_content"
+						placeholder="신고 내용을 입력하세요."></textarea>
+				</div>
+
+				<div class="report-btn-box">
+					<input type="button" value="취소" class="report-cancel-btn"
+						onclick="closeReportModal()">
+
+					<input type="submit" value="신고 접수" class="report-submit-btn">
+				</div>
+
+			</form>
+
+		</div>
 	</div>
 
 </body>

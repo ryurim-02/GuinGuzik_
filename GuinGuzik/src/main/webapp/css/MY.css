@@ -1421,3 +1421,151 @@ body{
 
 	white-space:pre-line;
 }
+
+
+
+
+
+
+
+
+
+
+/*림*/
+/* 공고 신고 버튼 */
+.report-btn {
+	height: 42px;
+	padding: 0 18px;
+	border: 1px solid #dc2626;
+	border-radius: 8px;
+	background: #fff;
+	color: #dc2626;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.report-btn:hover {
+	background: #fff1f2;
+}
+
+/* 신고 모달 */
+.report-modal-bg {
+	display: none;
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.45);
+	z-index: 9999;
+	align-items: center;
+	justify-content: center;
+}
+
+.report-modal {
+	width: 430px;
+	background: #fff;
+	border-radius: 16px;
+	padding: 28px 32px;
+	position: relative;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.report-modal h3 {
+	margin: 0 0 22px;
+	font-size: 20px;
+	color: #111827;
+}
+
+.report-modal h3 i {
+	margin-right: 6px;
+	color: #dc2626;
+}
+
+.report-modal-close {
+	position: absolute;
+	right: 22px;
+	top: 18px;
+	border: none;
+	background: none;
+	font-size: 24px;
+	color: #64748b;
+	cursor: pointer;
+}
+
+.report-modal-close:hover {
+	color: #111827;
+}
+
+.report-form-row {
+	margin-bottom: 18px;
+}
+
+.report-form-row label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 14px;
+	font-weight: 700;
+	color: #374151;
+}
+
+.report-form-row select {
+	width: 100%;
+	height: 42px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	padding: 0 10px;
+	font-size: 14px;
+	box-sizing: border-box;
+	background: #fff;
+}
+
+.report-form-row textarea {
+	width: 100%;
+	height: 120px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	padding: 12px;
+	font-size: 14px;
+	resize: none;
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.report-btn-box {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 22px;
+}
+
+.report-cancel-btn,
+.report-submit-btn {
+	height: 38px;
+	padding: 0 16px;
+	border-radius: 8px;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.report-cancel-btn {
+	border: 1px solid #d1d5db;
+	background: #fff;
+	color: #374151;
+}
+
+.report-cancel-btn:hover {
+	background: #f3f4f6;
+}
+
+.report-submit-btn {
+	border: 1px solid #dc2626;
+	background: #dc2626;
+	color: #fff;
+}
+
+.report-submit-btn:hover {
+	background: #b91c1c;
+}
