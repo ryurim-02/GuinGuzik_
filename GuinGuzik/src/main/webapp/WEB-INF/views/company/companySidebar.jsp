@@ -19,7 +19,7 @@
 	<ul class="sidebar-menu">
 
 	<li>
-		<a href="companyMypage.do"
+		<a href="${pageContext.request.contextPath}/company/companyMypage.do"
 		   class="${menu == 'home' ? 'active' : ''}">
 			<i class="bi bi-house-door-fill"></i>
 			기업 홈
@@ -27,7 +27,7 @@
 	</li>
 
 	<li>
-		<a href="jobPostForm.do"
+		<a href="${pageContext.request.contextPath}/company/jobPostForm.do"
 		   class="${menu == 'jobpost' ? 'active' : ''}">
 			<i class="bi bi-file-earmark-text-fill"></i>
 			공고 등록
@@ -35,7 +35,7 @@
 	</li>
 
 	<li>
-		<a href="jobManageList.do"
+		<a href="${pageContext.request.contextPath}/company/jobManageList.do"
 		   class="${menu == 'postmanage' ? 'active' : ''}">
 			<i class="bi bi-clipboard-check-fill"></i>
 			공고 관리
@@ -51,7 +51,7 @@
 	</li>
 
 	<li>
-		<a href="#"
+		<a href="${pageContext.request.contextPath }/company/userSearch.do"
 		   class="${menu == 'search' ? 'active' : ''}">
 			<i class="bi bi-search"></i>
 			구직자 검색

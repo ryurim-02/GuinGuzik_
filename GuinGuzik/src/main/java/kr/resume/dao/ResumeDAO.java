@@ -484,4 +484,45 @@ public class ResumeDAO {
         }
         return resume_num;
     }
+    
+ // ── 기업용 - 구직자의 공개된 최근 이력서 1개 조회
+    public ResumeVO getPublicResume(long user_num) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        ResumeVO vo = null;
+
+        try {
+            conn = DBUtil.getConnection();
+            pstmt = conn.prepareStatement("""
+                SELECT *
+                FROM user_resume
+                WHERE user_num = ?
+                AND is_opened = 'Y'
+                AND NVL(is_deleted, 'N') = 'N'
+                ORDER BY resume_created_at DESC
+                FETCH FIRST 1 ROWS ONLY
+                """);
+            pstmt.setLong(1, user_num);
+            rs = pstmt.executeQuery();
+            if (rs.next()) {
+                vo = new ResumeVO();
+                vo.setResume_num(rs.getLong("resume_num"));
+                vo.setUser_num(rs.getLong("user_num"));
+                vo.setResume_title(rs.getString("resume_title"));
+                vo.setResume_education(rs.getString("resume_education"));
+                vo.setResume_introduce(rs.getString("resume_introduce"));
+                vo.setResume_skill(rs.getString("resume_skill"));
+                vo.setJob_num(rs.getLong("job_num"));
+                vo.setIs_opened(rs.getString("is_opened"));
+                vo.setResume_created_at(rs.getDate("resume_created_at"));
+                vo.setCareerList(getCareerListFromExperience(vo.getUser_num(), vo.getResume_num()));
+            }
+        } catch (Exception e) {
+            throw new Exception(e);
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+        return vo;
+    }
 }
