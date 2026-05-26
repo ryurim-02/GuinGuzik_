@@ -18,7 +18,7 @@
 <link rel="stylesheet"
 	href="${pageContext.request.contextPath}/css/adminsidebar.css">
 <link rel="stylesheet"
-	href="${pageContext.request.contextPath}/css/adminJob.css?v=60">
+	href="${pageContext.request.contextPath}/css/adminJob.css">
 
 <link rel="stylesheet"
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">

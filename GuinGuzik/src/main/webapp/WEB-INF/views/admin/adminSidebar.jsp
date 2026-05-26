@@ -42,7 +42,7 @@
 		</a></li>
 
 		<li class="${activeMenu == 'notice' ? 'active' : ''}"><a
-			href="${pageContext.request.contextPath}/admin/noticeManage.do">
+			href="${pageContext.request.contextPath}/admin/adminNoticeManage.do">
 				<i class="bi bi-megaphone-fill"></i> 공지사항 관리
 		</a></li>
 

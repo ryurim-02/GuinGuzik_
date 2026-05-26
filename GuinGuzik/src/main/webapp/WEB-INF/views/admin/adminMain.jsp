@@ -42,16 +42,26 @@
 
 						<a class="dashboard-card dashboard-card-link"
 							href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=승인&company_status=활성">
-							<p>기업 회원 수</p> <strong>${activeCompanyCount}</strong>
-						</a> <a class="dashboard-card dashboard-card-link"
+							<p>기업 회원 수</p>
+							<strong>${activeCompanyCount}</strong>
+						</a>
+
+						<a class="dashboard-card dashboard-card-link"
 							href="${pageContext.request.contextPath}/admin/memberManage.do?user_status=활성">
-							<p>구직자 수</p> <strong>${activeMemberCount}</strong>
-						</a> <a class="dashboard-card dashboard-card-link"
-							href="${pageContext.request.contextPath}/admin/adminJobManage.do">
-							<p>오늘 등록된 공고</p> <strong>${todayJobPostCount}</strong>
-						</a><a class="dashboard-card dashboard-card-link"
+							<p>구직자 수</p>
+							<strong>${activeMemberCount}</strong>
+						</a>
+
+						<a class="dashboard-card dashboard-card-link"
 							href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=전체">
-							<p>총 공고 수</p> <strong>${totalJobPostCount}</strong>
+							<p>오늘 등록된 공고</p>
+							<strong>${todayJobPostCount}</strong>
+						</a>
+
+						<a class="dashboard-card dashboard-card-link"
+							href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=전체">
+							<p>총 공고 수</p>
+							<strong>${totalJobPostCount}</strong>
 						</a>
 					</div>
 
@@ -82,34 +92,42 @@
 							<table>
 								<tr>
 									<th>항목</th>
-									<th>대기 수</th>
+									<th>건수</th>
 									<th>관리</th>
 								</tr>
 								<tr>
-									<td>기업 가입 신청</td>
+									<td>승인 대기 기업</td>
 									<td>${pendingCompanyCount}건</td>
-									<td><a
-										href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=대기">
-											보기 </a></td>
+									<td>
+										<a href="${pageContext.request.contextPath}/admin/adminCompanyManage.do?approval_status=대기">
+											보기
+										</a>
+									</td>
 								</tr>
 								<tr>
-									<td>삭제된 공고</td>
+									<td>삭제 처리 공고</td>
 									<td>${deletedJobPostCount}건</td>
-									<td><a
-										href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=삭제">
-											보기 </a></td>
+									<td>
+										<a href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=삭제">
+											보기
+										</a>
+									</td>
 								</tr>
 								<tr>
-									<td>신고된 공고</td>
+									<td>신고 접수 공고</td>
 									<td>${pendingJobReportCount}건</td>
-									<td><a
-										href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=신고됨">
-											보기 </a></td>
+									<td>
+										<a href="${pageContext.request.contextPath}/admin/adminJobManage.do?post_status=신고됨">
+											보기
+										</a>
+									</td>
 								</tr>
 								<tr>
-									<td>답변 대기 문의</td>
+									<td>미답변 문의</td>
 									<td>0건</td>
-									<td><a href="#">보기</a></td>
+									<td>
+										<a href="#">보기</a>
+									</td>
 								</tr>
 							</table>
 						</div>

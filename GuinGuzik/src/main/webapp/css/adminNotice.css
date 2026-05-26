@@ -1,5 +1,12 @@
 @charset "UTF-8";
-html, body {
+
+html {
+	height: 100%;
+	margin: 0;
+	overflow-y: scroll;
+}
+
+body {
 	height: 100%;
 	margin: 0;
 }
@@ -10,12 +17,13 @@ html, body {
 	flex-direction: column;
 }
 
+/* =========================
+   일반 공지사항 관리 화면
+   사이드바 없는 기존 화면
+========================= */
+
 .admin-notice-page {
 	flex: 1;
-	background: #f5f6fa;
-	padding: 50px 0 70px;
-}
-.admin-notice-page {
 	min-height: calc(100vh - 160px);
 	background: #f5f6fa;
 	padding: 50px 0 70px;
@@ -29,6 +37,7 @@ html, body {
 	border-radius: 16px;
 	padding: 35px 40px;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	box-sizing: border-box;
 }
 
 .page-top {
@@ -50,15 +59,23 @@ html, body {
 	font-size: 15px;
 }
 
+/* 공지 작성 버튼 */
 .write-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 42px;
+	padding: 0 20px;
 	border: none;
+	border-radius: 9px;
 	background: #2563eb;
 	color: white;
-	padding: 12px 22px;
-	border-radius: 10px;
-	font-size: 15px;
-	font-weight: bold;
+	font-size: 14px;
+	font-weight: 700;
 	cursor: pointer;
+	font-family: inherit;
+	box-sizing: border-box;
+	white-space: nowrap;
 }
 
 .write-btn:hover {
@@ -80,6 +97,7 @@ html, body {
 	padding: 0 12px;
 	font-size: 14px;
 	background: white;
+	box-sizing: border-box;
 }
 
 .search-box input[type="search"] {
@@ -96,6 +114,10 @@ html, body {
 	cursor: pointer;
 }
 
+.search-box input[type="submit"]:hover {
+	background: #000;
+}
+
 .notice-table {
 	width: 100%;
 	border-collapse: collapse;
@@ -108,6 +130,7 @@ html, body {
 	font-size: 15px;
 	padding: 15px 10px;
 	border-bottom: 1px solid #dbe3ef;
+	text-align: center;
 }
 
 .notice-table td {
@@ -123,14 +146,12 @@ html, body {
 
 .notice-table .title {
 	text-align: left;
-	/*padding-left: 70px;*/
 }
 
 .notice-table .title a {
 	color: #222;
 	text-decoration: none;
 	font-weight: 500;
-	
 	display: inline-block;
 	transform: translateX(60px);
 }
@@ -140,36 +161,65 @@ html, body {
 	text-decoration: underline;
 }
 
+/* 목록/상세 작은 버튼 */
 .small-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 48px;
+	height: 31px;
+	padding: 0 10px;
 	border: none;
-	border-radius: 7px;
-	padding: 7px 12px;
-	color: white;
+	border-radius: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	font-family: inherit;
 	cursor: pointer;
-	font-size: 13px;
-	margin: 0 2px;
+	box-sizing: border-box;
+	white-space: nowrap;
+	text-decoration: none;
+	margin: 0 3px;
 }
 
+/* 수정 버튼 */
 .small-btn.edit {
-	background: #64748b;
+	background: #eef2ff;
+	color: #3b5bdb;
 }
 
 .small-btn.edit:hover {
-	background: #475569;
+	background: #dde5ff;
 }
 
+/* 삭제 버튼 */
 .small-btn.delete {
-	background: #ef4444;
+	background: #fdecec;
+	color: #d14343;
 }
 
 .small-btn.delete:hover {
-	background: #dc2626;
+	background: #f9d7d7;
+}
+
+/* 목록 버튼 */
+.small-btn.list {
+	background: #f1f5f9;
+	color: #475569;
+}
+
+.small-btn.list:hover {
+	background: #e2e8f0;
 }
 
 .empty {
 	padding: 40px 0 !important;
 	color: #888;
+	text-align: center;
 }
+
+/* =========================
+   공지사항 상세 화면
+========================= */
 
 .notice-detail-container {
 	width: 90%;
@@ -198,6 +248,7 @@ html, body {
 	border-radius: 16px;
 	padding: 35px 40px;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	box-sizing: border-box;
 }
 
 .detail-title-box {
@@ -246,17 +297,14 @@ html, body {
 .detail-btn-box {
 	display: flex;
 	justify-content: flex-end;
+	align-items: center;
 	gap: 8px;
 	margin-top: 25px;
 }
 
-.small-btn.list {
-	background: #111827;
-}
-
-.small-btn.list:hover {
-	background: #000;
-}
+/* =========================
+   공지사항 작성/수정 화면
+========================= */
 
 .notice-form-container {
 	width: 90%;
@@ -269,6 +317,7 @@ html, body {
 	border-radius: 16px;
 	padding: 35px 40px;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	box-sizing: border-box;
 }
 
 .form-row {
@@ -289,6 +338,7 @@ html, body {
 	border-radius: 10px;
 	padding: 0 14px;
 	font-size: 15px;
+	box-sizing: border-box;
 }
 
 .form-row textarea {
@@ -301,6 +351,7 @@ html, body {
 	resize: vertical;
 	line-height: 1.7;
 	font-family: inherit;
+	box-sizing: border-box;
 }
 
 .form-row input[type="text"]:focus,
@@ -313,39 +364,686 @@ html, body {
 .form-btn-box {
 	display: flex;
 	justify-content: flex-end;
+	align-items: center;
 	gap: 8px;
 	margin-top: 25px;
 }
 
+/* 작성/수정 폼 버튼 */
 .form-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 72px;
+	height: 36px;
+	padding: 0 14px;
 	border: none;
 	border-radius: 8px;
-	padding: 11px 18px;
-	color: white;
-	font-weight: bold;
+	font-size: 13px;
+	font-weight: 700;
+	font-family: inherit;
 	cursor: pointer;
+	box-sizing: border-box;
+	white-space: nowrap;
+	text-decoration: none;
 }
 
+/* 등록 / 수정 완료 */
 .form-btn.submit {
 	background: #2563eb;
+	color: #fff;
 }
 
 .form-btn.submit:hover {
 	background: #1d4ed8;
 }
 
+/* 상세 / 초기화 */
 .form-btn.cancel {
-	background: #64748b;
+	background: #f1f5f9;
+	color: #475569;
 }
 
 .form-btn.cancel:hover {
-	background: #475569;
+	background: #e2e8f0;
 }
 
+/* 목록 */
 .form-btn.list {
 	background: #111827;
+	color: #fff;
 }
 
 .form-btn.list:hover {
 	background: #000;
+}
+
+/* =========================
+   관리자 사이드바용 공지사항 관리
+   adminNoticeManage.jsp 전용
+========================= */
+
+.admin-main-page {
+	flex: 1;
+	background: #f5f6fa;
+	padding: 50px 0 80px;
+}
+
+.admin-main-page .admin-layout {
+	width: 90%;
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.admin-main-page .jb-sidebar {
+	width: 240px;
+	min-width: 240px;
+	flex-shrink: 0;
+}
+
+/* 관리자 공지사항은 전체 카드로 감싸지 않음 */
+.admin-main-page .admin-content.admin-notice-admin {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	max-width: none;
+	margin: 0;
+	padding: 0 !important;
+	background: transparent !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+}
+
+/* 제목 영역 */
+.admin-main-page .admin-notice-admin .page-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 0 0 24px;
+	padding: 0;
+}
+
+.admin-main-page .admin-notice-admin .page-top h2 {
+	margin: 0;
+	font-size: 26px;
+	color: #111827;
+	font-weight: 700;
+}
+
+/* 관리자 화면에서는 기본 이모지 중복 방지 */
+.admin-main-page .admin-notice-admin .page-top h2::before {
+	content: "";
+}
+
+/* 관리자 화면 공지 작성 버튼 */
+.admin-main-page .admin-notice-admin .write-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 42px;
+	padding: 0 20px;
+	border: none;
+	border-radius: 9px;
+	background: #2563eb;
+	color: white;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	font-family: inherit;
+	box-sizing: border-box;
+	white-space: nowrap;
+}
+
+.admin-main-page .admin-notice-admin .write-btn:hover {
+	background: #1d4ed8;
+}
+
+/* 검색 박스 */
+.admin-main-page .admin-notice-admin .search-box {
+	background: #fff;
+	border-radius: 14px;
+	padding: 16px;
+	display: flex;
+	gap: 8px;
+	margin: 0 0 20px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+	box-sizing: border-box;
+}
+
+.admin-main-page .admin-notice-admin .search-box select {
+	width: 110px;
+	height: 42px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	padding: 0 10px;
+	font-size: 14px;
+	background: white;
+	box-sizing: border-box;
+}
+
+.admin-main-page .admin-notice-admin .search-box input[type="search"] {
+	flex: 1;
+	height: 42px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	padding: 0 14px;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.admin-main-page .admin-notice-admin .search-box input[type="submit"] {
+	width: 80px;
+	height: 42px;
+	border: none;
+	border-radius: 8px;
+	background: #111827;
+	color: white;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.admin-main-page .admin-notice-admin .search-box select {
+	width: 110px;
+	height: 42px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	padding: 0 10px;
+	font-size: 14px;
+	background: white;
+	box-sizing: border-box;
+}
+
+.admin-main-page .admin-notice-admin .search-box input[type="search"] {
+	width: 280px;
+	height: 42px;
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	padding: 0 14px;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.admin-main-page .admin-notice-admin .search-box input[type="submit"] {
+	width: 80px;
+	height: 42px;
+	border: none;
+	border-radius: 8px;
+	background: #111827;
+	color: white;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.admin-main-page .admin-notice-admin .search-box input[type="submit"]:hover {
+	background: #000;
+}
+
+/* 테이블 카드 */
+.admin-main-page .admin-notice-admin .notice-table {
+	width: 100%;
+	border-collapse: collapse;
+	border-top: none;
+	background: #fff;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.admin-main-page .admin-notice-admin .notice-table th {
+	background: #f8fafc;
+	color: #111827;
+	font-size: 14px;
+	font-weight: 700;
+	padding: 16px 10px;
+	border-bottom: 1px solid #dbe3ef;
+	text-align: center;
+}
+
+.admin-main-page .admin-notice-admin .notice-table td {
+	text-align: center;
+	padding: 16px 10px;
+	border-bottom: 1px solid #edf0f5;
+	color: #222;
+	font-size: 14px;
+	background: #fff;
+}
+
+.admin-main-page .admin-notice-admin .notice-table tr:hover td {
+	background: #f9fbff;
+}
+
+.admin-main-page .admin-notice-admin .notice-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+/* 관리자 화면 제목 칸은 기존 translateX 제거 */
+.admin-main-page .admin-notice-admin .notice-table .title {
+	text-align: left;
+	padding-left: 24px;
+}
+
+.admin-main-page .admin-notice-admin .notice-table .title a {
+	color: #111827;
+	text-decoration: none;
+	font-weight: 600;
+	display: inline-block;
+	transform: none;
+}
+
+.admin-main-page .admin-notice-admin .notice-table .title a:hover {
+	color: #2563eb;
+	text-decoration: underline;
+}
+
+/* 관리자 화면 버튼도 일반 버튼과 동일하게 통일 */
+.admin-main-page .admin-notice-admin .small-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 48px;
+	height: 31px;
+	padding: 0 10px;
+	border: none;
+	border-radius: 8px;
+	font-size: 12px;
+	font-weight: 700;
+	font-family: inherit;
+	cursor: pointer;
+	box-sizing: border-box;
+	white-space: nowrap;
+	text-decoration: none;
+	margin: 0 3px;
+}
+
+.admin-main-page .admin-notice-admin .small-btn.edit {
+	background: #eef2ff;
+	color: #3b5bdb;
+}
+
+.admin-main-page .admin-notice-admin .small-btn.edit:hover {
+	background: #dde5ff;
+}
+
+.admin-main-page .admin-notice-admin .small-btn.delete {
+	background: #fdecec;
+	color: #d14343;
+}
+
+.admin-main-page .admin-notice-admin .small-btn.delete:hover {
+	background: #f9d7d7;
+}
+
+.admin-main-page .admin-notice-admin .empty {
+	padding: 40px 0 !important;
+	color: #888;
+	text-align: center;
+}
+
+/* =========================
+   관리자 사이드바용 공지사항 상세/작성/수정
+   목록 페이지와 같은 폭으로 맞춤
+========================= */
+
+/* 상세/수정/작성 오른쪽 영역을 목록 페이지와 같은 시작점/폭으로 */
+.admin-main-page .admin-content.admin-notice-detail-admin,
+.admin-main-page .admin-content.admin-notice-form-admin {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	max-width: none;
+	margin: 0;
+	padding: 0 !important;
+	background: transparent !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+}
+
+/* 상세/수정/작성 제목 위치 */
+.admin-main-page .admin-notice-detail-admin .detail-top,
+.admin-main-page .admin-notice-form-admin .detail-top {
+	margin: 0 0 24px;
+	padding: 0;
+}
+
+.admin-main-page .admin-notice-detail-admin .detail-top h2,
+.admin-main-page .admin-notice-form-admin .detail-top h2 {
+	margin: 0;
+	font-size: 26px;
+	color: #111827;
+	font-weight: 700;
+}
+
+/* 상세 카드: 목록 테이블 박스와 같은 오른쪽 폭 사용 */
+.admin-main-page .admin-notice-detail-admin .detail-card {
+	width: 100%;
+	max-width: none;
+	background: #fff;
+	border-radius: 14px;
+	padding: 32px 36px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+	box-sizing: border-box;
+}
+
+/* 수정/작성 폼: 목록 테이블 박스와 같은 오른쪽 폭 사용 */
+.admin-main-page .admin-notice-form-admin .notice-form {
+	width: 100%;
+	max-width: none;
+	background: #fff;
+	border-radius: 14px;
+	padding: 32px 36px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+	box-sizing: border-box;
+}
+
+/* 상세 내용 영역 */
+.admin-main-page .admin-notice-detail-admin .detail-content {
+	min-height: 260px;
+	padding: 25px 5px;
+	font-size: 16px;
+	line-height: 1.8;
+	color: #222;
+	white-space: pre-line;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+/* 수정/작성 입력칸 */
+.admin-main-page .admin-notice-form-admin .form-row input[type="text"] {
+	width: 100%;
+	height: 46px;
+}
+
+.admin-main-page .admin-notice-form-admin .form-row textarea {
+	width: 100%;
+	height: 320px;
+}
+
+/* 버튼 위치 */
+.admin-main-page .admin-notice-detail-admin .detail-btn-box,
+.admin-main-page .admin-notice-form-admin .form-btn-box {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 8px;
+	margin-top: 25px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   공지사항 버튼 최종 통일
+   맨 아래에 추가
+========================= */
+
+/* 공지 작성 버튼 - 다른 관리자 페이지 버튼 느낌으로 정리 */
+.write-btn,
+.admin-main-page .admin-notice-admin .write-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-width: 86px !important;
+	height: 38px !important;
+	padding: 0 16px !important;
+	border: none !important;
+	border-radius: 8px !important;
+	background: #2563eb !important;
+	color: #fff !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	font-family: inherit !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	box-shadow: none !important;
+}
+
+.write-btn:hover,
+.admin-main-page .admin-notice-admin .write-btn:hover {
+	background: #1d4ed8 !important;
+}
+
+/* 목록/상세 화면의 수정/삭제/목록 버튼 */
+.small-btn,
+.admin-main-page .small-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-width: 52px !important;
+	height: 32px !important;
+	padding: 0 12px !important;
+	border: none !important;
+	border-radius: 8px !important;
+	font-size: 12px !important;
+	font-weight: 700 !important;
+	font-family: inherit !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	text-decoration: none !important;
+	margin: 0 3px !important;
+	box-shadow: none !important;
+}
+
+/* 수정 */
+.small-btn.edit,
+.admin-main-page .small-btn.edit {
+	background: #eef2ff !important;
+	color: #3b5bdb !important;
+}
+
+.small-btn.edit:hover,
+.admin-main-page .small-btn.edit:hover {
+	background: #dde5ff !important;
+}
+
+/* 삭제 */
+.small-btn.delete,
+.admin-main-page .small-btn.delete {
+	background: #fdecec !important;
+	color: #d14343 !important;
+}
+
+.small-btn.delete:hover,
+.admin-main-page .small-btn.delete:hover {
+	background: #f9d7d7 !important;
+}
+
+/* 목록 */
+.small-btn.list,
+.admin-main-page .small-btn.list {
+	background: #f1f5f9 !important;
+	color: #475569 !important;
+}
+
+.small-btn.list:hover,
+.admin-main-page .small-btn.list:hover {
+	background: #e2e8f0 !important;
+}
+
+/* 수정/작성 페이지 하단 버튼 */
+.form-btn,
+.admin-main-page .form-btn,
+.admin-main-page .admin-notice-form-admin .form-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-width: 72px !important;
+	height: 36px !important;
+	padding: 0 14px !important;
+	border: none !important;
+	border-radius: 8px !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	font-family: inherit !important;
+	cursor: pointer !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	text-decoration: none !important;
+	box-shadow: none !important;
+}
+
+/* 등록 / 수정 완료 */
+.form-btn.submit,
+.admin-main-page .form-btn.submit,
+.admin-main-page .admin-notice-form-admin .form-btn.submit {
+	background: #2563eb !important;
+	color: #fff !important;
+}
+
+.form-btn.submit:hover,
+.admin-main-page .form-btn.submit:hover,
+.admin-main-page .admin-notice-form-admin .form-btn.submit:hover {
+	background: #1d4ed8 !important;
+}
+
+/* 상세 / 초기화 */
+.form-btn.cancel,
+.admin-main-page .form-btn.cancel,
+.admin-main-page .admin-notice-form-admin .form-btn.cancel {
+	background: #eef2ff !important;
+	color: #3b5bdb !important;
+}
+
+.form-btn.cancel:hover,
+.admin-main-page .form-btn.cancel:hover,
+.admin-main-page .admin-notice-form-admin .form-btn.cancel:hover {
+	background: #dde5ff !important;
+}
+
+/* 목록 */
+.form-btn.list,
+.admin-main-page .form-btn.list,
+.admin-main-page .admin-notice-form-admin .form-btn.list {
+	background: #f1f5f9 !important;
+	color: #475569 !important;
+}
+
+.form-btn.list:hover,
+.admin-main-page .form-btn.list:hover,
+.admin-main-page .admin-notice-form-admin .form-btn.list:hover {
+	background: #e2e8f0 !important;
+}
+
+/* 버튼 묶음 정렬 */
+.detail-btn-box,
+.form-btn-box,
+.admin-main-page .admin-notice-detail-admin .detail-btn-box,
+.admin-main-page .admin-notice-form-admin .form-btn-box {
+	display: flex !important;
+	justify-content: flex-end !important;
+	align-items: center !important;
+	gap: 8px !important;
+	margin-top: 25px !important;
+}
+
+
+
+
+
+
+
+
+
+/* =========================
+   관리자 공지사항 상세 페이지
+   수정 페이지 크기/버튼 크기와 맞춤
+========================= */
+
+/* 상세 카드 높이를 수정 페이지 폼과 비슷하게 */
+.admin-main-page .admin-notice-detail-admin .detail-card {
+	min-height: 588px !important;
+	padding: 32px 36px !important;
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+/* 제목 영역은 수정 페이지 입력폼 상단 느낌과 맞게 */
+.admin-main-page .admin-notice-detail-admin .detail-title-box {
+	padding-bottom: 18px !important;
+	margin-bottom: 18px !important;
+}
+
+/* 작성일 박스 */
+.admin-main-page .admin-notice-detail-admin .detail-info {
+	margin-bottom: 20px !important;
+}
+
+/* 상세 내용 영역이 남는 공간을 채우게 */
+.admin-main-page .admin-notice-detail-admin .detail-content {
+	flex: 1 !important;
+	min-height: 250px !important;
+	padding: 25px 5px !important;
+	font-size: 16px !important;
+	line-height: 1.8 !important;
+	border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* 상세 페이지 버튼 위치 */
+.admin-main-page .admin-notice-detail-admin .detail-btn-box {
+	display: flex !important;
+	justify-content: flex-end !important;
+	align-items: center !important;
+	gap: 3px !important;
+	margin-top: 25px !important;
+}
+
+/* 상세 페이지 버튼 크기를 수정 페이지 버튼과 동일하게 */
+.admin-main-page .admin-notice-detail-admin .small-btn {
+	min-width: 72px !important;
+	height: 36px !important;
+	padding: 0 15px !important;
+	border-radius: 8px !important;
+	font-size: 13px !important;
+	font-weight: 700 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+}
+
+/* 상세 페이지 버튼 색상: 수정 페이지 버튼 느낌과 맞춤 */
+.admin-main-page .admin-notice-detail-admin .small-btn.edit {
+	background: #eef2ff !important;
+	color: #3b5bdb !important;
+}
+
+.admin-main-page .admin-notice-detail-admin .small-btn.edit:hover {
+	background: #dde5ff !important;
+}
+
+.admin-main-page .admin-notice-detail-admin .small-btn.delete {
+	background: #fdecec !important;
+	color: #d14343 !important;
+}
+
+.admin-main-page .admin-notice-detail-admin .small-btn.delete:hover {
+	background: #f9d7d7 !important;
+}
+
+.admin-main-page .admin-notice-detail-admin .small-btn.list {
+	background: #f1f5f9 !important;
+	color: #475569 !important;
+}
+
+.admin-main-page .admin-notice-detail-admin .small-btn.list:hover {
+	background: #e2e8f0 !important;
 }

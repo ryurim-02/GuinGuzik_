@@ -28,9 +28,9 @@ public class NoticeUpdateAction implements Action {
 
 		NoticeDAO dao = NoticeDAO.getInstance();
 
-		// 공지 수정
 		dao.updateNotice(notice);
 
+		// 사이드바 없는 일반 공지 상세로 이동
 		return "redirect:/admin/noticeDetail.do?nt_no="
 				+ notice.getNt_no();
 	}

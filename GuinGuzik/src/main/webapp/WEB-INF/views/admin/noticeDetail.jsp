@@ -1,69 +1,72 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>공지 상세</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/adminNotice.css">
+
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/header.css">
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/footer.css">
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/adminNotice.css">
 </head>
+
 <body>
+	<div class="page-wrapper">
 
-<div class="page-wrapper">
+		<jsp:include page="/WEB-INF/views/common/header.jsp" />
 
-	<jsp:include page="/WEB-INF/views/common/header.jsp"/>
+		<main class="admin-notice-page">
+			<section class="notice-detail-container">
 
-	<main class="admin-notice-page">
-		<section class="notice-detail-container">
-
-			<div class="detail-top">
-				<h2>공지사항 상세</h2>
-				<!-- <p>등록된 공지사항 내용을 확인할 수 있습니다.</p> -->
-			</div>
-
-			<div class="detail-card">
-				<div class="detail-title-box">
-					<h3>${notice.nt_title}</h3>
-					<span>번호 ${notice.nt_no}</span>
+				<div class="detail-top">
+					<h2>공지사항 상세</h2>
 				</div>
 
-				<div class="detail-info">
-					<span>작성일</span>
-					<strong>${notice.nt_created_at}</strong>
+				<div class="detail-card">
+					<div class="detail-title-box">
+						<h3>${notice.nt_title}</h3>
+						<span>번호 ${notice.nt_no}</span>
+					</div>
+
+					<div class="detail-info">
+						<span>작성일</span>
+						<strong>${notice.nt_created_at}</strong>
+					</div>
+
+					<div class="detail-content">
+						${notice.nt_content}
+					</div>
+
+					<div class="detail-btn-box">
+						<input type="button" value="수정" class="small-btn edit"
+							onclick="location.href='${pageContext.request.contextPath}/admin/noticeUpdateForm.do?nt_no=${notice.nt_no}'">
+
+						<input type="button" value="삭제" class="small-btn delete"
+							onclick="deleteNotice(${notice.nt_no})">
+
+						<input type="button" value="목록" class="small-btn list"
+							onclick="location.href='${pageContext.request.contextPath}/admin/noticeManage.do'">
+					</div>
 				</div>
 
-				<div class="detail-content">
-					${notice.nt_content}
-				</div>
+			</section>
+		</main>
 
-				<div class="detail-btn-box">
-					<input type="button" value="수정" class="small-btn edit"
-						onclick="location.href='noticeUpdateForm.do?nt_no=${notice.nt_no}'">
+		<jsp:include page="/WEB-INF/views/common/footer.jsp" />
 
-					<input type="button" value="삭제" class="small-btn delete"
-						onclick="deleteNotice(${notice.nt_no})">
+	</div>
 
-					<input type="button" value="목록" class="small-btn list"
-						onclick="location.href='noticeManage.do'">
-				</div>
-			</div>
-
-		</section>
-	</main>
-
-	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
-
-</div>
-
-<script>
-function deleteNotice(nt_no) {
-	if (confirm('정말 이 공지사항을 삭제하시겠습니까?')) {
-		location.href = 'noticeDelete.do?nt_no=' + nt_no;
+	<script>
+	function deleteNotice(nt_no) {
+		if (confirm('정말 이 공지사항을 삭제하시겠습니까?')) {
+			location.href = '${pageContext.request.contextPath}/admin/noticeDelete.do?nt_no=' + nt_no;
+		}
 	}
-}
-</script>
+	</script>
 
 </body>
 </html>

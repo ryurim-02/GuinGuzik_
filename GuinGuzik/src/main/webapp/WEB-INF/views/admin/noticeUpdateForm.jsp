@@ -1,57 +1,63 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>공지 수정</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/header.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/footer.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/adminNotice.css">
+
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/header.css">
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/footer.css">
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/adminNotice.css">
 </head>
+
 <body>
+	<div class="page-wrapper">
 
-<div class="page-wrapper">
+		<jsp:include page="/WEB-INF/views/common/header.jsp" />
 
-	<jsp:include page="/WEB-INF/views/common/header.jsp"/>
+		<main class="admin-notice-page">
+			<section class="notice-form-container">
 
-	<main class="admin-notice-page">
-		<section class="notice-form-container">
-
-			<div class="detail-top">
-				<h2>공지사항 수정</h2>
-				<!-- <p>공지사항 제목과 내용을 수정할 수 있습니다.</p> -->
-			</div>
-
-			<form action="noticeUpdate.do" method="post" class="notice-form">
-				<input type="hidden" name="nt_no" value="${notice.nt_no}">
-
-				<div class="form-row">
-					<label for="nt_title">제목</label>
-					<input type="text" id="nt_title" name="nt_title"
-						value="${notice.nt_title}" required>
+				<div class="detail-top">
+					<h2>공지사항 수정</h2>
 				</div>
 
-				<div class="form-row">
-					<label for="nt_content">내용</label>
-					<textarea id="nt_content" name="nt_content" required>${notice.nt_content}</textarea>
-				</div>
+				<form action="${pageContext.request.contextPath}/admin/noticeUpdate.do"
+					method="post" class="notice-form">
 
-				<div class="form-btn-box">
-					<input type="submit" value="수정 완료" class="form-btn submit">
-					<input type="button" value="상세" class="form-btn cancel"
-						onclick="location.href='noticeDetail.do?nt_no=${notice.nt_no}'">
-					<input type="button" value="목록" class="form-btn list"
-						onclick="location.href='noticeManage.do'">
-				</div>
-			</form>
+					<input type="hidden" name="nt_no" value="${notice.nt_no}">
 
-		</section>
-	</main>
+					<div class="form-row">
+						<label for="nt_title">제목</label>
+						<input type="text" id="nt_title" name="nt_title"
+							value="${notice.nt_title}" required>
+					</div>
 
-	<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
+					<div class="form-row">
+						<label for="nt_content">내용</label>
+						<textarea id="nt_content" name="nt_content" required>${notice.nt_content}</textarea>
+					</div>
 
-</div>
+					<div class="form-btn-box">
+						<input type="submit" value="수정 완료" class="form-btn submit">
 
+						<input type="button" value="상세" class="form-btn cancel"
+							onclick="location.href='${pageContext.request.contextPath}/admin/noticeDetail.do?nt_no=${notice.nt_no}'">
+
+						<input type="button" value="목록" class="form-btn list"
+							onclick="location.href='${pageContext.request.contextPath}/admin/noticeManage.do'">
+					</div>
+				</form>
+
+			</section>
+		</main>
+
+		<jsp:include page="/WEB-INF/views/common/footer.jsp" />
+
+	</div>
 </body>
 </html>
