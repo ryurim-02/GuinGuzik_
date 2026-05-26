@@ -6,6 +6,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
 import kr.job.action.JobDAO;
+import kr.job.action.JobReportVO;
+import kr.notification.action.NotificationDAO;
+import kr.notification.action.NotificationVO;
+import kr.notification.action.NotificationSocket;
 
 public class AdminJobReportStatusAction implements Action {
 
@@ -43,7 +47,34 @@ public class AdminJobReportStatusAction implements Action {
 		}
 
 		JobDAO dao = JobDAO.getJobInstance();
+
+		// 상태 변경 전 신고 원본 조회
+		JobReportVO report = dao.getJobReport(report_num);
+
 		dao.updateJobReportStatus(report_num, report_status);
+
+		// 신고자에게 처리 결과 알림
+		if(report != null && !"대기".equals(report_status)) {
+			NotificationVO noti = new NotificationVO();
+
+			int receiver_num = (int)report.getUser_num();
+
+			noti.setReceiver_num(receiver_num);
+			noti.setReceiver_type("USER");
+			noti.setSender_num(0);
+			noti.setNoti_type("REPORT_RESULT");
+			noti.setNoti_title("신고 처리 결과가 등록되었습니다.");
+			noti.setNoti_content("'" + report.getPost_title() + "' 공고 신고가 [" + report_status + "] 상태로 변경되었습니다.");
+			noti.setTarget_type("JOB_REPORT");
+			noti.setTarget_num((int)report_num);
+			noti.setTarget_url("/job/jobDetail.do?post_num=" + post_num);
+			noti.setImportance("HIGH");
+
+			NotificationDAO notiDAO = NotificationDAO.getInstance();
+			notiDAO.insertNotification(noti);
+
+			NotificationSocket.sendNotification(receiver_num);
+		}
 
 		return "redirect:/admin/adminJobReport.do?post_num=" + post_num
 				+ "&pageNum=" + pageNum

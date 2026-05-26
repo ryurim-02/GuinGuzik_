@@ -77,6 +77,9 @@
         </a>
 
         <div class="notification-wrap">
+        	<c:if test="${!empty user_num}">
+				<input type="hidden" id="sessionUserNum" value="${user_num}">
+			</c:if>
 
 		  <button type="button" class="notification-btn" id="notificationBtn"
 		          aria-label="알림">
@@ -104,6 +107,9 @@
         </a>
 
         <div class="notification-wrap">
+	        <c:if test="${!empty user_num}">
+				<input type="hidden" id="sessionUserNum" value="${user_num}">
+			</c:if>
 
 		  <button type="button" class="notification-btn" id="notificationBtn"
 		          aria-label="알림">

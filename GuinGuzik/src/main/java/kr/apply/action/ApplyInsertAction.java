@@ -9,6 +9,9 @@ import kr.controller.Action;
 import kr.job.action.JobDAO;
 import kr.job.action.JobVO;
 import kr.resume.dao.ResumeDAO;
+import kr.notification.action.NotificationDAO;
+import kr.notification.action.NotificationVO;
+import kr.notification.action.NotificationSocket;
 
 public class ApplyInsertAction implements Action{
 
@@ -77,6 +80,25 @@ public class ApplyInsertAction implements Action{
 		applyVO.setResume_num(resume_num);
 
 		applyDAO.insertApply(applyVO);
+
+		// 공고 지원 알림 생성 - 기업에게 전송
+		NotificationVO noti = new NotificationVO();
+
+		noti.setReceiver_num((int)jobVO.getCompany_num());  // 알림 받는 사람: 기업
+		noti.setReceiver_type("COMPANY");
+		noti.setSender_num(user_num.intValue());            // 알림 보낸 사람: 구직자
+		noti.setNoti_type("JOB_APPLY");
+		noti.setNoti_title("새로운 지원자가 있습니다.");
+		noti.setNoti_content("'" + jobVO.getPost_title() + "' 공고에 새로운 지원자가 지원했습니다.");
+		noti.setTarget_type("JOB_APPLY");
+		noti.setTarget_num((int)post_num);
+		noti.setTarget_url("/company/applicantList.do");
+		noti.setImportance("HIGH");
+
+		NotificationDAO notiDAO = NotificationDAO.getInstance();
+		notiDAO.insertNotification(noti);
+		NotificationSocket.sendNotification((int) jobVO.getCompany_num());
+
 		request.setAttribute("notice_msg", "지원 접수 완료");
 		request.setAttribute("notice_url", request.getContextPath()+"/company/jobList.do");
 		return "common/alert_view.jsp";

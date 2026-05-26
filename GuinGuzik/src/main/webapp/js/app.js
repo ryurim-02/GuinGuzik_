@@ -8,6 +8,8 @@ const USERS = {
 let chatSocket = null;
 let currentRoomNum = null;
 let noticeSocket = null;
+let notificationSocket = null;
+let lastNotificationSource = "notice";
 
 function closeChatSocket() {
   if (chatSocket) {
@@ -38,6 +40,68 @@ function updateNotificationBadge(count) {
       }
     }
   });
+}
+/* 알림 소켓 */
+function connectNotificationSocket() {
+
+	if (notificationSocket &&
+		notificationSocket.readyState === WebSocket.OPEN) {
+		return;
+	}
+
+	const userNumInput = document.getElementById("sessionUserNum");
+
+	if (!userNumInput) return;
+
+	const user_num = userNumInput.value;
+
+	if (!user_num) return;
+
+	const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+
+	notificationSocket = new WebSocket(
+		protocol + "//" + location.host +
+		contextPath +
+		"/notificationSocket?user_num=" + user_num
+	);
+
+	notificationSocket.onopen = function() {
+		console.log("[알림소켓 연결 성공]");
+	};
+
+	notificationSocket.onmessage = function(event) {
+
+		const data = JSON.parse(event.data);
+
+		if (data.type === "NOTIFICATION_REFRESH") {
+			
+			lastNotificationSource = "notice";
+
+			console.log("[실시간 알림 수신]");
+
+			updateNotificationBadge();
+
+			const modal = document.getElementById("notificationModal");
+
+			if (modal) {
+				loadNotificationList(modal);
+			}
+
+			const notificationBtn = document.getElementById("notificationBtn");
+
+			if (notificationBtn) {
+				notificationBtn.classList.remove("has-new-alert");
+
+				void notificationBtn.offsetWidth;
+
+				notificationBtn.classList.add("has-new-alert");
+			}
+		}
+	};
+
+	notificationSocket.onclose = function() {
+		console.log("[알림소켓 종료]");
+	};
 }
 
 /* 안읽은 전체 채팅 수 조회 */
@@ -88,6 +152,7 @@ function connectNoticeSocket(modal) {
     const data = JSON.parse(event.data);
 
     if (data.type === "roomUpdate") {
+		lastNotificationSource = "chat";	
       loadTotalNotificationCount();
 
       const chatContent = modal.querySelector("#chatContent");
@@ -225,6 +290,40 @@ document.addEventListener("DOMContentLoaded", function () {
       const modal = wrap.querySelector(".notification-modal");
 
       modal.classList.toggle("active");
+	  
+	  const tabs = modal.querySelectorAll(".notification-tab");
+	  const noticeContent = modal.querySelector("#noticeContent");
+	  const chatContent = modal.querySelector("#chatContent");
+
+	  tabs.forEach(function(tab) {
+	  	tab.classList.remove("active");
+
+	  	if (tab.dataset.tab === lastNotificationSource) {
+	  		tab.classList.add("active");
+	  	}
+	  });
+
+	  if (lastNotificationSource === "notice") {
+	  	noticeContent.classList.add("active");
+	  	chatContent.classList.remove("active");
+
+	  	loadNotificationList(modal);
+	  	updateNotificationBadge();
+	  }
+
+	  if (lastNotificationSource === "chat") {
+	  	chatContent.classList.add("active");
+	  	noticeContent.classList.remove("active");
+
+	  	const chatListWrap = modal.querySelector("#chatListWrap");
+	  	const chatDetailWrap = modal.querySelector("#chatDetailWrap");
+
+	  	chatListWrap.style.display = "block";
+	  	chatDetailWrap.style.display = "none";
+
+	  	loadChatRoomList(modal);
+	  	loadTotalNotificationCount();
+	  }
 
       const chatDetailWrap = modal.querySelector("#chatDetailWrap");
       const chatListWrap = modal.querySelector("#chatListWrap");
@@ -235,6 +334,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       connectNoticeSocket(modal);
+	  connectNotificationSocket();
       loadTotalNotificationCount();
 	  loadNotificationList(modal);
 
@@ -756,6 +856,18 @@ function loadNotificationList(modal) {
 					case "REPORT_RESULT":
 						icon = "🚨";
 						break;
+					
+					case "COMPANY_REJECTED":
+						icon = "❌";
+						break;
+
+					case "COMPANY_UPDATE_APPROVED":
+						icon = "✅";
+						break;
+
+					case "COMPANY_UPDATE_REJECTED":
+						icon = "❌";
+						break;
 				}
 
 				html += `
@@ -816,16 +928,5 @@ function loadNotificationList(modal) {
 
 window.addEventListener("load", function() {
 	updateNotificationBadge();
-	setInterval(updateNotificationBadge, 5000);
-});
-
-window.addEventListener("load", function() {
-	updateNotificationBadge();
-	setInterval(updateNotificationBadge, 5000);
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-  updateNotificationBadge();
-
-  setInterval(updateNotificationBadge, 5000);
+	connectNotificationSocket();
 });

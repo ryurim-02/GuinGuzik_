@@ -4,6 +4,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
+import kr.notification.action.NotificationDAO;
+import kr.notification.action.NotificationVO;
+import kr.notification.action.NotificationSocket;
 
 public class JobReportAction implements Action {
 
@@ -42,6 +45,24 @@ public class JobReportAction implements Action {
 		report.setReport_content(report_content);
 
 		dao.insertJobReport(report);
+		
+		NotificationVO noti = new NotificationVO();
+
+		noti.setReceiver_num(user_num.intValue());
+		noti.setReceiver_type("USER");
+		noti.setSender_num(0);
+		noti.setNoti_type("REPORT_RECEIVED");
+		noti.setNoti_title("신고가 접수되었습니다.");
+		noti.setNoti_content("공고 신고가 정상적으로 접수되었습니다.");
+		noti.setTarget_type("JOB_REPORT");
+		noti.setTarget_num((int)post_num);
+		noti.setTarget_url("/job/jobDetail.do?post_num=" + post_num);
+		noti.setImportance("HIGH");
+
+		NotificationDAO notiDAO = NotificationDAO.getInstance();
+		notiDAO.insertNotification(noti);
+
+		NotificationSocket.sendNotification(user_num.intValue());
 
 		request.setAttribute("notice_msg", "신고가 접수되었습니다.");
 		request.setAttribute("notice_url", request.getContextPath() + "/job/jobDetail.do?post_num=" + post_num);

@@ -220,6 +220,7 @@ public class JobDAO {
 			while(rs.next()) {
 				JobVO job = new JobVO();
 				job.setPost_num(rs.getLong("post_num"));
+				job.setCompany_num(rs.getLong("company_num"));
 				job.setPost_status(rs.getString("post_status"));
 				job.setPost_title(rs.getString("post_title"));
 				job.setPost_salary(rs.getLong("post_salary"));
@@ -651,7 +652,7 @@ public class JobDAO {
 	}
 
 	//공고 상세조회
-	public JobVO jobdetail (long post_num) throws Exception{
+	public JobVO jobdetail(long post_num) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
@@ -660,27 +661,43 @@ public class JobDAO {
 
 		try {
 			conn = DBUtil.getConnection();
+
 			sql = """
-					SELECT jp.*, company_name, biz_reg_no, ceo_name,
-					rep_name, emp_count, founded_date, net_profit,
-					sales_profit, company_zipcode, company_addr1, company_desc,
-					jc.job_name, jc.job_details_name, rc.region_name, rc.region_details_name 
+					SELECT jp.*,
+					       jp.company_num AS post_company_num,
+					       cp.company_name,
+					       cp.biz_reg_no,
+					       cp.ceo_name,
+					       cp.rep_name,
+					       cp.emp_count,
+					       cp.founded_date,
+					       cp.net_profit,
+					       cp.sales_profit,
+					       cp.company_zipcode,
+					       cp.company_addr1,
+					       cp.company_desc,
+					       jc.job_name,
+					       jc.job_details_name,
+					       rc.region_name,
+					       rc.region_details_name
 					FROM job_post jp
 					JOIN company_profile cp
-					ON jp.company_num = cp.company_num
-					JOIN job_category jc 
-					ON jp.job_num = jc.job_num
+					  ON jp.company_num = cp.company_num
+					JOIN job_category jc
+					  ON jp.job_num = jc.job_num
 					JOIN region_category rc
-					ON jp.region_num = rc.region_num
-					WHERE post_num = ?
+					  ON jp.region_num = rc.region_num
+					WHERE jp.post_num = ?
 					""";
+
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, post_num);
 
 			rs = pstmt.executeQuery();
 
-			if(rs.next()) {
+			if (rs.next()) {
 				job = new JobVO();
+
 				job.setPost_title(rs.getString("post_title"));
 				job.setPost_salary(rs.getLong("post_salary"));
 				job.setJob_name(rs.getString("job_name"));
@@ -700,18 +717,21 @@ public class JobDAO {
 				job.setCompany_addr1(rs.getString("company_addr1"));
 				job.setCompany_desc(rs.getString("company_desc"));
 				job.setCompany_name(rs.getString("company_name"));
+
+				// 중요: 알림 받을 기업 번호
+				job.setCompany_num(rs.getLong("post_company_num"));
+
 				job.setPost_num(rs.getLong("post_num"));
 				job.setContract(rs.getString("contract"));
 				job.setFounded_Date(rs.getDate("founded_date"));
 				job.setPost_status(rs.getString("post_status"));
-
 			}
-		}catch(Exception e) {
+
+		} catch (Exception e) {
 			throw new Exception(e);
-		}finally {
+		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
-
 
 		return job;
 	}
@@ -1780,5 +1800,59 @@ public class JobDAO {
         } finally {
             DBUtil.executeClose(null, pstmt, conn);
         }
+    }
+    
+ // 신고 번호로 신고 상세 조회
+    public JobReportVO getJobReport(long report_num) throws Exception {
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
+    	JobReportVO report = null;
+    	String sql = null;
+
+    	try {
+    		conn = DBUtil.getConnection();
+
+    		sql = """
+    			SELECT
+    				r.report_num,
+    				r.post_num,
+    				r.user_num,
+    				r.report_reason,
+    				r.report_content,
+    				r.report_status,
+    				r.report_date,
+    				r.process_date,
+    				j.post_title
+    			FROM job_post_report r
+    			JOIN job_post j
+    			ON r.post_num = j.post_num
+    			WHERE r.report_num = ?
+    			""";
+
+    		pstmt = conn.prepareStatement(sql);
+    		pstmt.setLong(1, report_num);
+
+    		rs = pstmt.executeQuery();
+
+    		if(rs.next()) {
+    			report = new JobReportVO();
+
+    			report.setReport_num(rs.getLong("report_num"));
+    			report.setPost_num(rs.getLong("post_num"));
+    			report.setUser_num(rs.getLong("user_num"));
+    			report.setReport_reason(rs.getString("report_reason"));
+    			report.setReport_content(rs.getString("report_content"));
+    			report.setReport_status(rs.getString("report_status"));
+    			report.setReport_date(rs.getDate("report_date"));
+    			report.setProcess_date(rs.getDate("process_date"));
+    			report.setPost_title(rs.getString("post_title"));
+    		}
+
+    	} finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+
+    	return report;
     }
 }

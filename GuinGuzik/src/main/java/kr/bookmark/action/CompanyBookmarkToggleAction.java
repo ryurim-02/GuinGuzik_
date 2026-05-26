@@ -7,6 +7,7 @@ import kr.controller.Action;
 import kr.util.StringUtil;
 import kr.notification.action.NotificationDAO;
 import kr.notification.action.NotificationVO;
+import kr.notification.action.NotificationSocket;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -52,6 +53,7 @@ public class CompanyBookmarkToggleAction implements Action {
 
         	NotificationDAO notiDao = NotificationDAO.getInstance();
         	notiDao.insertNotification(noti);
+        	NotificationSocket.sendNotification((int) user_num);
         }
 
         // bookmarked: true=추가됨, false=삭제됨
