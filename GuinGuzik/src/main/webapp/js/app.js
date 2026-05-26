@@ -236,6 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       connectNoticeSocket(modal);
       loadTotalNotificationCount();
+	  loadNotificationList(modal);
 
       if (
         chatDetailWrap &&
@@ -284,10 +285,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const selectedTab = tab.dataset.tab;
 
-        if (selectedTab === "notice") {
-          noticeContent.classList.add("active");
-          chatContent.classList.remove("active");
-        }
+		if (selectedTab === "notice") {
+			noticeContent.classList.add("active");
+			chatContent.classList.remove("active");
+
+			loadNotificationList(modal);
+			updateNotificationBadge();
+		}
 
         if (selectedTab === "chat") {
           chatContent.classList.add("active");
@@ -670,19 +674,18 @@ function readChatMessages(roomNum) {
 let previousNotificationCount = 0;
 
 function updateNotificationBadge() {
-	fetch(contextPath + "/chat/unreadTotalCount.do")
+	fetch(contextPath + "/notification/count.do")
 		.then(response => response.json())
 		.then(data => {
 			const badge = document.getElementById("notificationBadge");
 			if (!badge) return;
 
-			const count = Number(data.total_count);
+			const count = Number(data.count);
 
 			if (data.result === "success" && count > 0) {
 				badge.textContent = count;
 				badge.style.display = "flex";
 
-				// 숫자가 증가했을 때만 종 흔들기
 				if (count > previousNotificationCount) {
 					const notificationBtn = document.getElementById("notificationBtn");
 
@@ -702,6 +705,112 @@ function updateNotificationBadge() {
 		})
 		.catch(error => {
 			console.log("알림 뱃지 조회 오류:", error);
+		});
+}
+
+function loadNotificationList(modal) {
+	const noticeContent = modal.querySelector("#noticeContent");
+	if (!noticeContent) return;
+
+	fetch(contextPath + "/notification/list.do")
+		.then(response => response.json())
+		.then(data => {
+			if (data.result === "logout") {
+				noticeContent.innerHTML = `
+					<div class="notice-empty">로그인 후 이용 가능합니다.</div>
+				`;
+				return;
+			}
+
+			if (data.result !== "success" || !data.list || data.list.length === 0) {
+				noticeContent.innerHTML = `
+					<div class="notice-empty">아직 도착한 알림이 없습니다.</div>
+				`;
+				return;
+			}
+
+			let html = "";
+
+			data.list.forEach(function(noti) {
+				const unreadClass = noti.is_read === "N" ? " unread" : "";
+				
+				let icon = "🔔";
+
+				switch(noti.noti_type) {
+					case "PROFILE_BOOKMARK":
+						icon = "⭐";
+						break;
+
+					case "JOB_APPLY":
+						icon = "📄";
+						break;
+
+					case "COMPANY_APPROVED":
+						icon = "✅";
+						break;
+
+					case "INQUIRY_ANSWER":
+						icon = "💬";
+						break;
+
+					case "REPORT_RESULT":
+						icon = "🚨";
+						break;
+				}
+
+				html += `
+					<div class="notice-item${unreadClass}"
+						 data-noti-num="${noti.noti_num}"
+						 data-target-url="${noti.target_url || ''}">
+						 
+						<div class="notice-body">
+							<div class="notice-title">
+								<span class="notice-icon">${icon}</span>
+								${noti.noti_title}
+							</div>
+
+							<div class="notice-content-text">
+								${noti.noti_content || ''}
+							</div>
+						</div>
+
+						<div class="notice-date">${noti.created_at || ''}</div>
+					</div>
+				`;
+			});
+
+			noticeContent.innerHTML = html;
+			
+			noticeContent.querySelectorAll(".notice-item").forEach(function(item) {
+				item.addEventListener("click", function() {
+					const notiNum = this.dataset.notiNum;
+					const targetUrl = this.dataset.targetUrl;
+
+					fetch(contextPath + "/notification/read.do", {
+						method: "POST",
+						headers: {
+							"Content-Type": "application/x-www-form-urlencoded"
+						},
+						body: "noti_num=" + encodeURIComponent(notiNum)
+					})
+					.then(response => response.json())
+					.then(data => {
+						if (data.result === "success") {
+							updateNotificationBadge();
+
+							if (targetUrl && targetUrl !== "null") {
+								location.href = contextPath + targetUrl;
+							}
+						}
+					})
+					.catch(error => {
+						console.log("알림 읽음 처리 오류:", error);
+					});
+				});
+			});
+		})
+		.catch(error => {
+			console.log("알림 목록 조회 오류:", error);
 		});
 }
 

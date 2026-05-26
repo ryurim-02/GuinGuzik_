@@ -14,12 +14,14 @@ public class NotificationListAction implements Action {
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		HttpSession session = request.getSession();
-		Integer user_num = (Integer) session.getAttribute("user_num");
-		
-		if (user_num == null) {
+		Object userObj = session.getAttribute("user_num");
+
+		if (userObj == null) {
 			request.setAttribute("ajaxData", "{\"result\":\"logout\"}");
-			return "/WEB-INF/views/common/ajax_view.jsp";
+			return "/common/ajax_view.jsp";
 		}
+
+		int user_num = ((Number) userObj).intValue();
 		
 		NotificationDAO dao = NotificationDAO.getInstance();
 		List<NotificationVO> list = dao.getNotificationList(user_num);
@@ -34,6 +36,7 @@ public class NotificationListAction implements Action {
 			
 			sb.append("{");
 			sb.append("\"noti_num\":").append(noti.getNoti_num()).append(",");
+			sb.append("\"noti_type\":\"").append(noti.getNoti_type()).append("\",");
 			sb.append("\"noti_title\":\"").append(noti.getNoti_title()).append("\",");
 			sb.append("\"noti_content\":\"").append(noti.getNoti_content()).append("\",");
 			sb.append("\"target_url\":\"").append(noti.getTarget_url()).append("\",");
@@ -47,6 +50,6 @@ public class NotificationListAction implements Action {
 		
 		request.setAttribute("ajaxData", sb.toString());
 		
-		return "/WEB-INF/views/common/ajax_view.jsp";
+		return "/common/ajax_view.jsp";
 	}
 }

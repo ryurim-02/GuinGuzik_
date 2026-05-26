@@ -152,4 +152,29 @@ public class CompanyBookmarkDAO {
         }
         return list;
     }
+    
+    public String getCompanyName(long company_num) throws Exception {
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
+    	String companyName = "기업";
+
+    	String sql = "SELECT COMPANY_NAME FROM COMPANY_PROFILE WHERE COMPANY_NUM=?";
+
+    	try {
+    		conn = DBUtil.getConnection();
+    		pstmt = conn.prepareStatement(sql);
+    		pstmt.setLong(1, company_num);
+
+    		rs = pstmt.executeQuery();
+
+    		if (rs.next()) {
+    			companyName = rs.getString("COMPANY_NAME");
+    		}
+    	} finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+
+    	return companyName;
+    }
 }

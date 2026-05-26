@@ -12,19 +12,20 @@ public class NotificationReadAction implements Action {
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		HttpSession session = request.getSession();
-		Integer user_num = (Integer) session.getAttribute("user_num");
-		
-		if (user_num == null) {
+		Object userObj = session.getAttribute("user_num");
+
+		if (userObj == null) {
 			request.setAttribute("ajaxData", "{\"result\":\"logout\"}");
 			return "/WEB-INF/views/common/ajax_view.jsp";
 		}
-		
+
+		int user_num = ((Number) userObj).intValue();
 		int noti_num = Integer.parseInt(request.getParameter("noti_num"));
 		
 		NotificationDAO dao = NotificationDAO.getInstance();
 		dao.readNotification(noti_num, user_num);
 		
 		request.setAttribute("ajaxData", "{\"result\":\"success\"}");
-		return "/WEB-INF/views/common/ajax_view.jsp";
+		return "/common/ajax_view.jsp";
 	}
 }
