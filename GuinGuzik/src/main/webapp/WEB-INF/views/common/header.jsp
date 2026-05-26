@@ -129,18 +129,43 @@
       </c:if>
 
       <c:if test="${!empty user_num && user_auth == 9}">
-        <span class="user-name">관리자님</span>
+    <span class="user-name">관리자님</span>
 
-        <a href="${pageContext.request.contextPath}/admin/adminMain.do"
-           class="btn btn-outline btn-sm">
-          관리자
-        </a>
+    <a href="${pageContext.request.contextPath}/admin/adminMain.do"
+       class="btn btn-outline btn-sm">
+      관리자
+    </a>
 
-        <a href="${pageContext.request.contextPath}/member/logout.do"
-           class="btn btn-secondary btn-sm">
-          로그아웃
-        </a>
-      </c:if>
+    <div class="notification-wrap">
+
+        <input type="hidden"
+               id="sessionUserNum"
+               value="${user_num}">
+
+        <button type="button"
+                class="notification-btn"
+                id="notificationBtn"
+                aria-label="알림">
+
+            <span class="material-symbols-outlined">
+                notifications
+            </span>
+
+            <span class="notification-badge"
+                  id="notificationBadge">
+                0
+            </span>
+        </button>
+
+        <%@ include file="/WEB-INF/views/common/adminNotificationModal.jsp" %>
+
+    </div>
+
+    <a href="${pageContext.request.contextPath}/member/logout.do"
+       class="btn btn-secondary btn-sm">
+      로그아웃
+    </a>
+</c:if>
 
     </div>
   </div>

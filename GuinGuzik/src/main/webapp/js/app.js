@@ -868,6 +868,10 @@ function loadNotificationList(modal) {
 					case "COMPANY_UPDATE_REJECTED":
 						icon = "❌";
 						break;
+					
+					case "ADMIN_COMPANY_APPROVAL_REQUEST":
+						icon = "🏢";
+						break;
 				}
 
 				html += `
@@ -927,6 +931,14 @@ function loadNotificationList(modal) {
 }
 
 window.addEventListener("load", function() {
+
 	updateNotificationBadge();
+
 	connectNotificationSocket();
+
+	const modal = document.getElementById("notificationModal");
+
+	if (modal) {
+		loadNotificationList(modal);
+	}
 });
