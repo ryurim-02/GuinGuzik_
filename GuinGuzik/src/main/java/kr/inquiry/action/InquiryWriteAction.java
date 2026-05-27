@@ -4,6 +4,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
+import kr.notification.action.NotificationDAO;
+import kr.notification.action.NotificationVO;
+import kr.notification.action.NotificationSocket;
+import kr.util.AdminConstants;
 
 public class InquiryWriteAction implements Action {
 
@@ -38,6 +42,38 @@ public class InquiryWriteAction implements Action {
 
         InquiryDAO dao = InquiryDAO.getInstance();
         dao.insertInquiry(inquiry);
+        
+     // 관리자들에게 새 문의 접수 알림
+        for(int adminNum : AdminConstants.ADMIN_USER_NUMS) {
+
+        	NotificationVO noti = new NotificationVO();
+
+        	noti.setReceiver_num(adminNum);
+        	noti.setReceiver_type("ADMIN");
+        	noti.setSender_num(user_num);
+
+        	noti.setNoti_type("ADMIN_INQUIRY");
+
+        	noti.setNoti_title("새 1:1 문의가 접수되었습니다.");
+
+        	noti.setNoti_content(
+        		inquiry.getInq_title() + " 문의가 새로 등록되었습니다."
+        	);
+
+        	noti.setTarget_type("INQUIRY");
+
+        	noti.setTarget_num(inquiry.getInq_no());
+
+        	noti.setTarget_url("/inquiry/inquiryList.do");
+
+        	noti.setImportance("HIGH");
+
+        	NotificationDAO notiDAO = NotificationDAO.getInstance();
+        	notiDAO.insertNotification(noti);
+
+        	// 관리자 실시간 알림
+        	NotificationSocket.sendNotification(adminNum);
+        }
 
         return "redirect:/inquiry/inquiryList.do";
     }

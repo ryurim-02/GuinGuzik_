@@ -872,6 +872,10 @@ function loadNotificationList(modal) {
 					case "ADMIN_COMPANY_APPROVAL_REQUEST":
 						icon = "🏢";
 						break;
+					
+					case "ADMIN_INQUIRY":
+						icon = "💬";
+						break;
 				}
 
 				html += `
