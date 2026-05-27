@@ -9,10 +9,10 @@
 <div class="sidebar">
 
 	<div class="company-profile">
-		<img src="${pageContext.request.contextPath}/images/company.png">
-		<div class="company-name">(주)좋은회사</div>
-		<div class="company-role">기업회원</div>
-	</div>
+    <img src="${pageContext.request.contextPath}/images/company.png">
+    <div class="company-name">${sessionScope.user_name}</div>
+    <div class="company-role">기업회원</div>
+</div>
 
 	<hr>
 
@@ -59,16 +59,8 @@
 	</li>
 
 	<li>
-		<a href="#"
-		   class="${menu == 'alarm' ? 'active' : ''}">
-			<i class="bi bi-bell-fill"></i>
-			알림함 이었던것
-		</a>
-	</li>
-
-	<li>
-		<a href="#"
-		   class="${menu == 'chat' ? 'active' : ''}">
+		<a href="${pageContext.request.contextPath}/company/companyInquiryList.do"
+   class="${menu == 'chat' ? 'active' : ''}">
 			<i class="bi bi-chat-dots"></i>
 			문의하기
 		</a>

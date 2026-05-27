@@ -98,6 +98,9 @@ public class CompanyDAO {
 				vo.setApproved_once(rs.getString("approved_once"));
 				vo.setCompany_created_at(rs.getDate("company_created_at"));
 				vo.setCompany_updated_at(rs.getDate("company_updated_at"));
+				vo.setFounded_Date(rs.getDate("founded_date"));
+				vo.setJob_num(rs.getInt("job_num"));
+				vo.setRegion_num(rs.getInt("region_num"));
 			}
 		} catch (Exception e) {
 			throw new Exception(e);
