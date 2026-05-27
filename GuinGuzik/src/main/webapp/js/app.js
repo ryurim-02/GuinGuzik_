@@ -876,6 +876,10 @@ function loadNotificationList(modal) {
 					case "ADMIN_INQUIRY":
 						icon = "💬";
 						break;
+						
+					case "ADMIN_JOB_REPORT":
+						icon = "🚨";
+						break;
 				}
 
 				html += `

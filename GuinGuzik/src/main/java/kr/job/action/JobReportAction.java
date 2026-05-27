@@ -7,6 +7,8 @@ import kr.controller.Action;
 import kr.notification.action.NotificationDAO;
 import kr.notification.action.NotificationVO;
 import kr.notification.action.NotificationSocket;
+import kr.util.AdminConstants;
+
 
 public class JobReportAction implements Action {
 
@@ -63,6 +65,28 @@ public class JobReportAction implements Action {
 		notiDAO.insertNotification(noti);
 
 		NotificationSocket.sendNotification(user_num.intValue());
+		
+		// 관리자들에게 공고 신고 접수 알림
+		for(int adminNum : AdminConstants.ADMIN_USER_NUMS) {
+
+			NotificationVO adminNoti = new NotificationVO();
+
+			adminNoti.setReceiver_num(adminNum);
+			adminNoti.setReceiver_type("ADMIN");
+			adminNoti.setSender_num(user_num.intValue());
+			adminNoti.setNoti_type("ADMIN_JOB_REPORT");
+			adminNoti.setNoti_title("새 공고 신고가 접수되었습니다.");
+			adminNoti.setNoti_content("공고번호 " + post_num + "번 신고가 접수되었습니다.");
+			adminNoti.setTarget_type("JOB_REPORT");
+			adminNoti.setTarget_num((int)post_num);
+			adminNoti.setTarget_url("/admin/adminJobReport.do?post_num=" + post_num);
+			adminNoti.setImportance("HIGH");
+
+			
+			notiDAO.insertNotification(adminNoti);
+
+			NotificationSocket.sendNotification(adminNum);
+		}
 
 		request.setAttribute("notice_msg", "신고가 접수되었습니다.");
 		request.setAttribute("notice_url", request.getContextPath() + "/job/jobDetail.do?post_num=" + post_num);
