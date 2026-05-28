@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpSession;
 
 import kr.controller.Action;
 import kr.util.StringUtil;
-import kr.inbox.action.InboxDAO;
+import kr.notification.action.NotificationDAO;
 
 public class ChatUnreadTotalCountAction implements Action {
 
@@ -38,8 +38,8 @@ public class ChatUnreadTotalCountAction implements Action {
 			 * 아직 notification 테이블/DAO가 없으면 일단 0으로 둔다.
 			 * 나중에 NotificationDAO 만들면 여기만 교체하면 됨.
 			 */
-			InboxDAO inboxDao = InboxDAO.getInstance();
-			int noticeCount = inboxDao.getUnreadInboxCount(loginUserNum);
+			NotificationDAO notificationDao = NotificationDAO.getInstance();
+			int noticeCount = notificationDao.getUnreadCount(loginUserNum);
 
 			int totalCount = chatCount + noticeCount;
 

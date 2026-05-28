@@ -74,9 +74,11 @@ public class ChatRoomListAction implements Action {
 	}
 
 	private String escapeJson(String str) {
-		if(str == null) return "";
+	    if(str == null) return "";
 
-		return str.replace("\\", "\\\\")
-				  .replace("\"", "\\\"");
+	    return str.replace("\\", "\\\\")
+	              .replace("\"", "\\\"")
+	              .replace("\r", "")
+	              .replace("\n", "\\n");
 	}
 }

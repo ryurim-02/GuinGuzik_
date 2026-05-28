@@ -44,7 +44,20 @@ public class ChatStartAction implements Action {
 
 		ChatDAO dao = ChatDAO.getInstance();
 
+		int beforeRoomNum = dao.checkChatRoom(target_user_num, company_num, post_num);
+
 		int room_num = dao.getOrCreateChatRoom(target_user_num, company_num, post_num);
+
+		if (beforeRoomNum == 0) {
+		    String jobMessage = dao.getJobIntroMessage(post_num, company_num);
+
+		    ChatMessageVO message = new ChatMessageVO();
+		    message.setRoom_num(room_num);
+		    message.setSender_num(company_num);
+		    message.setMsg_content(jobMessage);
+
+		    dao.insertMessage(message);
+		}
 
 		response.getWriter().write("{\"result\":\"success\", \"room_num\":" + room_num + "}");
 

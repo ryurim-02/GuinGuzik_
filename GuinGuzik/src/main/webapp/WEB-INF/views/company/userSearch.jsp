@@ -115,9 +115,11 @@
                                     </button>
                                 </td>
                                 <td>
-                                    <button class="btn-icon" title="채팅">
-                                        <i class="bi bi-chat-dots"></i>
-                                    </button>
+                                    <button class="btn-icon"
+									        title="채팅"
+									        onclick="openJobSelectModal(${u.user_num})">
+									    <i class="bi bi-chat-dots"></i>
+									</button>
                                 </td>
                                 <td>
                                     <button class="btn-edit" onclick="openResumeModal(${u.user_num})">

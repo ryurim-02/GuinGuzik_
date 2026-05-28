@@ -194,134 +194,126 @@ public class ChatDAO {
 	// 로그인 회원의 채팅방 목록 조회
 	public List<ChatRoomVO> getChatRoomList(int login_user_num, int user_auth) throws Exception {
 
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		ResultSet rs = null;
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
 
-		List<ChatRoomVO> list = new ArrayList<ChatRoomVO>();
+	    List<ChatRoomVO> list = new ArrayList<>();
 
-		String sql = null;
+	    String sql = null;
 
-		// 구직자
-		if(user_auth == 2) {
-			sql = "SELECT cr.room_num, cr.user_num, cr.company_num, cr.post_num, cr.create_date, "
-			    + "       cp.company_name, jp.post_title, "
-			    + "       (SELECT msg_content FROM chat_message "
-			    + "        WHERE room_num = cr.room_num "
-			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_message, "
-			    + "       (SELECT send_date FROM chat_message "
-			    + "        WHERE room_num = cr.room_num "
-			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_send_date, "
-			    + "       CASE "
-			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
-			    + "                       WHERE room_num = cr.room_num "
-			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE) "
-			    + "           THEN TO_CHAR((SELECT send_date FROM chat_message "
-			    + "                         WHERE room_num = cr.room_num "
-			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
-			    + "                        'AM HH:MI', 'NLS_DATE_LANGUAGE=KOREAN') "
-			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
-			    + "                       WHERE room_num = cr.room_num "
-			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE - 1) "
-			    + "           THEN '어제' "
-			    + "           ELSE TO_CHAR((SELECT send_date FROM chat_message "
-			    + "                         WHERE room_num = cr.room_num "
-			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
-			    + "                        'YYYY-MM-DD') "
-			    + "       END AS last_send_time, "
-			    + "       (SELECT COUNT(*) "
-			    + "        FROM chat_message "
-			    + "        WHERE room_num = cr.room_num "
-			    + "        AND sender_num != ? "
-			    + "        AND is_read = 'N') AS unread_count "
-			    + "FROM chat_room cr "
-			    + "JOIN company_profile cp ON cr.company_num = cp.company_num "
-			    + "JOIN job_post jp ON cr.post_num = jp.post_num "
-			    + "WHERE cr.user_num = ? "
-			    + "ORDER BY NVL((SELECT MAX(send_date) FROM chat_message WHERE room_num = cr.room_num), cr.create_date) DESC";
-		}
+	    if (user_auth == 2) { // 구직자
+	        sql =
+	            "SELECT cr.room_num, cr.user_num, cr.company_num, cr.post_num, cr.create_date, " +
+	            "       cp.company_name AS name, jp.post_title, " +
+	            "       cm.msg_content AS last_message, " +
+	            "       cm.send_date AS last_send_date, " +
+	            "       CASE " +
+	            "           WHEN TRUNC(cm.send_date) = TRUNC(SYSDATE) " +
+	            "           THEN TO_CHAR(cm.send_date, 'AM HH:MI', 'NLS_DATE_LANGUAGE=KOREAN') " +
+	            "           WHEN TRUNC(cm.send_date) = TRUNC(SYSDATE - 1) " +
+	            "           THEN '어제' " +
+	            "           ELSE TO_CHAR(cm.send_date, 'YYYY-MM-DD') " +
+	            "       END AS last_send_time, " +
+	            "       NVL(uc.unread_count, 0) AS unread_count " +
+	            "FROM chat_room cr " +
+	            "JOIN company_profile cp ON cr.company_num = cp.company_num " +
+	            "JOIN job_post jp ON cr.post_num = jp.post_num " +
+	            "LEFT JOIN ( " +
+	            "    SELECT room_num, msg_content, send_date " +
+	            "    FROM ( " +
+	            "        SELECT room_num, msg_content, send_date, " +
+	            "               ROW_NUMBER() OVER(PARTITION BY room_num ORDER BY send_date DESC, msg_num DESC) rn " +
+	            "        FROM chat_message " +
+	            "    ) " +
+	            "    WHERE rn = 1 " +
+	            ") cm ON cr.room_num = cm.room_num " +
+	            "LEFT JOIN ( " +
+	            "    SELECT room_num, COUNT(*) AS unread_count " +
+	            "    FROM chat_message " +
+	            "    WHERE sender_num != ? " +
+	            "    AND is_read = 'N' " +
+	            "    GROUP BY room_num " +
+	            ") uc ON cr.room_num = uc.room_num " +
+	            "WHERE cr.user_num = ? " +
+	            "ORDER BY NVL(cm.send_date, cr.create_date) DESC";
+	    }
 
-		// 기업
-		if(user_auth == 3) {
-			sql = "SELECT cr.room_num, cr.user_num, cr.company_num, cr.post_num, cr.create_date, "
-			    + "       ud.user_name, jp.post_title, "
-			    + "       (SELECT msg_content FROM chat_message "
-			    + "        WHERE room_num = cr.room_num "
-			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_message, "
-			    + "       (SELECT send_date FROM chat_message "
-			    + "        WHERE room_num = cr.room_num "
-			    + "        ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY) AS last_send_date, "
-			    + "       CASE "
-			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
-			    + "                       WHERE room_num = cr.room_num "
-			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE) "
-			    + "           THEN TO_CHAR((SELECT send_date FROM chat_message "
-			    + "                         WHERE room_num = cr.room_num "
-			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
-			    + "                        'AM HH:MI', 'NLS_DATE_LANGUAGE=KOREAN') "
-			    + "           WHEN TRUNC((SELECT send_date FROM chat_message "
-			    + "                       WHERE room_num = cr.room_num "
-			    + "                       ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY)) = TRUNC(SYSDATE - 1) "
-			    + "           THEN '어제' "
-			    + "           ELSE TO_CHAR((SELECT send_date FROM chat_message "
-			    + "                         WHERE room_num = cr.room_num "
-			    + "                         ORDER BY send_date DESC FETCH FIRST 1 ROWS ONLY), "
-			    + "                        'YYYY-MM-DD') "
-			    + "       END AS last_send_time, "
-			    + "       (SELECT COUNT(*) "
-			    + "        FROM chat_message "
-			    + "        WHERE room_num = cr.room_num "
-			    + "        AND sender_num != ? "
-			    + "        AND is_read = 'N') AS unread_count "
-					    
-			    + "FROM chat_room cr "
-			    + "JOIN user_detail ud ON cr.user_num = ud.user_num "
-			    + "JOIN job_post jp ON cr.post_num = jp.post_num "
-			    + "WHERE cr.company_num = ? "
-			    + "ORDER BY NVL((SELECT MAX(send_date) FROM chat_message WHERE room_num = cr.room_num), cr.create_date) DESC";
-		}
+	    if (user_auth == 3) { // 기업
+	        sql =
+	            "SELECT cr.room_num, cr.user_num, cr.company_num, cr.post_num, cr.create_date, " +
+	            "       ud.user_name AS name, jp.post_title, " +
+	            "       cm.msg_content AS last_message, " +
+	            "       cm.send_date AS last_send_date, " +
+	            "       CASE " +
+	            "           WHEN TRUNC(cm.send_date) = TRUNC(SYSDATE) " +
+	            "           THEN TO_CHAR(cm.send_date, 'AM HH:MI', 'NLS_DATE_LANGUAGE=KOREAN') " +
+	            "           WHEN TRUNC(cm.send_date) = TRUNC(SYSDATE - 1) " +
+	            "           THEN '어제' " +
+	            "           ELSE TO_CHAR(cm.send_date, 'YYYY-MM-DD') " +
+	            "       END AS last_send_time, " +
+	            "       NVL(uc.unread_count, 0) AS unread_count " +
+	            "FROM chat_room cr " +
+	            "JOIN user_detail ud ON cr.user_num = ud.user_num " +
+	            "JOIN job_post jp ON cr.post_num = jp.post_num " +
+	            "LEFT JOIN ( " +
+	            "    SELECT room_num, msg_content, send_date " +
+	            "    FROM ( " +
+	            "        SELECT room_num, msg_content, send_date, " +
+	            "               ROW_NUMBER() OVER(PARTITION BY room_num ORDER BY send_date DESC, msg_num DESC) rn " +
+	            "        FROM chat_message " +
+	            "    ) " +
+	            "    WHERE rn = 1 " +
+	            ") cm ON cr.room_num = cm.room_num " +
+	            "LEFT JOIN ( " +
+	            "    SELECT room_num, COUNT(*) AS unread_count " +
+	            "    FROM chat_message " +
+	            "    WHERE sender_num != ? " +
+	            "    AND is_read = 'N' " +
+	            "    GROUP BY room_num " +
+	            ") uc ON cr.room_num = uc.room_num " +
+	            "WHERE cr.company_num = ? " +
+	            "ORDER BY NVL(cm.send_date, cr.create_date) DESC";
+	    }
 
-		try {
-			conn = DBUtil.getConnection();
+	    try {
+	        conn = DBUtil.getConnection();
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setInt(1, login_user_num);
+	        pstmt.setInt(2, login_user_num);
 
-			pstmt = conn.prepareStatement(sql);
-			pstmt.setInt(1, login_user_num);
-			pstmt.setInt(2, login_user_num);
+	        rs = pstmt.executeQuery();
 
-			rs = pstmt.executeQuery();
+	        while (rs.next()) {
+	            ChatRoomVO room = new ChatRoomVO();
 
-			while(rs.next()) {
-				ChatRoomVO room = new ChatRoomVO();
+	            room.setRoom_num(rs.getInt("room_num"));
+	            room.setUser_num(rs.getInt("user_num"));
+	            room.setCompany_num(rs.getInt("company_num"));
+	            room.setPost_num(rs.getInt("post_num"));
+	            room.setCreate_date(rs.getDate("create_date"));
+	            room.setPost_title(rs.getString("post_title"));
+	            room.setLast_message(rs.getString("last_message"));
+	            room.setLast_send_date(rs.getDate("last_send_date"));
+	            room.setLast_send_time(rs.getString("last_send_time"));
+	            room.setUnread_count(rs.getInt("unread_count"));
 
-				room.setRoom_num(rs.getInt("room_num"));
-				room.setUser_num(rs.getInt("user_num"));
-				room.setCompany_num(rs.getInt("company_num"));
-				room.setPost_num(rs.getInt("post_num"));
-				room.setCreate_date(rs.getDate("create_date"));
-				room.setPost_title(rs.getString("post_title"));
-				room.setLast_message(rs.getString("last_message"));
-				room.setLast_send_date(rs.getDate("last_send_date"));
-				room.setLast_send_time(rs.getString("last_send_time"));
-				room.setUnread_count(rs.getInt("unread_count"));
+	            if (user_auth == 2) {
+	                room.setCompany_name(rs.getString("name"));
+	            }
 
-				if(user_auth == 2) {
-					room.setCompany_name(rs.getString("company_name"));
-				}
+	            if (user_auth == 3) {
+	                room.setUser_name(rs.getString("name"));
+	            }
 
-				if(user_auth == 3) {
-					room.setUser_name(rs.getString("user_name"));
-				}
+	            list.add(room);
+	        }
 
-				list.add(room);
-			}
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
 
-		}catch(Exception e) {
-			throw new Exception(e);
-		}finally {
-			DBUtil.executeClose(rs, pstmt, conn);
-		}
-
-		return list;
+	    return list;
 	}
 	// 메시지 읽음 처리
 	public void updateReadCheck(int room_num, int login_user_num) throws Exception {
@@ -453,5 +445,46 @@ public class ChatDAO {
 		}
 
 		return count;
+	}
+	
+	public String getJobIntroMessage(int post_num, int company_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+
+	    String message = "";
+
+	    String sql = """
+	        SELECT post_title,
+	               post_salary,
+	               contract,
+	               TO_CHAR(end_date, 'YYYY-MM-DD') AS end_date
+	        FROM job_post
+	        WHERE post_num = ?
+	        AND company_num = ?
+	        """;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setInt(1, post_num);
+	        pstmt.setInt(2, company_num);
+
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+	            message =
+	                "[공고 안내]\n"
+	              + "공고명 : " + rs.getString("post_title") + "\n"
+	              + "급여 : " + rs.getLong("post_salary") + "원\n"
+	              + "계약형태 : " + rs.getString("contract") + "\n"
+	              + "마감일 : " + rs.getString("end_date") + "\n\n"
+	              + "해당 공고와 관련하여 채팅을 시작합니다.";
+	        }
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return message;
 	}
 }

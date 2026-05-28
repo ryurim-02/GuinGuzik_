@@ -93,8 +93,10 @@
 											</button>
 										</td>
 										<td>
-											<button class="btn-icon" title="채팅">
-												<i class="bi bi-chat-dots"></i>
+											<button class="btn-icon"
+											        title="채팅"
+											        onclick="startChat(${ap.user_num}, ${ap.post_num})">
+											    <i class="bi bi-chat-dots"></i>
 											</button>
 										</td>
 										<td><select class="apply-status-select"
@@ -165,6 +167,63 @@ function toggleBookmark(btn) {
             }
         }
     });
+}
+
+function startChat(userNum, postNum) {
+    fetch('${pageContext.request.contextPath}/chat/startChat.do', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'user_num=' + userNum + '&post_num=' + postNum
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.result === 'success') {
+            openChatRoomAfterStart(data.room_num);
+        } else {
+            alert('채팅방 생성에 실패했습니다.');
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        alert('채팅방 생성 중 오류가 발생했습니다.');
+    });
+}
+
+function openChatRoomAfterStart(roomNum) {
+    const modal = document.getElementById('notificationModal');
+
+    if (!modal) {
+        alert('채팅 모달을 찾을 수 없습니다.');
+        return;
+    }
+
+    modal.classList.add('active');
+
+    const tabs = modal.querySelectorAll('.notification-tab');
+    const noticeContent = modal.querySelector('#noticeContent');
+    const chatContent = modal.querySelector('#chatContent');
+    const chatListWrap = modal.querySelector('#chatListWrap');
+    const chatDetailWrap = modal.querySelector('#chatDetailWrap');
+
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.dataset.tab === 'chat') {
+            tab.classList.add('active');
+        }
+    });
+
+    noticeContent.classList.remove('active');
+    chatContent.classList.add('active');
+
+    chatListWrap.style.display = 'none';
+    chatDetailWrap.style.display = 'block';
+    chatDetailWrap.dataset.roomId = roomNum;
+
+    modal.querySelector('#chatDetailName').innerText = '채팅';
+    modal.querySelector('#chatDetailPost').innerText = '공고 관련 대화';
+
+    loadChatMessages(modal, roomNum);
+    connectChatSocket(modal, roomNum);
 }
 </script>
 </body>

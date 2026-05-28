@@ -10,6 +10,7 @@ let currentRoomNum = null;
 let noticeSocket = null;
 let notificationSocket = null;
 let lastNotificationSource = "notice";
+let previousNotificationCount = 0;
 
 function closeChatSocket() {
   if (chatSocket) {
@@ -39,6 +40,16 @@ function updateNotificationBadge(count) {
         badge.remove();
       }
     }
+  });
+}
+
+function shakeNotificationBell() {
+  const notificationBtns = document.querySelectorAll(".notification-btn");
+
+  notificationBtns.forEach(function(btn) {
+    btn.classList.remove("has-new-alert");
+    void btn.offsetWidth;
+    btn.classList.add("has-new-alert");
   });
 }
 /* 알림 소켓 */
@@ -74,27 +85,17 @@ function connectNotificationSocket() {
 		const data = JSON.parse(event.data);
 
 		if (data.type === "NOTIFICATION_REFRESH") {
-			
+
 			lastNotificationSource = "notice";
 
-			console.log("[실시간 알림 수신]");
+			console.log("[실시간 일반 알림 수신]");
 
-			updateNotificationBadge();
+			loadTotalNotificationCount(true);
 
 			const modal = document.getElementById("notificationModal");
 
-			if (modal) {
+			if (modal && modal.classList.contains("active")) {
 				loadNotificationList(modal);
-			}
-
-			const notificationBtn = document.getElementById("notificationBtn");
-
-			if (notificationBtn) {
-				notificationBtn.classList.remove("has-new-alert");
-
-				void notificationBtn.offsetWidth;
-
-				notificationBtn.classList.add("has-new-alert");
 			}
 		}
 	};
@@ -105,7 +106,7 @@ function connectNotificationSocket() {
 }
 
 /* 안읽은 전체 채팅 수 조회 */
-function loadTotalNotificationCount() {
+function loadTotalNotificationCount(animate) {
   if (!loginUserNum || Number(loginUserNum) === 0) {
     return;
   }
@@ -116,11 +117,20 @@ function loadTotalNotificationCount() {
     })
     .then(function (data) {
       if (data.result === "success") {
-        updateNotificationBadge(data.total_count);
+        const count = Number(data.total_count || 0);
+
+        updateNotificationBadge(count);
+
+        if (animate === true && count > previousNotificationCount) {
+          shakeNotificationBell();
+        }
+
+        previousNotificationCount = count;
       }
 
       if (data.result === "logout") {
         updateNotificationBadge(0);
+        previousNotificationCount = 0;
       }
     })
     .catch(function (error) {
@@ -151,9 +161,9 @@ function connectNoticeSocket(modal) {
   noticeSocket.onmessage = function (event) {
     const data = JSON.parse(event.data);
 
-    if (data.type === "roomUpdate") {
-		lastNotificationSource = "chat";	
-      loadTotalNotificationCount();
+	if (data.type === "roomUpdate") {
+	    lastNotificationSource = "chat";
+	    loadTotalNotificationCount(true);
 
       const chatContent = modal.querySelector("#chatContent");
       const chatListWrap = modal.querySelector("#chatListWrap");
@@ -308,7 +318,7 @@ document.addEventListener("DOMContentLoaded", function () {
 	  	chatContent.classList.remove("active");
 
 	  	loadNotificationList(modal);
-	  	updateNotificationBadge();
+	  	loadTotalNotificationCount();
 	  }
 
 	  if (lastNotificationSource === "chat") {
@@ -390,7 +400,7 @@ document.addEventListener("DOMContentLoaded", function () {
 			chatContent.classList.remove("active");
 
 			loadNotificationList(modal);
-			updateNotificationBadge();
+			loadTotalNotificationCount();
 		}
 
         if (selectedTab === "chat") {
@@ -771,42 +781,9 @@ function readChatMessages(roomNum) {
     });
 }
 
-let previousNotificationCount = 0;
 
-function updateNotificationBadge() {
-	fetch(contextPath + "/notification/count.do")
-		.then(response => response.json())
-		.then(data => {
-			const badge = document.getElementById("notificationBadge");
-			if (!badge) return;
 
-			const count = Number(data.count);
 
-			if (data.result === "success" && count > 0) {
-				badge.textContent = count;
-				badge.style.display = "flex";
-
-				if (count > previousNotificationCount) {
-					const notificationBtn = document.getElementById("notificationBtn");
-
-					if (notificationBtn) {
-						notificationBtn.classList.remove("has-new-alert");
-						void notificationBtn.offsetWidth;
-						notificationBtn.classList.add("has-new-alert");
-					}
-				}
-
-				previousNotificationCount = count;
-			} else {
-				badge.textContent = "0";
-				badge.style.display = "none";
-				previousNotificationCount = 0;
-			}
-		})
-		.catch(error => {
-			console.log("알림 뱃지 조회 오류:", error);
-		});
-}
 
 function loadNotificationList(modal) {
 	const noticeContent = modal.querySelector("#noticeContent");
@@ -928,7 +905,7 @@ function loadNotificationList(modal) {
 					.then(response => response.json())
 					.then(data => {
 						if (data.result === "success") {
-							updateNotificationBadge();
+							loadTotalNotificationCount();
 
 							if (targetUrl && targetUrl !== "null") {
 								location.href = contextPath + targetUrl;
@@ -948,13 +925,14 @@ function loadNotificationList(modal) {
 
 window.addEventListener("load", function() {
 
-	updateNotificationBadge();
+	loadTotalNotificationCount();
 
 	connectNotificationSocket();
 
 	const modal = document.getElementById("notificationModal");
 
 	if (modal) {
-		loadNotificationList(modal);
+	    connectNoticeSocket(modal);
+	    loadNotificationList(modal);
 	}
 });
