@@ -119,7 +119,7 @@
               </c:otherwise>
             </c:choose>
           </tbody>
-        </table>
+        </table> 
         <div class="panel-foot"><a href="${pageContext.request.contextPath}/jobseeker/applicationList.do">전체 보기 →</a></div>
       </div>
     </main>
