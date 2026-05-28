@@ -19,5 +19,6 @@ public class BookmarkDeleteAction implements Action {
         dao.deleteBookmark(user_num, post_num);
 
         return "redirect:/jobseeker/bookmarkList.do";
+        
     }
 }
