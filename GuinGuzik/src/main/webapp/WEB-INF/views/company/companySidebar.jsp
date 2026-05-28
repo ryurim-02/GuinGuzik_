@@ -60,14 +60,14 @@
 
 	<li>
 		<a href="${pageContext.request.contextPath}/company/companyInquiryList.do"
-   class="${menu == 'chat' ? 'active' : ''}">
+  		  class="${menu == 'chat' ? 'active' : ''}">
 			<i class="bi bi-chat-dots"></i>
 			문의하기
 		</a>
 	</li>
 
 	<li>
-		<a href="#"
+		<a href="${pageContext.request.contextPath}/member/logout.do"
 		   class="logout ${menu == 'logout' ? 'active' : ''}">
 			<i class="bi bi-box-arrow-right"></i>
 			로그아웃
