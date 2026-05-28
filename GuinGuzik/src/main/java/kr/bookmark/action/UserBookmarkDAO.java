@@ -189,4 +189,19 @@ public class UserBookmarkDAO {
 	    }
 	    return count;
 	}
+	public void deleteBookmark(long user_num, long post_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    try {
+	        conn = DBUtil.getConnection();
+	        String sql = "DELETE FROM user_bookmark WHERE user_num = ? AND post_num = ?";
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, user_num);
+	        pstmt.setLong(2, post_num);
+	        pstmt.executeUpdate();
+	    } finally {
+	        if (pstmt != null) pstmt.close();
+	        if (conn != null) conn.close();
+	    }
+	}
 }

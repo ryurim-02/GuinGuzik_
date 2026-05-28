@@ -69,7 +69,7 @@
     </aside>
 
     <main class="jb-main">
-      <div class="jb-title">마이페이지</div>
+      <h2 class="jb-title"><i class="bi bi-house-fill"></i> 마이페이지</h2>
 
       <div class="stat-row">
         <div class="stat-card" onclick="location.href='${pageContext.request.contextPath}/resume/resumeList.do'">

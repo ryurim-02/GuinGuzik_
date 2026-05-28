@@ -6,17 +6,23 @@ body {
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     margin: 0;
     padding: 0;
+     display: flex;          
+    flex-direction: column; 
+    min-height: 100vh;
 }
 
 .wrap {
     display: flex;
     max-width: 1200px;
+    width: 100%;
     margin: 40px auto;
     gap: 30px;
     padding: 0 20px;
-    min-height:740px;
+    box-sizing: border-box;
+    flex: 1;               /* 추가 - 남은 공간 채우기 */
+    align-items: flex-start; /* 추가 - 사이드바 늘어나지 않게 */
+    min-height: 0;         /* 740px 제거하고 이걸로 교체 */
 }
-
 /* --- 사이드바 디자인 --- */
 .jb-sidebar {
     width: 260px;

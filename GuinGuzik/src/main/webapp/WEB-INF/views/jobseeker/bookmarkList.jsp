@@ -102,9 +102,9 @@
                 <td><fmt:formatDate value="${bm.bm_date}" pattern="yyyy.MM.dd"/></td>
                 <td>
                   <button class="btn-card-del"
-                    onclick="location.href='${pageContext.request.contextPath}/jobseeker/bookmarkDelete.do?post_num=${bm.post_num}'">
-                    삭제
-                  </button>
+  onclick="if(confirm('삭제하시겠습니까?')) location.href='${pageContext.request.contextPath}/jobseeker/bookmarkDelete.do?post_num=${bm.post_num}'">
+  삭제
+</button>
                 </td>
               </tr>
             </c:forEach>
