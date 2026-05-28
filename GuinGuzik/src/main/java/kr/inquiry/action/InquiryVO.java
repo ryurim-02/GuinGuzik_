@@ -12,7 +12,15 @@ public class InquiryVO {
 	private int ans_admin_num;       // 답변 관리자 번호
 	private Date ans_at;             // 답변 등록일
 	private Date inq_created_at;     // 문의 등록일
-	
+	private String user_name;        //작성자 이름
+
+	public String getUser_name() {
+		return user_name;
+	}
+
+	public void setUser_name(String user_name) {
+		this.user_name = user_name;
+	}
 	public int getInq_no() {
 		return inq_no;
 	}

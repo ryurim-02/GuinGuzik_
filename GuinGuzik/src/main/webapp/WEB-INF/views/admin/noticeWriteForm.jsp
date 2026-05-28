@@ -27,7 +27,7 @@
 				</div>
 
 				<form action="${pageContext.request.contextPath}/admin/noticeWrite.do"
-					method="post" class="notice-form">
+	method="post" class="notice-form notice-normal-card">
 
 					<div class="form-row">
 						<label for="nt_title">제목</label>
@@ -42,10 +42,10 @@
 					</div>
 
 					<div class="form-btn-box">
-						<input type="submit" value="등록" class="form-btn submit">
-						<input type="reset" value="초기화" class="form-btn cancel">
+						<input type="submit" value="등록" class="form-btn submit notice-normal-btn">
+						<input type="reset" value="초기화" class="form-btn cancel notice-normal-btn">
 
-						<input type="button" value="목록" class="form-btn list"
+						<input type="button" value="목록" class="form-btn list notice-normal-btn"
 							onclick="location.href='${pageContext.request.contextPath}/admin/noticeManage.do'">
 					</div>
 				</form>

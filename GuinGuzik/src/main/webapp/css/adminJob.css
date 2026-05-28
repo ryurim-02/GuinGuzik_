@@ -201,7 +201,7 @@ body {
 .simple-job-table col.manage {
 	width: 10%;
 }
-	
+
 /* 공고 제목 클릭 */
 .simple-job-table th.title-col,
 .simple-job-table td.title-col {
@@ -392,49 +392,74 @@ body {
 	white-space: nowrap;
 }
 
+/* 공고관리 버튼 디자인 - 기업관리 버튼과 통일 */
 .job-manage-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-width: 56px;
-	height: 31px;
-	padding: 0 10px;
-	border-radius: 8px;
-	font-size: 12px;
-	font-weight: 700;
+	min-width: 58px;
+	height: 32px;
+	padding: 0 13px;
 	border: none;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	line-height: 30px;
+	letter-spacing: -0.2px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+	transition: all 0.16s ease;
+	margin: 0 2px;
+	font-family: inherit;
+	text-align: center;
 	box-sizing: border-box;
 	white-space: nowrap;
-	cursor: pointer;
-	font-family: inherit;
 	text-decoration: none;
 }
+/* hover 공통 - 기업관리 버튼과 동일한 움직임 */
+.job-manage-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(15, 23, 42, 0.13);
+}
 
+/* active 공통 */
+.job-manage-btn:active {
+	transform: translateY(0);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* 지원자 */
 .btn-applicant {
-	background: #f1f5f9;
-	color: #475569;
+	background: #f3f5f8;
+	color: #586579;
 }
 
 .btn-applicant:hover {
-	background: #e2e8f0;
+	background: #e8ecf2;
+	color: #465266;
 }
 
+/* 삭제 - 기업관리 탈퇴/위험 작업 계열 */
+/* 삭제 */
 .btn-delete {
-	background: #fdecec;
-	color: #d14343;
+	background: #fff0ef;
+	color: #bd332b;
 }
 
 .btn-delete:hover {
-	background: #f9d7d7;
+	background: #ffe0dd;
+	color: #9f2923;
 }
 
+/* 복구 */
 .btn-restore {
-	background: #e8f7ea;
-	color: #1f8f4d;
+	background: #edf9f0;
+	color: #2e9d4f;
 }
 
 .btn-restore:hover {
-	background: #d8f0dc;
+	background: #ddf3e3;
+	color: #247d3f;
 }
 
 /* 기존 input 버튼 사용하는 페이지용 */
@@ -483,13 +508,13 @@ body {
 
 .applicant-btn {
 	background: #f3f5f8;
-	border-color: #cfd6df;
+	border: none;
 	color: #586579;
 }
 
 .applicant-btn:hover {
 	background: #e8ecf2;
-	border-color: #b9c2cf;
+	border: none;
 	color: #465266;
 }
 
@@ -865,4 +890,31 @@ body {
 
 .resume-career-table tbody tr:last-child td {
 	border-bottom: none;
+}
+
+
+.job-table .applicant-btn,
+.job-table .applicant-btn:hover {
+	border: none !important;
+}
+
+
+/* 공고 지원자 관리 페이지 버튼 파란 테두리 제거 */
+.job-table input[type="button"],
+.job-table input[type="button"]:hover,
+.job-table input[type="button"]:focus,
+.job-table input[type="button"]:focus-visible,
+.job-table input[type="button"]:active,
+.job-table .applicant-btn,
+.job-table .resume-btn,
+.job-table .applicant-btn:hover,
+.job-table .resume-btn:hover,
+.job-table .applicant-btn:focus,
+.job-table .resume-btn:focus,
+.job-table .applicant-btn:focus-visible,
+.job-table .resume-btn:focus-visible,
+.job-table .applicant-btn:active,
+.job-table .resume-btn:active {
+	outline: none !important;
+	border: none !important;
 }

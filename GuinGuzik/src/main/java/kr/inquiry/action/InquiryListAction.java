@@ -54,7 +54,7 @@ public class InquiryListAction implements Action {
 		if(user_auth == 9) {
 			// 관리자 전체 문의 조회
 			count = dao.getCountAll();
-			list = dao.getListAll(start, end);
+			list = dao.getListAll(start, end, "");
 		} else {
 			// 기업/구직자는 본인 문의만 조회
 			count = dao.getCountByUser(user_num);

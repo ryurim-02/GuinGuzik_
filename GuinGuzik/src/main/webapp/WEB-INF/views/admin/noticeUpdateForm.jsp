@@ -27,7 +27,7 @@
 				</div>
 
 				<form action="${pageContext.request.contextPath}/admin/noticeUpdate.do"
-					method="post" class="notice-form">
+	method="post" class="notice-form notice-normal-card">
 
 					<input type="hidden" name="nt_no" value="${notice.nt_no}">
 
@@ -43,12 +43,12 @@
 					</div>
 
 					<div class="form-btn-box">
-						<input type="submit" value="수정 완료" class="form-btn submit">
+						<input type="submit" value="수정 완료" class="form-btn submit notice-normal-btn">
 
-						<input type="button" value="상세" class="form-btn cancel"
+						<input type="button" value="상세" class="form-btn cancel notice-normal-btn"
 							onclick="location.href='${pageContext.request.contextPath}/admin/noticeDetail.do?nt_no=${notice.nt_no}'">
 
-						<input type="button" value="목록" class="form-btn list"
+						<input type="button" value="목록" class="form-btn list notice-normal-btn"
 							onclick="location.href='${pageContext.request.contextPath}/admin/noticeManage.do'">
 					</div>
 				</form>

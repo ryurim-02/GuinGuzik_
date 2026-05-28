@@ -47,7 +47,7 @@
 		</a></li>
 
 		<li class="${activeMenu == 'inquiry' ? 'active' : ''}"><a
-			href="${pageContext.request.contextPath}/inquiry/inquiryList.do">
+			href="${pageContext.request.contextPath}/admin/adminInquiryManage.do">
 				<i class="bi bi-chat-dots-fill"></i> 문의 관리
 		</a></li>
 

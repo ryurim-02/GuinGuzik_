@@ -26,7 +26,7 @@
 					<h2>공지사항 상세</h2>
 				</div>
 
-				<div class="detail-card">
+				<div class="detail-card notice-normal-card">
 					<div class="detail-title-box">
 						<h3>${notice.nt_title}</h3>
 						<span>번호 ${notice.nt_no}</span>
@@ -42,13 +42,13 @@
 					</div>
 
 					<div class="detail-btn-box">
-						<input type="button" value="수정" class="small-btn edit"
+						<input type="button" value="수정" class="small-btn edit notice-normal-btn"
 							onclick="location.href='${pageContext.request.contextPath}/admin/noticeUpdateForm.do?nt_no=${notice.nt_no}'">
 
-						<input type="button" value="삭제" class="small-btn delete"
+						<input type="button" value="삭제" class="small-btn delete notice-normal-btn"
 							onclick="deleteNotice(${notice.nt_no})">
 
-						<input type="button" value="목록" class="small-btn list"
+						<input type="button" value="목록" class="small-btn list notice-normal-btn"
 							onclick="location.href='${pageContext.request.contextPath}/admin/noticeManage.do'">
 					</div>
 				</div>

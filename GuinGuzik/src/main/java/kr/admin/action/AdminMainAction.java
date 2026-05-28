@@ -4,10 +4,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.company.action.CompanyDAO;
 import kr.controller.Action;
+import kr.inquiry.action.InquiryDAO;
 import kr.job.action.JobDAO;
 import kr.member.dao.MemberDAO;
 
-public class AdminMainAction implements Action{
+public class AdminMainAction implements Action {
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -15,6 +16,7 @@ public class AdminMainAction implements Action{
 		CompanyDAO companyDAO = CompanyDAO.companyInstance();
 		MemberDAO memberDAO = MemberDAO.getInstance();
 		JobDAO jobDAO = JobDAO.getJobInstance();
+		InquiryDAO inquiryDAO = InquiryDAO.getInstance();
 		
 		// 승인 완료 + 활성 기업 수
 		int activeCompanyCount = companyDAO.getAdminCompanyCount(
@@ -34,6 +36,9 @@ public class AdminMainAction implements Action{
 		int deletedJobPostCount = jobDAO.getDeletedJobPostCount();
 		int pendingJobReportCount = jobDAO.getPendingJobReportCount();
 		
+		// 미답변 문의 수
+		int pendingInquiryCount = inquiryDAO.getPendingInquiryCount();
+		
 		request.setAttribute("activeCompanyCount", activeCompanyCount);
 		request.setAttribute("activeMemberCount", activeMemberCount);
 		request.setAttribute("pendingCompanyCount", pendingCompanyCount);
@@ -41,6 +46,7 @@ public class AdminMainAction implements Action{
 		request.setAttribute("totalJobPostCount", totalJobPostCount);
 		request.setAttribute("deletedJobPostCount", deletedJobPostCount);
 		request.setAttribute("pendingJobReportCount", pendingJobReportCount);
+		request.setAttribute("pendingInquiryCount", pendingInquiryCount);
 		
 		return "admin/adminMain.jsp";
 	}

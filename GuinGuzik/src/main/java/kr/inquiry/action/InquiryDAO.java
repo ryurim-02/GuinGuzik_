@@ -148,7 +148,7 @@ public class InquiryDAO {
         return list;
     }
 
-    // 문의 1개 조회
+ // 문의 1개 조회
     public InquiryVO getInquiry(int inq_no) throws Exception {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -160,7 +160,10 @@ public class InquiryDAO {
         try {
             conn = DBUtil.getConnection();
 
-            sql = "SELECT * FROM inquiry WHERE inq_no=?";
+            sql = "SELECT i.*, ud.user_name "
+                + "FROM inquiry i "
+                + "JOIN user_detail ud ON i.user_num = ud.user_num "
+                + "WHERE i.inq_no=?";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, inq_no);
@@ -172,6 +175,7 @@ public class InquiryDAO {
 
                 inquiry.setInq_no(rs.getInt("inq_no"));
                 inquiry.setUser_num(rs.getInt("user_num"));
+                inquiry.setUser_name(rs.getString("user_name"));
                 inquiry.setInq_title(rs.getString("inq_title"));
                 inquiry.setInq_content(rs.getString("inq_content"));
                 inquiry.setInq_status(rs.getString("inq_status"));
@@ -214,52 +218,70 @@ public class InquiryDAO {
         }
     }
 
-    // 관리자용 전체 문의 목록 조회 + 페이징
-    public List<InquiryVO> getListAll(int start, int end) throws Exception {
-        Connection conn = null;
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
+ 
+ // 관리자용 전체 문의 목록 조회 + 페이징 + 상태 정렬
+    public List<InquiryVO> getListAll(int start, int end, String statusSort) throws Exception {
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
 
-        List<InquiryVO> list = new ArrayList<>();
-        String sql = null;
+    	List<InquiryVO> list = new ArrayList<>();
+    	String sql = null;
 
-        try {
-            conn = DBUtil.getConnection();
+    	try {
+    		conn = DBUtil.getConnection();
 
-            sql = "SELECT * FROM ( "
-                + "    SELECT a.*, ROWNUM rnum FROM ( "
-                + "        SELECT * FROM inquiry "
-                + "        ORDER BY inq_no DESC "
-                + "    ) a WHERE ROWNUM <= ? "
-                + ") WHERE rnum >= ?";
+    		String orderBy = " ORDER BY i.inq_no DESC ";
 
-            pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, end);
-            pstmt.setInt(2, start);
+    		if ("pending".equals(statusSort)) {
+    			orderBy = " ORDER BY CASE "
+    					+ " WHEN i.inq_status = 'PENDING' THEN 1 "
+    					+ " WHEN i.inq_status = 'COMPLETE' THEN 2 "
+    					+ " ELSE 3 END, i.inq_no DESC ";
+    		} else if ("complete".equals(statusSort)) {
+    			orderBy = " ORDER BY CASE "
+    					+ " WHEN i.inq_status = 'COMPLETE' THEN 1 "
+    					+ " WHEN i.inq_status = 'PENDING' THEN 2 "
+    					+ " ELSE 3 END, i.inq_no DESC ";
+    		}
 
-            rs = pstmt.executeQuery();
+    		sql = "SELECT * FROM ( "
+    			+ "    SELECT a.*, ROWNUM rnum FROM ( "
+    			+ "        SELECT i.*, ud.user_name "
+    			+ "        FROM inquiry i "
+    			+ "        JOIN user_detail ud ON i.user_num = ud.user_num "
+    			+ orderBy
+    			+ "    ) a WHERE ROWNUM <= ? "
+    			+ ") WHERE rnum >= ?";
 
-            while(rs.next()) {
-                InquiryVO inquiry = new InquiryVO();
+    		pstmt = conn.prepareStatement(sql);
+    		pstmt.setInt(1, end);
+    		pstmt.setInt(2, start);
 
-                inquiry.setInq_no(rs.getInt("inq_no"));
-                inquiry.setUser_num(rs.getInt("user_num"));
-                inquiry.setInq_title(rs.getString("inq_title"));
-                inquiry.setInq_content(rs.getString("inq_content"));
-                inquiry.setInq_status(rs.getString("inq_status"));
-                inquiry.setAns_content(rs.getString("ans_content"));
-                inquiry.setAns_admin_num(rs.getInt("ans_admin_num"));
-                inquiry.setAns_at(rs.getDate("ans_at"));
-                inquiry.setInq_created_at(rs.getDate("inq_created_at"));
+    		rs = pstmt.executeQuery();
 
-                list.add(inquiry);
-            }
+    		while(rs.next()) {
+    			InquiryVO inquiry = new InquiryVO();
 
-        } finally {
-            DBUtil.executeClose(rs, pstmt, conn);
-        }
+    			inquiry.setInq_no(rs.getInt("inq_no"));
+    			inquiry.setUser_num(rs.getInt("user_num"));
+    			inquiry.setUser_name(rs.getString("user_name"));
+    			inquiry.setInq_title(rs.getString("inq_title"));
+    			inquiry.setInq_content(rs.getString("inq_content"));
+    			inquiry.setInq_status(rs.getString("inq_status"));
+    			inquiry.setAns_content(rs.getString("ans_content"));
+    			inquiry.setAns_admin_num(rs.getInt("ans_admin_num"));
+    			inquiry.setAns_at(rs.getDate("ans_at"));
+    			inquiry.setInq_created_at(rs.getDate("inq_created_at"));
 
-        return list;
+    			list.add(inquiry);
+    		}
+
+    	} finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+
+    	return list;
     }
 
     // 관리자 답변 등록
@@ -285,5 +307,32 @@ public class InquiryDAO {
         } finally {
             DBUtil.executeClose(null, pstmt, conn);
         }
+    }
+    // 관리자 대시보드용 미답변 문의 수
+    public int getPendingInquiryCount() throws Exception {
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
+    	String sql = null;
+    	int count = 0;
+
+    	try {
+    		conn = DBUtil.getConnection();
+
+    		sql = "SELECT COUNT(*) FROM inquiry WHERE inq_status='PENDING'";
+
+    		pstmt = conn.prepareStatement(sql);
+
+    		rs = pstmt.executeQuery();
+
+    		if (rs.next()) {
+    			count = rs.getInt(1);
+    		}
+
+    	} finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+
+    	return count;
     }
 }
