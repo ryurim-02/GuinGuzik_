@@ -50,7 +50,7 @@ public class JobVO {
 	public void setDays_left(long days_left) { this.days_left = days_left; }
 	public int getReport_count() {
 		return report_count;
-	}
+	} 
 
 	public void setReport_count(int report_count) {
 		this.report_count = report_count;

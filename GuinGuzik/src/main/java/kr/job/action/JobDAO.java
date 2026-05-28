@@ -640,7 +640,7 @@ public class JobDAO {
 				
 				job.setDays_left(rs.getLong("days_left"));
 				
-				list.add(job);
+				list.add(job); 
 			}
 			System.out.println(sql);
 		}catch(Exception e) {

@@ -28,4 +28,4 @@ public class BookmarkListAction implements Action{
 	    }
 	    return "jobseeker/bookmarkList.jsp";
 	}
-}
+} 

@@ -182,7 +182,7 @@ type="text/css"> --%>
 											<div class="job-badge main-status-close">마감</div>
 										</c:when>
 										<%-- 마감 3일 이내 --%>
-										<c:when test="${job.days_left <= 3}">
+								 		<c:when test="${job.days_left <= 3}">
 											<div class="job-badge main-status-open">게시중</div>
 											<div class="job-badge main-status-urgent">마감임박</div>
 										</c:when>

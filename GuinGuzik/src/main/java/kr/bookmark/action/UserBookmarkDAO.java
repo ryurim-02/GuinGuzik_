@@ -145,7 +145,7 @@ public class UserBookmarkDAO {
 	        pstmt = conn.prepareStatement(sql);
 	        pstmt.setLong(1, user_num);
 	        rs = pstmt.executeQuery();
-
+ 
 	        while (rs.next()) {
 	            UserBookmarkVO vo = new UserBookmarkVO();
 	            vo.setBm_num(rs.getLong("bm_num"));

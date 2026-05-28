@@ -107,7 +107,7 @@
 						<div class="empty-state">
 							<i class="bi bi-star"></i> 관심 공고가 없습니다.
 						</div>
-					</c:otherwise>
+					</c:otherwise> 
 				</c:choose>
 			</div>
 		</main>

@@ -23,7 +23,7 @@ public class UserBookmarkVO {
 	public void setCompany_name(String company_name) { this.company_name = company_name; }
 	public long getBm_num() {
 		return bm_num;
-	}
+	} 
 	public void setBm_num(long bm_num) {
 		this.bm_num = bm_num;
 	}

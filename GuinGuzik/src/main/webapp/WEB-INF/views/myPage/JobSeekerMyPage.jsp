@@ -71,7 +71,7 @@
     <main class="jb-main">
       <h2 class="jb-title"><i class="bi bi-house-fill"></i> 마이페이지</h2>
 
-      <div class="stat-row">
+      <div class="stat-row"> 
         <div class="stat-card" onclick="location.href='${pageContext.request.contextPath}/resume/resumeList.do'">
           <div class="stat-icon">📄</div>
           <div class="stat-num">${resumeCount != null ? resumeCount : 0}</div>
