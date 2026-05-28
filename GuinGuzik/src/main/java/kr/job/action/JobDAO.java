@@ -1,4 +1,4 @@
-package kr.job.action;
+	package kr.job.action;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -522,37 +522,38 @@ public class JobDAO {
 			}
 
 			sql = """
-					SELECT
-						jp.*,
-						cp.company_name,
-						jc.job_name,
-						jc.job_details_name,
-						jc.job_sort,
-						rc.region_name,
-						rc.region_details_name,
-						rc.region_sort
+			        SELECT
+			            jp.*,
+			            cp.company_name,
+			            jc.job_name,
+			            jc.job_details_name,
+			            jc.job_sort,
+			            rc.region_name,
+			            rc.region_details_name,
+			            rc.region_sort,
+			            TRUNC(jp.end_date) - TRUNC(SYSDATE) AS days_left
 
-					FROM job_post jp
+			        FROM job_post jp
 
-					JOIN company_profile cp
-					ON jp.company_num = cp.company_num
+			        JOIN company_profile cp
+			        ON jp.company_num = cp.company_num
 
-					JOIN job_category jc
-					ON jp.job_num = jc.job_num
+			        JOIN job_category jc
+			        ON jp.job_num = jc.job_num
 
-					JOIN region_category rc
-					ON jp.region_num = rc.region_num
+			        JOIN region_category rc
+			        ON jp.region_num = rc.region_num
 
-					WHERE jp.post_status
-					IN ('APPROVED', 'CLOSE')
-					"""
-					+ sub_sql
-					+ order_sql
-					+
-							"""
-							OFFSET ? ROWS
-							FETCH NEXT ? ROWS ONLY
-							""";
+			        WHERE jp.post_status
+			        IN ('APPROVED', 'CLOSE')
+			        """
+			        + sub_sql
+			        + order_sql
+			        +
+			                """
+			                OFFSET ? ROWS
+			                FETCH NEXT ? ROWS ONLY
+			                """;
 
 			pstmt = conn.prepareStatement(sql);
 
@@ -636,7 +637,9 @@ public class JobDAO {
 
 				job.setJob_sort(rs.getInt("job_sort"));
 				job.setRegion_sort(rs.getInt("region_sort"));
-
+				
+				job.setDays_left(rs.getLong("days_left"));
+				
 				list.add(job);
 			}
 			System.out.println(sql);

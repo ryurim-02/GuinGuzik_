@@ -44,7 +44,10 @@ public class JobVO {
 	private int applied_count;		//지원 여부
 	private int apply_count; // 지원자 수
 	private int report_count; // 신고 수
-	
+	private long days_left;
+	// getter/setter 추가
+	public long getDays_left() { return days_left; }
+	public void setDays_left(long days_left) { this.days_left = days_left; }
 	public int getReport_count() {
 		return report_count;
 	}

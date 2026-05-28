@@ -172,24 +172,31 @@ type="text/css"> --%>
 
 								<div class="job-state-wrap">
 
-									<div
-										class="job-badge main-job-status 
-									${job.post_status == 'APPROVED'
-									? 'main-status-open'
-									: 'main-status-close'}">
-
-										${job.post_status == 'APPROVED'
-									? '게시중'
-									: '마감'}</div>
+									<c:choose>
+										<%-- 마감일이 지난 경우 (days_left < 0) --%>
+										<c:when test="${job.days_left < 0}">
+											<div class="job-badge main-status-close">마감</div>
+										</c:when>
+										<%-- 기업이 수동 마감한 경우 --%>
+										<c:when test="${job.post_status == 'CLOSE'}">
+											<div class="job-badge main-status-close">마감</div>
+										</c:when>
+										<%-- 마감 3일 이내 --%>
+										<c:when test="${job.days_left <= 3}">
+											<div class="job-badge main-status-open">게시중</div>
+											<div class="job-badge main-status-urgent">마감임박</div>
+										</c:when>
+										<%-- 게시중 --%>
+										<c:otherwise>
+											<div class="job-badge main-status-open">게시중</div>
+										</c:otherwise>
+									</c:choose>
 
 									<c:if test="${appliedList.contains(job.post_num)}">
-
 										<div class="job-badge job-applied-state">지원완료</div>
-
 									</c:if>
 
 								</div>
-
 								<div class="main-job-title">${job.post_title}</div>
 
 								<div class="main-job-salary">연봉 ${job.post_salary}원</div>

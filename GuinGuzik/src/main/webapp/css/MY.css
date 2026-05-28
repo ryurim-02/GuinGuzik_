@@ -2539,3 +2539,12 @@ body {
     background: #fff;
     border-top: 1px solid #f3f4f6;
 }
+.main-status-urgent {
+    background: #fff0f0;
+    color: #e53e3e;
+    border: 1px solid #fca5a5;
+}
+.main-status-close {
+    background: #f1f5f9;
+    color: #94a3b8;
+}
