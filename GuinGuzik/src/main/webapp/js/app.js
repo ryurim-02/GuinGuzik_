@@ -880,6 +880,10 @@ function loadNotificationList(modal) {
 					case "ADMIN_JOB_REPORT":
 						icon = "🚨";
 						break;
+						
+					case "RESUME_VIEW":
+						icon = "👀";
+						break;
 				}
 
 				html += `
