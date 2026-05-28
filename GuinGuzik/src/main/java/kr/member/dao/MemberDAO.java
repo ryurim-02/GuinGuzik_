@@ -832,4 +832,36 @@ public class MemberDAO {
 		}
 		return result;
 	}
+	
+	// ══════════════════════════════════════════
+	// 알림 받을 회원번호 목록 조회 메서드
+	// ══════════════════════════════════════════
+	
+	public List<Integer> getNotificationTargetUsers() throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<Integer> list = new ArrayList<Integer>();
+
+		String sql = """
+			SELECT user_num
+			FROM user_account
+			WHERE user_auth IN (2, 3)
+		""";
+
+		try {
+			conn = DBUtil.getConnection();
+			pstmt = conn.prepareStatement(sql);
+			rs = pstmt.executeQuery();
+
+			while(rs.next()) {
+				list.add(rs.getInt("user_num"));
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return list;
+	}
 }

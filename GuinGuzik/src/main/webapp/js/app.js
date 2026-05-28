@@ -884,6 +884,10 @@ function loadNotificationList(modal) {
 					case "RESUME_VIEW":
 						icon = "👀";
 						break;
+						
+					case "NOTICE_CREATED":
+						icon = "📢";
+						break;
 				}
 
 				html += `
