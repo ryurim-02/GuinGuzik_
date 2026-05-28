@@ -12,8 +12,11 @@
 <style>
 /* 통계 카드 */
 .stat-row {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 14px; margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+  margin-top: 0;
 }
 .stat-card {
   background: #fff; border-radius: 12px; padding: 24px 16px;
@@ -50,7 +53,7 @@
 
   <div class="wrap">
 
-    <!-- 사이드바 (resumeList와 동일한 방식) -->
+    <!-- 사이드바 -->
     <aside class="jb-sidebar">
       <div class="jb-profile">
         <div class="jb-avatar"><i class="bi bi-person-fill"></i></div>
@@ -69,7 +72,10 @@
     </aside>
 
     <main class="jb-main">
-      <h2 class="jb-title"><i class="bi bi-house-fill"></i> 마이페이지</h2>
+
+      <div class="main-header">
+        <div class="main-title"><i class="bi bi-house-fill"></i> 마이페이지</div>
+      </div>
 
       <div class="stat-row">
         <div class="stat-card" onclick="location.href='${pageContext.request.contextPath}/resume/resumeList.do'">
@@ -119,9 +125,10 @@
               </c:otherwise>
             </c:choose>
           </tbody>
-        </table> 
+        </table>
         <div class="panel-foot"><a href="${pageContext.request.contextPath}/jobseeker/applicationList.do">전체 보기 →</a></div>
       </div>
+
     </main>
 
   </div>

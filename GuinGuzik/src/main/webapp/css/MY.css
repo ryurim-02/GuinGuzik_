@@ -2548,3 +2548,6 @@ body {
     background: #f1f5f9;
     color: #94a3b8;
 }
+.main-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.main-title { font-size: 24px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 10px; }
+.main-title i { color: #2c5fff; }

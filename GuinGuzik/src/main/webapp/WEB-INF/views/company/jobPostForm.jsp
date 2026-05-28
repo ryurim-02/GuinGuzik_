@@ -221,9 +221,9 @@ $(function(){
 
 		<div class="content-area">
 
-			<h2 class="recruit-title">
-				<i class="bi bi-pencil-square"></i> 채용공고 등록
-			</h2>
+			<div class="main-header">
+    			<div class="main-title"><i class="bi bi-pencil-square"></i> 채용공고 등록</div>
+			</div>
 
 			<div class="recruit-card">
 
