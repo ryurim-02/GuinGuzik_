@@ -19,6 +19,11 @@ public class CompanyInquiryListAction implements Action {
             return "redirect:/company/companyLoginForm.do";
         }
 
+        // 승인/Y 또는 반려/Y 만 접근 가능
+        if (!CompanyAuthUtil.canAccessGeneral(session)) {
+            return CompanyAuthUtil.denyAccess(request);
+        }
+
         int user_num = ((Number) session.getAttribute("user_num")).intValue();
 
         // 페이징

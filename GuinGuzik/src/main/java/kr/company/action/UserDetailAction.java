@@ -30,6 +30,13 @@ public class UserDetailAction implements Action {
             return StringUtil.parseJSON(request, map);
         }
 
+        // 승인/Y 또는 반려/Y 만 접근 가능
+        if (!CompanyAuthUtil.canAccessGeneral(session)) {
+            map.put("result", "ERROR");
+            map.put("msg", "접근 권한이 없습니다.");
+            return StringUtil.parseJSON(request, map);
+        }
+
         long user_num = Long.parseLong(request.getParameter("user_num"));
 
         ResumeDAO resumeDAO = ResumeDAO.getInstance();

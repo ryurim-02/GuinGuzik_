@@ -19,6 +19,11 @@ public class CompanyModifyAction implements Action {
 
         long company_num = (Long) session.getAttribute("user_num");
 
+        // 정보수정 접근 가능 여부 체크 (반려/N 또는 승인/Y 만)
+        if (!CompanyAuthUtil.canModify(session)) {
+            return CompanyAuthUtil.denyAccess(request);
+        }
+
         CompanyDAO dao = CompanyDAO.companyInstance();
         CompanyVO current = dao.getCompany(company_num);
 

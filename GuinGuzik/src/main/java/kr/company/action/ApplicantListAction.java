@@ -23,6 +23,11 @@ public class ApplicantListAction implements Action {
             return "redirect:/company/companyLoginForm.do";
         }
 
+        // 승인/Y 또는 반려/Y 만 접근 가능
+        if (!CompanyAuthUtil.canAccessGeneral(session)) {
+            return CompanyAuthUtil.denyAccess(request);
+        }
+
         long company_num = (Long) session.getAttribute("user_num");
 
         String pageStr = request.getParameter("pageNum");
