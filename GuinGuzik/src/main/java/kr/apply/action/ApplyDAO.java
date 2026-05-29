@@ -420,5 +420,50 @@ public class ApplyDAO {
 	        DBUtil.executeClose(null, pstmt, conn);
 	    }
 	}
+	
+	
+	// 지원번호로 알림 생성에 필요한 정보 조회
+	public ApplyVO getApplyInfoForNotification(long apply_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    ApplyVO vo = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = """
+	            SELECT a.apply_num,
+	                   a.post_num,
+	                   a.user_num,
+	                   a.apply_status,
+	                   jp.post_title,
+	                   cp.company_name
+	            FROM job_application a
+	            JOIN job_post jp ON a.post_num = jp.post_num
+	            LEFT JOIN company_profile cp ON jp.company_num = cp.company_num
+	            WHERE a.apply_num = ?
+	            """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, apply_num);
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+	            vo = new ApplyVO();
+	            vo.setApply_num(rs.getLong("apply_num"));
+	            vo.setPost_num(rs.getLong("post_num"));
+	            vo.setUser_num(rs.getLong("user_num"));
+	            vo.setApply_status(rs.getString("apply_status"));
+	            vo.setPost_title(rs.getString("post_title"));
+	            vo.setCompany_name(rs.getString("company_name"));
+	        }
+
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return vo;
+	}
 }
  
