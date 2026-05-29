@@ -23,12 +23,16 @@ public class AdminJobReportStatusAction implements Action {
 		if(report_status == null || "".equals(report_status)) {
 			report_status = "대기";
 		}
-		
+
 		String pageNum = request.getParameter("pageNum");
 		String keyfield = request.getParameter("keyfield");
 		String keyword = request.getParameter("keyword");
 		String post_status = request.getParameter("post_status");
 		String scrollY = request.getParameter("scrollY");
+
+		// 공고 상세 페이지에서 처리했는지 구분
+		String returnPage = request.getParameter("returnPage");
+		String adminPanel = request.getParameter("adminPanel");
 
 		if(pageNum == null || "".equals(pageNum)) {
 			pageNum = "1";
@@ -44,6 +48,9 @@ public class AdminJobReportStatusAction implements Action {
 		}
 		if(scrollY == null || "".equals(scrollY)) {
 			scrollY = "0";
+		}
+		if(adminPanel == null || "".equals(adminPanel)) {
+			adminPanel = "report";
 		}
 
 		JobDAO dao = JobDAO.getJobInstance();
@@ -76,6 +83,13 @@ public class AdminJobReportStatusAction implements Action {
 			NotificationSocket.sendNotification(receiver_num);
 		}
 
+		// 공고 상세 페이지에서 신고 처리한 경우
+		if("jobDetail".equals(returnPage)) {
+			return "redirect:/job/jobDetail.do?post_num=" + post_num
+					+ "&adminPanel=" + URLEncoder.encode(adminPanel, "UTF-8");
+		}
+
+		// 기존 사이드바 신고 내역 페이지에서 처리한 경우
 		return "redirect:/admin/adminJobReport.do?post_num=" + post_num
 				+ "&pageNum=" + pageNum
 				+ "&keyfield=" + URLEncoder.encode(keyfield, "UTF-8")
