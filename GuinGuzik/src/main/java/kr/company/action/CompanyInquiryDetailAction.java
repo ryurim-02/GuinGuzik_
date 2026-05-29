@@ -27,7 +27,7 @@ public class CompanyInquiryDetailAction implements Action {
         if (inquiry == null || inquiry.getUser_num() != user_num) {
             request.setAttribute("notice_msg", "잘못된 접근입니다.");
             request.setAttribute("notice_url",
-                request.getContextPath() + "/inquiry/companyInquiryList.do");
+                request.getContextPath() + "/company/companyInquiryList.do");
             return "common/alert_view.jsp";
         }
 

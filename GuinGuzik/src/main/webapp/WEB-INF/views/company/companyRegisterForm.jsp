@@ -92,21 +92,20 @@
 			<li>
 			<label>직무 카테고리</label>
 
-			<!-- 직무 대분류 -->
+			<!-- 직무 대분류 (항상 표시) -->
 			<select id="mainJobCategory">
 				<option value="">대분류 선택</option>
-
 				<c:forEach var="jobMain" items="${jobMainList}">
-					<option value="${jobMain.job_sort}">
-						${jobMain.job_name}
-					</option>
+					<c:if test="${jobMain.job_sort != 0}">
+						<option value="${jobMain.job_sort}">${jobMain.job_name}</option>
+					</c:if>
 				</c:forEach>
+				<option value="0">기타</option>
 			</select>
 
-			<!-- 직무 소분류 -->
-			<select id="subJobCategory">
+			<!-- 직무 소분류 (대분류 기타 선택 시 hide) -->
+			<select id="subJobCategory" name="job_num">
 				<option value="">소분류 선택</option>
-
 				<c:forEach var="job" items="${jobList}">
 					<option value="${job.job_num}"
 							data-sort="${job.job_sort}"
@@ -116,8 +115,29 @@
 				</c:forEach>
 			</select>
 
-			<div id="etcBox1" style="display:none">
-				<input type="text" id="etcInput1" placeholder="직접입력">
+			<!-- 대분류 기타 선택 시 등장 -->
+			<div id="jobEtcBox" style="display:none; margin-top:8px;">
+				<!-- 대분류 select2 -->
+				<select id="jobEtcMainSelect">
+					<option value="">대분류 선택</option>
+					<c:forEach var="jobMain" items="${jobMainList}">
+						<c:if test="${jobMain.job_sort != 0}">
+							<option value="${jobMain.job_sort}">${jobMain.job_name}</option>
+						</c:if>
+					</c:forEach>
+					<option value="ETC_MAIN">기타 (직접입력)</option>
+				</select>
+				<!-- 소분류 텍스트 input (대분류 선택 후 등장) -->
+				<input type="text" id="jobEtcDetailsInput" name="job_add_details_name"
+					   placeholder="소분류 직접 입력" style="display:none;" disabled>
+				<!-- 대분류도 기타 선택 시 등장 -->
+				<div id="jobEtcMainBox" style="display:none; margin-top:8px;">
+					<input type="text" id="jobEtcMainInput" name="job_add_name"
+						   placeholder="대분류 직접 입력" disabled>
+				</div>
+				<input type="hidden" id="jobAddNameHidden" name="job_add_name" disabled>
+				<input type="hidden" id="jobEtcNumHidden" name="job_num" value="101" disabled>
+				<input type="hidden" name="is_job_etc" value="Y" disabled id="isJobEtcHidden">
 			</div>
 			</li>
 			
@@ -136,7 +156,7 @@
 			</select>
 
 			<!-- 지역 소분류 -->
-			<select id="subRegionCategory">
+			<select id="subRegionCategory" name="region_num">
 				<option value="">소분류 선택</option>
 
 				<c:forEach var="region" items="${regionList}">
@@ -169,17 +189,65 @@ $(function(){
 
 let checkId = 0;
 
-/* 직무 카테고리 */
+/* ── 기타 영역 표시/숨김 함수 (var로 선언해야 스코프 문제 없음) ── */
+var showJobEtcBox = function() {
+	$('#jobEtcBox').show();
+	$('#jobEtcNumHidden').prop('disabled', false);
+	$('#isJobEtcHidden').prop('disabled', false);
+	$('#subJobCategory').prop('disabled', true);
+};
+
+var hideJobEtcBox = function() {
+	$('#jobEtcBox').hide();
+	$('#jobEtcNumHidden').prop('disabled', true);
+	$('#isJobEtcHidden').prop('disabled', true);
+	$('#subJobCategory').prop('disabled', false);
+	$('#jobEtcMainSelect').val('');
+	$('#jobEtcMainInput').val('').prop('disabled', true);
+	$('#jobEtcMainBox').hide();
+	$('#jobAddNameHidden').val('').prop('disabled', true);
+	$('#jobEtcDetailsInput').val('').hide().prop('disabled', true);
+};
+
+// 초기화
+hideJobEtcBox();
+
+/* 직무 대분류 변경 */
 $('#mainJobCategory').change(function(){
+	var sel = $(this).val();
+	if (sel === '0') {
+		$('#subJobCategory').hide().val('');
+		showJobEtcBox();
+	} else {
+		$('#subJobCategory').show();
+		$('#subJobCategory option').hide();
+		$('#subJobCategory option:first').show();
+		$('#subJobCategory option[data-sort="' + sel + '"]').show();
+		$('#subJobCategory').val('');
+		hideJobEtcBox();
+	}
+});
 
-	let sort = $(this).val();
-
-	$('#subJobCategory option').hide();
-	$('#subJobCategory option:first').show();
-
-	$('#subJobCategory option[data-sort="' + sort + '"]').show();
-
-	$('#subJobCategory').val('');
+/* 기타 영역의 대분류 select 변경 */
+$('#jobEtcMainSelect').change(function(){
+	var val = $(this).val();
+	$('#jobEtcDetailsInput').val('');
+	if (val === '') {
+		$('#jobEtcDetailsInput').hide().prop('disabled', true);
+		$('#jobEtcMainBox').hide();
+		$('#jobEtcMainInput').val('').prop('disabled', true);
+		$('#jobAddNameHidden').val('').prop('disabled', true);
+	} else if (val === 'ETC_MAIN') {
+		$('#jobEtcMainBox').show();
+		$('#jobEtcMainInput').prop('disabled', false);
+		$('#jobAddNameHidden').prop('disabled', true);
+		$('#jobEtcDetailsInput').show().prop('disabled', false);
+	} else {
+		$('#jobEtcMainBox').hide();
+		$('#jobEtcMainInput').val('').prop('disabled', true);
+		$('#jobAddNameHidden').val($('#jobEtcMainSelect option:selected').text()).prop('disabled', false);
+		$('#jobEtcDetailsInput').show().prop('disabled', false);
+	}
 });
 
 /* 지역 카테고리 */

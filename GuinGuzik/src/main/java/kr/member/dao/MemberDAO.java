@@ -21,10 +21,11 @@ public class MemberDAO {
 	// USER_ACCOUNT : USER_NUM(PK), USER_ID, USER_AUTH
 	// USER_DETAIL  : USER_NUM(FK), USER_ID, USER_PASSWD, USER_NAME ...
 	// ══════════════════════════════════════════
-	public void insertMember(MemberVO member) throws Exception {
+	public long insertMember(MemberVO member) throws Exception {
 		Connection conn = null;
-		PreparedStatement pstmt  = null;
-		PreparedStatement pstmt2 = null;
+		PreparedStatement pstmt1 = null; // 시퀀스 채번
+		PreparedStatement pstmt2 = null; // USER_ACCOUNT INSERT
+		PreparedStatement pstmt3 = null; // USER_DETAIL INSERT
 		ResultSet rs = null;
 		long user_num = 0;
 		int cnt = 0;
@@ -34,19 +35,21 @@ public class MemberDAO {
 			conn.setAutoCommit(false);
 
 			// 1) 시퀀스로 user_num 채번
-			pstmt = conn.prepareStatement("SELECT USER_SEQ.NEXTVAL FROM dual");
-			rs = pstmt.executeQuery();
+			pstmt1 = conn.prepareStatement("SELECT USER_SEQ.NEXTVAL FROM dual");
+			rs = pstmt1.executeQuery();
 			if (rs.next()) user_num = rs.getLong(1);
+			rs.close(); rs = null;
+			pstmt1.close(); pstmt1 = null;
 
 			// 2) USER_ACCOUNT INSERT (auth=2: 구직자)
-			pstmt = conn.prepareStatement(
+			pstmt2 = conn.prepareStatement(
 				"INSERT INTO USER_ACCOUNT (USER_NUM, USER_ID, USER_AUTH) VALUES (?, ?, 2)");
-			pstmt.setLong(1, user_num);
-			pstmt.setString(2, member.getUser_id());
-			pstmt.executeUpdate();
+			pstmt2.setLong(1, user_num);
+			pstmt2.setString(2, member.getUser_id());
+			pstmt2.executeUpdate();
 
-			// 3) USER_DETAIL INSERT (★ JOB_NUM, REGION_NUM 추가)
-			pstmt2 = conn.prepareStatement("""
+			// 3) USER_DETAIL INSERT
+			pstmt3 = conn.prepareStatement("""
 					INSERT INTO USER_DETAIL
 					(USER_NUM, USER_ID, USER_PASSWD, USER_NAME, USER_EMAIL,
 					 USER_BIRTH_DT, USER_PHONE, USER_ZIPCODE, USER_ADDR1, USER_ADDR2,
@@ -54,19 +57,19 @@ public class MemberDAO {
 					VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE)
 					""");
 			cnt = 0;
-			pstmt2.setLong(++cnt, user_num);
-			pstmt2.setString(++cnt, member.getUser_id());
-			pstmt2.setString(++cnt, member.getUser_passwd());
-			pstmt2.setString(++cnt, member.getUser_name());
-			pstmt2.setString(++cnt, member.getUser_email());
-			pstmt2.setString(++cnt, member.getUser_birth_dt());
-			pstmt2.setString(++cnt, member.getUser_phone());
-			pstmt2.setString(++cnt, member.getUser_zipcode());
-			pstmt2.setString(++cnt, member.getUser_addr1());
-			pstmt2.setString(++cnt, member.getUser_addr2());
-			pstmt2.setInt(++cnt, member.getJob_num());       // ★ 직무 소분류 번호
-			pstmt2.setInt(++cnt, member.getRegion_num());    // ★ 지역 소분류 번호
-			pstmt2.executeUpdate();
+			pstmt3.setLong(++cnt, user_num);
+			pstmt3.setString(++cnt, member.getUser_id());
+			pstmt3.setString(++cnt, member.getUser_passwd());
+			pstmt3.setString(++cnt, member.getUser_name());
+			pstmt3.setString(++cnt, member.getUser_email());
+			pstmt3.setString(++cnt, member.getUser_birth_dt());
+			pstmt3.setString(++cnt, member.getUser_phone());
+			pstmt3.setString(++cnt, member.getUser_zipcode());
+			pstmt3.setString(++cnt, member.getUser_addr1());
+			pstmt3.setString(++cnt, member.getUser_addr2());
+			pstmt3.setInt(++cnt, member.getJob_num());
+			pstmt3.setInt(++cnt, member.getRegion_num());
+			pstmt3.executeUpdate();
 
 			conn.commit();
 
@@ -74,9 +77,12 @@ public class MemberDAO {
 			if (conn != null) conn.rollback();
 			throw new Exception(e);
 		} finally {
-			DBUtil.executeClose(rs,   pstmt,  null);
-			DBUtil.executeClose(null, pstmt2, conn);
+			if (rs    != null) try { rs.close();     } catch (Exception ignore) {}
+			if (pstmt1 != null) try { pstmt1.close(); } catch (Exception ignore) {}
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(null, pstmt3, conn);
 		}
+		return user_num;
 	}
 
 	// ══════════════════════════════════════════

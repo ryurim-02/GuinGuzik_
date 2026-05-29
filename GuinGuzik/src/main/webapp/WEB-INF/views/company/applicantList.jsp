@@ -15,6 +15,7 @@
 	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet"
 	href="${pageContext.request.contextPath}/css/MY.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
 	<jsp:include page="/WEB-INF/views/common/header.jsp" />
@@ -88,8 +89,9 @@
 										<td>
 											<button class="btn-icon btn-bookmark"
 												data-user-num="${ap.user_num}"
-												onclick="toggleBookmark(this)">
-												<i class="bi bi-bookmark"></i>
+												data-bookmarked="${ap.is_bookmarked == 'Y' ? 'true' : 'false'}">
+												<img src="${pageContext.request.contextPath}/images/${ap.is_bookmarked == 'Y' ? 'bookmarked.png' : 'unbookmark.png'}"
+													alt="북마크" class="bookmark-img" width="20" height="20">
 											</button>
 										</td>
 										<td>
@@ -147,27 +149,40 @@ function changeStatus(apply_num, status) {
 	document.getElementById("statusForm").submit();
 }
 
-function toggleBookmark(btn) {
-    const userNum = btn.dataset.userNum;
-    fetch('${pageContext.request.contextPath}/bookmark/companyBookmarkToggle.do', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'user_num=' + userNum
-    })
-    .then(res => res.json())
-    .then(data => {
-        if (data.result === 'OK') {
-            const icon = btn.querySelector('i');
-            if (data.bookmarked) {
-                icon.className = 'bi bi-bookmark-fill';
-                btn.classList.add('bookmarked');
-            } else {
-                icon.className = 'bi bi-bookmark';
-                btn.classList.remove('bookmarked');
+$(function() {
+    /* ── 북마크 토글 ── */
+    $(document).on('click', '.btn-bookmark', function() {
+        const $btn    = $(this);
+        const userNum = $btn.data('user-num');
+        const ctx     = '${pageContext.request.contextPath}';
+
+        $.ajax({
+            url     : ctx + '/bookmark/companyBookmarkToggle.do',
+            type    : 'POST',
+            data    : { user_num: userNum },
+            dataType: 'json',
+            success: function(data) {
+                if (data.result === 'OK') {
+                    // 같은 user_num을 가진 모든 북마크 버튼 동기화
+                    $('.btn-bookmark[data-user-num="' + userNum + '"]').each(function() {
+                        const $b = $(this);
+                        const $i = $b.find('.bookmark-img');
+                        if (data.bookmarked) {
+                            $i.attr('src', ctx + '/images/bookmarked.png');
+                            $b.data('bookmarked', 'true').addClass('bookmarked');
+                        } else {
+                            $i.attr('src', ctx + '/images/unbookmark.png');
+                            $b.data('bookmarked', 'false').removeClass('bookmarked');
+                        }
+                    });
+                }
+            },
+            error: function() {
+                alert('북마크 처리 중 오류가 발생했습니다.');
             }
-        }
+        });
     });
-}
+});
 
 function startChat(userNum, postNum) {
     fetch('${pageContext.request.contextPath}/chat/startChat.do', {

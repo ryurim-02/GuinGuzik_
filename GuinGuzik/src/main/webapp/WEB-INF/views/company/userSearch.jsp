@@ -108,10 +108,11 @@
                                 <td>${u.job_details_name}</td>
                                 <td>${u.region_details_name}</td>
                                 <td>
-                                    <button class="btn-icon ${u.is_bookmarked == 'Y' ? 'bookmarked' : ''}"
+                                    <button class="btn-icon btn-bookmark ${u.is_bookmarked == 'Y' ? 'bookmarked' : ''}"
                                             data-user-num="${u.user_num}"
-                                            onclick="toggleBookmark(this)">
-                                        <i class="bi ${u.is_bookmarked == 'Y' ? 'bi-bookmark-fill' : 'bi-bookmark'}"></i>
+                                            data-bookmarked="${u.is_bookmarked == 'Y' ? 'true' : 'false'}">
+                                        <img src="${pageContext.request.contextPath}/images/${u.is_bookmarked == 'Y' ? 'bookmarked.png' : 'unbookmark.png'}"
+                                             alt="북마크" class="bookmark-img" width="20" height="20">
                                     </button>
                                 </td>
                                 <td>
@@ -211,27 +212,32 @@ function updateRegionSub() {
 }
 
 /* ── 북마크 토글 ── */
-function toggleBookmark(btn) {
-    const $btn    = $(btn);
+$(document).on('click', '.btn-bookmark', function() {
+    const $btn    = $(this);
     const userNum = $btn.data('user-num');
+    const $img    = $btn.find('.bookmark-img');
+
     $.ajax({
-        url  : ctx + '/bookmark/companyBookmarkToggle.do',
-        type : 'POST',
-        data : { user_num: userNum },
+        url     : ctx + '/bookmark/companyBookmarkToggle.do',
+        type    : 'POST',
+        data    : { user_num: userNum },
+        dataType: 'json',
         success: function(data) {
             if (data.result === 'OK') {
-                const $icon = $btn.find('i');
                 if (data.bookmarked) {
-                    $icon.attr('class', 'bi bi-bookmark-fill');
-                    $btn.addClass('bookmarked');
+                    $img.attr('src', ctx + '/images/bookmarked.png');
+                    $btn.data('bookmarked', 'true').addClass('bookmarked');
                 } else {
-                    $icon.attr('class', 'bi bi-bookmark');
-                    $btn.removeClass('bookmarked');
+                    $img.attr('src', ctx + '/images/unbookmark.png');
+                    $btn.data('bookmarked', 'false').removeClass('bookmarked');
                 }
             }
+        },
+        error: function() {
+            alert('북마크 처리 중 오류가 발생했습니다.');
         }
     });
-}
+});
 
 /* ── 이력서 모달 ── */
 function openResumeModal(userNum) {

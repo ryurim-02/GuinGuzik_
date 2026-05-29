@@ -110,12 +110,16 @@
         <!-- 직무 카테고리 (JOB_NUM) -->
         <div class="form-group">
           <label>직무 카테고리 <span class="star">★</span></label>
+
           <div class="category-flex">
             <select id="mainJobCategory" name="job_sort">
               <option value="">대분류 선택</option>
               <c:forEach var="jobMain" items="${jobMainList}">
-                <option value="${jobMain.job_sort}">${jobMain.job_name}</option>
+                <c:if test="${jobMain.job_sort != 0}">
+                  <option value="${jobMain.job_sort}">${jobMain.job_name}</option>
+                </c:if>
               </c:forEach>
+              <option value="0">기타</option>
             </select>
             <select id="subJobCategory" name="job_num">
               <option value="">소분류 선택</option>
@@ -125,6 +129,32 @@
               </c:forEach>
             </select>
           </div>
+
+          <%-- 대분류 기타 선택 시 등장 --%>
+          <div id="jobEtcBox" style="display:none; margin-top:8px;">
+            <div class="category-flex">
+              <select id="jobEtcMainSelect">
+                <option value="">대분류 선택</option>
+                <c:forEach var="jobMain" items="${jobMainList}">
+                  <c:if test="${jobMain.job_sort != 0}">
+                    <option value="${jobMain.job_sort}">${jobMain.job_name}</option>
+                  </c:if>
+                </c:forEach>
+                <option value="ETC_MAIN">기타 (직접입력)</option>
+              </select>
+              <input type="text" id="jobEtcDetailsInput" name="job_add_details_name"
+                     placeholder="소분류 직접 입력" style="display:none;" disabled>
+            </div>
+            <%-- step2 대분류에서 기타 선택 시 등장 --%>
+            <div id="jobEtcMainBox" style="display:none; margin-top:8px;">
+              <input type="text" id="jobEtcMainInput" name="job_add_name"
+                     placeholder="대분류 직접 입력" disabled>
+            </div>
+            <input type="hidden" id="jobAddNameHidden" name="job_add_name" disabled>
+            <input type="hidden" id="jobEtcNumHidden" name="job_num" value="101" disabled>
+            <input type="hidden" name="is_job_etc" value="Y" disabled id="isJobEtcHidden">
+          </div>
+
           <div id="msg_job" class="err-msg"></div>
         </div>
 
@@ -215,22 +245,69 @@
       else                      $(this).val(val.slice(0,3)+'-'+val.slice(3,7)+'-'+val.slice(7,11));
     });
 
-    /* ── 직무 카테고리 필터링 ── */
+    /* ── 기타 영역 표시 ── */
+    var showJobEtcBox = function() {
+      $('#jobEtcBox').show();
+      $('#jobEtcNumHidden').prop('disabled', false);
+      $('#isJobEtcHidden').prop('disabled', false);
+      $('#subJobCategory').prop('disabled', true);
+    };
+
+    /* ── 기타 영역 숨기기 및 초기화 ── */
+    var hideJobEtcBox = function() {
+      $('#jobEtcBox').hide();
+      $('#jobEtcNumHidden').prop('disabled', true);
+      $('#isJobEtcHidden').prop('disabled', true);
+      $('#subJobCategory').prop('disabled', false);
+      $('#jobEtcMainSelect').val('');
+      $('#jobEtcMainInput').val('').prop('disabled', true);
+      $('#jobEtcMainBox').hide();
+      $('#jobAddNameHidden').val('').prop('disabled', true);
+      $('#jobEtcDetailsInput').val('').hide().prop('disabled', true);
+    };
+
+    // 초기화
+    hideJobEtcBox();
+
+    /* ── 직무 대분류 변경 ── */
     $('#mainJobCategory').change(function() {
       var sel = $(this).val();
-      // 에러 초기화
       $(this).removeClass('field-error');
       $('#subJobCategory').removeClass('field-error');
       $('#msg_job').hide();
-      // 소분류 필터
-      $('#subJobCategory').val('').find('option').each(function() {
-        $(this).toggle($(this).val() === '' || $(this).data('sort') == sel);
-      });
+
+      if (sel === '0') {
+        $('#subJobCategory').hide().val('');
+        showJobEtcBox();
+      } else {
+        $('#subJobCategory').show();
+        $('#subJobCategory').val('').find('option').each(function() {
+          $(this).toggle($(this).val() === '' || $(this).data('sort') == sel);
+        });
+        hideJobEtcBox();
+      }
     });
-    $('#subJobCategory').change(function() {
-      if ($(this).val()) {
-        $(this).removeClass('field-error');
-        $('#msg_job').hide();
+
+    /* ── 기타 영역의 대분류 select 변경 ── */
+    $('#jobEtcMainSelect').change(function() {
+      var val = $(this).val();
+      $('#jobEtcDetailsInput').val('');
+
+      if (val === '') {
+        $('#jobEtcDetailsInput').hide().prop('disabled', true);
+        $('#jobEtcMainBox').hide();
+        $('#jobEtcMainInput').val('').prop('disabled', true);
+        $('#jobAddNameHidden').val('').prop('disabled', true);
+      } else if (val === 'ETC_MAIN') {
+        $('#jobEtcMainBox').show();
+        $('#jobEtcMainInput').prop('disabled', false);
+        $('#jobAddNameHidden').prop('disabled', true);
+        $('#jobEtcDetailsInput').show().prop('disabled', false);
+      } else {
+        $('#jobEtcMainBox').hide();
+        $('#jobEtcMainInput').val('').prop('disabled', true);
+        $('#jobAddNameHidden').val($('#jobEtcMainSelect option:selected').text()).prop('disabled', false);
+        $('#jobEtcDetailsInput').show().prop('disabled', false);
       }
     });
 
@@ -322,13 +399,33 @@
         $('#msg_addr').hide();
       }
 
-      // 직무 카테고리 대분류
-      if (!$('#mainJobCategory').val()) {
+      // 직무 카테고리 유효성 검사
+      var mainJob   = $('#mainJobCategory').val();
+      var isEtcMode = $('#jobEtcBox').is(':visible');
+
+      if (!mainJob) {
         $('#mainJobCategory').addClass('field-error');
         $('#msg_job').text('직무 대분류를 선택하세요.').show();
         isValid = false;
+      } else if (isEtcMode) {
+        var etcMain = $('#jobEtcMainSelect').val();
+        if (!etcMain) {
+          $('#jobEtcMainSelect').addClass('field-error');
+          $('#msg_job').text('직무 대분류를 선택하세요.').show();
+          isValid = false;
+        } else if (etcMain === 'ETC_MAIN' && !$('#jobEtcMainInput').val().trim()) {
+          $('#jobEtcMainInput').addClass('field-error');
+          $('#msg_job').text('직무 대분류 이름을 입력하세요.').show();
+          isValid = false;
+        } else if (!$('#jobEtcDetailsInput').val().trim()) {
+          $('#jobEtcDetailsInput').addClass('field-error');
+          $('#msg_job').text('직무 소분류를 입력하세요.').show();
+          isValid = false;
+        } else {
+          $('#jobEtcMainSelect, #jobEtcMainInput, #jobEtcDetailsInput').removeClass('field-error');
+          $('#msg_job').hide();
+        }
       } else if (!$('#subJobCategory').val()) {
-        // 소분류
         $('#subJobCategory').addClass('field-error');
         $('#msg_job').text('직무 소분류를 선택하세요.').show();
         isValid = false;

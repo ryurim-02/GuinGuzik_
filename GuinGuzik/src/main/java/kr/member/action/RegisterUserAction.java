@@ -4,6 +4,8 @@ import org.mindrot.jbcrypt.BCrypt;
  
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import kr.category.action.JobAddDAO;
+import kr.category.action.JobAddVO;
 import kr.controller.Action;
 import kr.member.dao.MemberDAO;
 import kr.member.dao.MemberVO;
@@ -25,11 +27,20 @@ public class RegisterUserAction implements Action {
 		member.setUser_addr2(request.getParameter("user_addr2"));
 		member.setUser_birth_dt(request.getParameter("user_birth_dt"));
  
-		// 직무·지역 카테고리 (소분류 번호)
-		String jobNum    = request.getParameter("job_num");
+		// ── 직무 카테고리 처리 ──────────────────────────────────────
+		// 기타 여부는 is_job_etc=Y 파라미터로 판별 (job_num=101이 전송되더라도 확실히 구분)
+		boolean isJobEtc = "Y".equals(request.getParameter("is_job_etc"));
+		String jobNumStr = request.getParameter("job_num");
+		if (!isJobEtc && jobNumStr != null && !jobNumStr.trim().isEmpty()) {
+			member.setJob_num(Integer.parseInt(jobNumStr));
+		} else {
+			member.setJob_num(101); // 기타 (job_category.job_num = 101)
+		}
+
+		// 지역 카테고리
 		String regionNum = request.getParameter("region_num");
-		if (jobNum    != null && !jobNum.trim().isEmpty())    member.setJob_num(Integer.parseInt(jobNum));
-		if (regionNum != null && !regionNum.trim().isEmpty()) member.setRegion_num(Integer.parseInt(regionNum));
+		if (regionNum != null && !regionNum.trim().isEmpty())
+			member.setRegion_num(Integer.parseInt(regionNum));
  
 		// 비밀번호 BCrypt 해시
 		String hashedPassword = BCrypt.hashpw(
@@ -43,8 +54,27 @@ public class RegisterUserAction implements Action {
 		System.out.println("[RegisterUserAction] reg_num : " + member.getRegion_num());
  
 		MemberDAO dao = MemberDAO.getInstance();
-		dao.insertMember(member);
+		long user_num = dao.insertMember(member); // ★ user_num 반환받기
  
+		// ── 직무 추가 요청 처리 (기타 선택 시) ─────────────────────
+		if (isJobEtc) {
+			String jobAddName        = request.getParameter("job_add_name");        // 대분류
+			String jobAddDetailsName = request.getParameter("job_add_details_name"); // 소분류 (null 가능)
+
+			if (jobAddName != null && !jobAddName.trim().isEmpty()) {
+				JobAddVO jobAddVO = new JobAddVO();
+				jobAddVO.setUser_num(user_num);
+				jobAddVO.setJob_add_name(jobAddName.trim());
+				// 소분류: 입력했으면 저장, 없으면 null
+				if (jobAddDetailsName != null && !jobAddDetailsName.trim().isEmpty()) {
+					jobAddVO.setJob_add_details_name(jobAddDetailsName.trim());
+				}
+				JobAddDAO.getInstance().insertJobAdd(jobAddVO);
+				System.out.println("[RegisterUserAction] 직무추가요청 - 대분류: " + jobAddName
+						+ ", 소분류: " + jobAddDetailsName);
+			}
+		}
+
 		request.setAttribute("result_title", "회원 가입 완료");
 		request.setAttribute("result_msg",   "회원 가입이 완료되었습니다.");
 		request.setAttribute("result_url",   request.getContextPath() + "/main/main.do");

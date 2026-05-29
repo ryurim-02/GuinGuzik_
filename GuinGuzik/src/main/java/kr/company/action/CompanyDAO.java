@@ -209,10 +209,13 @@ public class CompanyDAO {
 	// ══════════════════════════════════════════
 	// 회사 가입
 	// ══════════════════════════════════════════
-	public void companyRegister(CompanyVO company) throws Exception {
+	public long companyRegister(CompanyVO company) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt  = null;
 		PreparedStatement pstmt2 = null;
+		PreparedStatement pstmt3 = null;
+		ResultSet rs = null;
+		long user_num = 0;
 		int cnt = 0;
 
 		try {
@@ -227,12 +230,17 @@ public class CompanyDAO {
 			pstmt.setString(1, company.getCompany_id());
 			pstmt.executeUpdate();
 
+			// ★ currval로 방금 채번된 user_num 가져오기
+			pstmt3 = conn.prepareStatement("SELECT user_seq.currval FROM dual");
+			rs = pstmt3.executeQuery();
+			if (rs.next()) user_num = rs.getLong(1);
+
 			sql = """
 					INSERT INTO company_profile (company_num, company_id, company_passwd,
 					company_name, biz_reg_no, ceo_name, rep_name, emp_count, founded_date,
 					net_profit, sales_profit, company_zipcode, company_addr1, company_addr2,
-					company_desc)
-					VALUES (user_seq.currval, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+					job_num, region_num, company_desc)
+					VALUES (user_seq.currval, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 					""";
 			pstmt2 = conn.prepareStatement(sql);
 			pstmt2.setString(++cnt, company.getCompany_id());
@@ -248,6 +256,8 @@ public class CompanyDAO {
 			pstmt2.setString(++cnt, company.getCompany_zipcode());
 			pstmt2.setString(++cnt, company.getCompany_addr1());
 			pstmt2.setString(++cnt, company.getCompany_addr2());
+			pstmt2.setInt(++cnt, company.getJob_num());
+			pstmt2.setInt(++cnt, company.getRegion_num());
 			pstmt2.setString(++cnt, company.getCompany_desc());
 			pstmt2.executeUpdate();
 
@@ -256,9 +266,11 @@ public class CompanyDAO {
 			if (conn != null) conn.rollback();
 			throw new Exception(e);
 		} finally {
+			DBUtil.executeClose(rs,   pstmt3, null);
 			DBUtil.executeClose(null, pstmt2, null);
 			DBUtil.executeClose(null, pstmt,  conn);
 		}
+		return user_num; // ★ 채번된 user_num 반환 (직무 추가 요청에 사용)
 	}
 	// ══════════════════════════════════════════
 	// 담당자명 + 사업자등록번호로 기업 아이디 찾기

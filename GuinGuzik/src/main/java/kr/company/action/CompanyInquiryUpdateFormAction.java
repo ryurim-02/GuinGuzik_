@@ -28,7 +28,7 @@ public class CompanyInquiryUpdateFormAction implements Action {
                 || !"PENDING".equals(inquiry.getInq_status())) {
             request.setAttribute("notice_msg", "수정할 수 없는 문의입니다.");
             request.setAttribute("notice_url",
-                request.getContextPath() + "/inquiry/companyInquiryList.do");
+                request.getContextPath() + "/company/companyInquiryList.do");
             return "common/alert_view.jsp";
         }
 
