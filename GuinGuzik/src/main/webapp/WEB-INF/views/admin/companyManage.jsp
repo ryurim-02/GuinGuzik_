@@ -91,7 +91,7 @@ request.setAttribute("activeMenu", "company");
 					</form>
 
 					<div class="company-table-box">
-						<table class="company-table">
+						<table class="company-table ${approval_status == '승인' and company_status ne '탈퇴' ? 'company-fixed-table' : ''}">
 							<tr>
 								<th>회사명</th>
 								<th>담당자</th>

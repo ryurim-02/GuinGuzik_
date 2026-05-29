@@ -918,3 +918,95 @@ body {
 	outline: none !important;
 	border: none !important;
 }
+
+
+
+
+
+
+
+
+/* 공고 신고 내역 테이블 컬럼 고정 */
+.job-table.report-table {
+	width: 100%;
+	table-layout: fixed !important;
+}
+
+/* 신고번호 */
+.job-table.report-table th:nth-child(1),
+.job-table.report-table td:nth-child(1) {
+	width: 7% !important;
+}
+
+/* 신고자 */
+.job-table.report-table th:nth-child(2),
+.job-table.report-table td:nth-child(2) {
+	width: 8% !important;
+}
+
+/* 이메일 */
+.job-table.report-table th:nth-child(3),
+.job-table.report-table td:nth-child(3) {
+	width: 14% !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+}
+
+/* 신고 사유 */
+.job-table.report-table th:nth-child(4),
+.job-table.report-table td:nth-child(4) {
+	width: 13% !important;
+	max-width: none !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+}
+
+/* 신고일 */
+.job-table.report-table th:nth-child(5),
+.job-table.report-table td:nth-child(5) {
+	width: 10% !important;
+	white-space: nowrap !important;
+}
+
+/* 처리상태 */
+.job-table.report-table th:nth-child(6),
+.job-table.report-table td:nth-child(6) {
+	width: 10% !important;
+	white-space: nowrap !important;
+}
+
+/* 처리일 */
+.job-table.report-table th:nth-child(7),
+.job-table.report-table td:nth-child(7) {
+	width: 8% !important;
+	white-space: nowrap !important;
+}
+
+/* 관리 */
+.job-table.report-table th:nth-child(8),
+.job-table.report-table td:nth-child(8) {
+	width: 30% !important;
+	min-width: 240px !important;
+	white-space: nowrap !important;
+}
+
+/* 관리 버튼 한 줄 고정 */
+.job-table.report-table td:nth-child(8) input[type="button"],
+.job-table.report-table td:nth-child(8) button,
+.job-table.report-table td:nth-child(8) a {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap !important;
+	margin: 0 2px !important;
+}
+
+/* 신고 내역 관리 버튼은 한 줄에 들어가게 살짝 작게 */
+.job-table.report-table td:nth-child(8) input[type="button"] {
+	min-width: 52px !important;
+	height: 31px !important;
+	padding: 0 10px !important;
+	font-size: 13px !important;
+}

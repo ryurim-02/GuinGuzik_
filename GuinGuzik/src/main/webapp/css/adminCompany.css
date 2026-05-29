@@ -286,7 +286,10 @@ body {
 	padding: 16px;
 	background: #f9fafb;
 	border-radius: 8px;
+	word-break: break-word;
+	overflow-wrap: anywhere;
 }
+
 
 .company-desc-box strong {
 	display: block;
@@ -299,6 +302,8 @@ body {
 	white-space: pre-line;
 	color: #111827;
 	line-height: 1.6;
+	word-break: break-word;
+	overflow-wrap: anywhere;
 }
 .active-btn {
 	background: #22c55e;
@@ -504,7 +509,10 @@ body {
 	padding: 16px;
 	background: #f9fafb;
 	border-radius: 8px;
+	word-break: break-word;
+	overflow-wrap: anywhere;
 }
+
 
 .company-desc-box strong {
 	display: block;
@@ -512,11 +520,14 @@ body {
 	color: #374151;
 }
 
+
 .company-desc-box p {
 	margin: 0;
 	white-space: pre-line;
 	color: #111827;
 	line-height: 1.6;
+	word-break: break-word;
+	overflow-wrap: anywhere;
 }
 .stop-modal-content {
 	position: relative;
@@ -728,3 +739,63 @@ body {
 	left: auto;
 	right: 0;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+/* 전체/활성/정지 탭만 컬럼 위치 고정 */
+.company-table.company-fixed-table {
+	table-layout: fixed;
+}
+
+/* 1. 회사명 */
+.company-table.company-fixed-table th:nth-child(1),
+.company-table.company-fixed-table td:nth-child(1) {
+	width: 11%;
+}
+
+/* 2. 담당자 */
+.company-table.company-fixed-table th:nth-child(2),
+.company-table.company-fixed-table td:nth-child(2) {
+	width: 6%;
+}
+
+/* 3. 대표자 */
+.company-table.company-fixed-table th:nth-child(3),
+.company-table.company-fixed-table td:nth-child(3) {
+	width: 6%;
+}
+
+/* 4. 사업자번호 */
+.company-table.company-fixed-table th:nth-child(4),
+.company-table.company-fixed-table td:nth-child(4) {
+	width: 7%;
+}
+
+/* 5. 가입일 */
+.company-table.company-fixed-table th:nth-child(5),
+.company-table.company-fixed-table td:nth-child(5) {
+	width: 8%;
+}
+
+/* 6. 상태 */
+.company-table.company-fixed-table th:nth-child(6),
+.company-table.company-fixed-table td:nth-child(6) {
+	width: 6%;
+}
+
+/* 7. 관리 */
+.company-table.company-fixed-table th:nth-child(7),
+.company-table.company-fixed-table td:nth-child(7) {
+	width: 17%;
+	white-space: nowrap;
+}
+

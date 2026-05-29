@@ -411,9 +411,9 @@ public class MemberDAO {
 			// 상태 필터
 			if(user_status != null && !"".equals(user_status) && !"전체".equals(user_status)) {
 				if("활성".equals(user_status)) {
-					sub_sql += " AND m.user_auth = 2 ";
+					sub_sql += " AND m.user_auth = 2 AND NVL(m.stop_type, 0) = 0 ";
 				}else if("정지".equals(user_status)) {
-					sub_sql += " AND m.user_auth = 1 ";
+					sub_sql += " AND m.user_auth = 2 AND m.stop_type IN (1, 2) ";
 				}else if("탈퇴".equals(user_status)) {
 					sub_sql += " AND m.user_auth = 0 ";
 				}
@@ -576,9 +576,9 @@ public class MemberDAO {
 			// 상태 필터
 			if(user_status != null && !"".equals(user_status) && !"전체".equals(user_status)) {
 				if("활성".equals(user_status)) {
-					sub_sql += " AND m.user_auth = 2 ";
+					sub_sql += " AND m.user_auth = 2 AND NVL(m.stop_type, 0) = 0 ";
 				}else if("정지".equals(user_status)) {
-					sub_sql += " AND m.user_auth = 1 ";
+					sub_sql += " AND m.user_auth = 2 AND m.stop_type IN (1, 2) ";
 				}else if("탈퇴".equals(user_status)) {
 					sub_sql += " AND m.user_auth = 0 ";
 				}
@@ -604,6 +604,8 @@ public class MemberDAO {
 							m.user_num,
 							m.user_id,
 							m.user_auth,
+							m.stop_type,
+							m.stop_end_date,
 							d.user_name,
 							d.user_email,
 							d.user_phone,
@@ -639,10 +641,13 @@ public class MemberDAO {
 				member.setUser_num(rs.getLong("user_num"));
 				member.setUser_id(rs.getString("user_id"));
 				member.setUser_auth(rs.getInt("user_auth"));
+				member.setStop_type(rs.getInt("stop_type"));
+				member.setStop_end_date(rs.getDate("stop_end_date"));
 				member.setUser_name(rs.getString("user_name"));
 				member.setUser_email(rs.getString("user_email"));
 				member.setUser_phone(rs.getString("user_phone"));
 				member.setUser_birth_dt(rs.getString("user_birth_dt"));
+				
 				String gender = rs.getString("user_gender_cd");
 
 				if(gender != null && !"".equals(gender)) {

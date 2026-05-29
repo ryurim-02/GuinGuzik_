@@ -63,7 +63,7 @@
 				</div>
 
 				<div class="job-table-box">
-					<table class="job-table">
+					<table class="job-table report-table">
 						<thead>
 							<tr>
 								<th>신고번호</th>
