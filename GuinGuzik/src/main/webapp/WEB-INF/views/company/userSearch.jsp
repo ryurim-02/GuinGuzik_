@@ -159,6 +159,23 @@
     </div>
 </div>
 
+<!-- 공고 선택 모달 -->
+<div class="resume-modal-bg" id="jobSelectModalBg">
+    <div class="resume-modal" style="max-width:520px;">
+        <div class="resume-modal-header">
+            <span class="resume-modal-title">
+                <i class="bi bi-briefcase"></i>
+                채팅할 공고 선택
+            </span>
+            <button class="resume-modal-close" onclick="closeJobSelectModal()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="resume-modal-body" id="jobSelectModalBody">
+        </div>
+    </div>
+</div>
+
 <jsp:include page="/WEB-INF/views/common/footer.jsp" />
 
 <script>
@@ -327,6 +344,157 @@ $(function() {
         }
     }
 });
+
+let selectedChatUserNum = null;
+
+function openJobSelectModal(userNum) {
+    selectedChatUserNum = userNum;
+
+    $('#jobSelectModalBody').html(
+        '<div class="resume-modal-loading"><i class="bi bi-arrow-repeat"></i> 공고 목록 불러오는 중...</div>'
+    );
+
+    $('#jobSelectModalBg').css('display', 'flex');
+
+    $.ajax({
+        url: ctx + '/company/myJobJson.do',
+        type: 'GET',
+        dataType: 'json',
+        success: function(data) {
+            if (data.result === 'logout') {
+                $('#jobSelectModalBody').html(
+                    '<div class="resume-modal-empty"><p>로그인 후 이용 가능합니다.</p></div>'
+                );
+                return;
+            }
+
+            if (data.result !== 'success') {
+                $('#jobSelectModalBody').html(
+                    '<div class="resume-modal-empty"><p>공고 목록을 불러오지 못했습니다.</p></div>'
+                );
+                return;
+            }
+
+            if (!data.posts || data.posts.length === 0) {
+                $('#jobSelectModalBody').html(
+                    '<div class="resume-modal-empty"><p>등록된 공고가 없습니다.</p></div>'
+                );
+                return;
+            }
+
+            let html = '';
+
+            $.each(data.posts, function(index, post) {
+                html +=
+                    '<div class="career-item" style="cursor:pointer;" onclick="selectJobForChat(' +
+                    post.post_num +
+                    ')">' +
+                        '<div class="career-header">' +
+                            '<span class="career-company">' + escapeHtml(post.post_title) + '</span>' +
+                            '<span class="career-period">' + escapeHtml(post.end_date || '') + '</span>' +
+                        '</div>' +
+                        '<div class="career-desc">' +
+                            escapeHtml(post.contract || '') +
+                        '</div>' +
+                    '</div>';
+            });
+
+            $('#jobSelectModalBody').html(html);
+        },
+        error: function() {
+            $('#jobSelectModalBody').html(
+                '<div class="resume-modal-empty"><p>공고 목록 조회 중 오류가 발생했습니다.</p></div>'
+            );
+        }
+    });
+}
+
+function closeJobSelectModal() {
+    $('#jobSelectModalBg').css('display', 'none');
+    selectedChatUserNum = null;
+}
+
+function selectJobForChat(postNum) {
+    if (!selectedChatUserNum) {
+        alert('구직자 정보가 없습니다.');
+        return;
+    }
+
+    const userNum = selectedChatUserNum;
+
+    closeJobSelectModal();
+
+    startChat(userNum, postNum);
+}
+
+function startChat(userNum, postNum) {
+    fetch(ctx + '/chat/startChat.do', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'user_num=' + encodeURIComponent(userNum) +
+              '&post_num=' + encodeURIComponent(postNum)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.result === 'success') {
+            openChatRoomAfterStart(data.room_num);
+        } else {
+            alert('채팅방 생성에 실패했습니다.');
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        alert('채팅방 생성 중 오류가 발생했습니다.');
+    });
+}
+
+function openChatRoomAfterStart(roomNum) {
+    const modal = document.getElementById('notificationModal');
+
+    if (!modal) {
+        alert('채팅 모달을 찾을 수 없습니다.');
+        return;
+    }
+
+    modal.classList.add('active');
+
+    const tabs = modal.querySelectorAll('.notification-tab');
+    const noticeContent = modal.querySelector('#noticeContent');
+    const chatContent = modal.querySelector('#chatContent');
+    const chatListWrap = modal.querySelector('#chatListWrap');
+    const chatDetailWrap = modal.querySelector('#chatDetailWrap');
+
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.dataset.tab === 'chat') {
+            tab.classList.add('active');
+        }
+    });
+
+    noticeContent.classList.remove('active');
+    chatContent.classList.add('active');
+
+    chatListWrap.style.display = 'none';
+    chatDetailWrap.style.display = 'block';
+    chatDetailWrap.dataset.roomId = roomNum;
+
+    modal.querySelector('#chatDetailName').innerText = '채팅';
+    modal.querySelector('#chatDetailPost').innerText = '공고 관련 대화';
+
+    loadChatMessages(modal, roomNum);
+    connectChatSocket(modal, roomNum);
+}
+
+function escapeHtml(value) {
+    if (value == null) return '';
+
+    return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+}
 </script>
 </body>
 </html>
