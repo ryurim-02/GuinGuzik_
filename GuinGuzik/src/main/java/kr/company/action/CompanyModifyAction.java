@@ -3,6 +3,8 @@ package kr.company.action;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import kr.category.action.JobAddDAO;
+import kr.category.action.JobAddVO;
 import kr.controller.Action;
 
 import java.sql.Date;
@@ -55,8 +57,14 @@ public class CompanyModifyAction implements Action {
         String foundedStr = request.getParameter("founded_date");
         vo.setFounded_Date(foundedStr != null && !foundedStr.isEmpty() ? Date.valueOf(foundedStr) : null);
 
+        // ── 직무 카테고리 처리 ──────────────────────────────────────
+        boolean isJobEtc = "Y".equals(request.getParameter("is_job_etc"));
         String jobStr = request.getParameter("job_num");
-        vo.setJob_num(jobStr != null && !jobStr.isEmpty() ? Integer.parseInt(jobStr) : 0);
+        if (!isJobEtc && jobStr != null && !jobStr.isEmpty()) {
+            vo.setJob_num(Integer.parseInt(jobStr));
+        } else {
+            vo.setJob_num(101); // 기타 (job_category.job_num = 101)
+        }
 
         String regionStr = request.getParameter("region_num");
         vo.setRegion_num(regionStr != null && !regionStr.isEmpty() ? Integer.parseInt(regionStr) : 0);
@@ -67,6 +75,7 @@ public class CompanyModifyAction implements Action {
         // ── 케이스 1: 최초 반려 상태 → 바로 company_profile 수정 + 대기로 변경
         if ("반려".equals(approval) && "N".equals(approvedOnce)) {
             dao.updateCompany(vo);
+            insertJobAddIfEtc(isJobEtc, request, company_num);
             request.setAttribute("notice_msg", "정보가 수정되었습니다. 관리자 승인 후 이용 가능합니다.");
             request.setAttribute("notice_url", request.getContextPath() + "/company/companyMypage.do");
             return "common/alert_view.jsp";
@@ -75,6 +84,9 @@ public class CompanyModifyAction implements Action {
         // ── 케이스 2: 승인된 기업 → company_profile_update에 저장 + 대기로 변경
         if ("승인".equals(approval) && "Y".equals(approvedOnce)) {
             dao.requestCompanyUpdate(vo);
+            insertJobAddIfEtc(isJobEtc, request, company_num);
+            // 세션 즉시 갱신 → 재로그인 없이 바로 공고등록 차단
+            session.setAttribute("approval_status", "대기");
             request.setAttribute("notice_msg", "수정 요청이 접수되었습니다. 관리자 검토 후 반영됩니다.");
             request.setAttribute("notice_url", request.getContextPath() + "/company/companyMypage.do");
             return "common/alert_view.jsp";
@@ -84,5 +96,21 @@ public class CompanyModifyAction implements Action {
         request.setAttribute("notice_msg", "현재 수정이 불가능한 상태입니다.");
         request.setAttribute("notice_url", request.getContextPath() + "/company/companyMypage.do");
         return "common/alert_view.jsp";
+    }
+
+    // ── 직무 추가 요청 헬퍼 ─────────────────────────────────────
+    private void insertJobAddIfEtc(boolean isJobEtc, HttpServletRequest request, long user_num) throws Exception {
+        if (!isJobEtc) return;
+        String jobAddName        = request.getParameter("job_add_name");
+        String jobAddDetailsName = request.getParameter("job_add_details_name");
+        if (jobAddName != null && !jobAddName.trim().isEmpty()) {
+            JobAddVO jobAddVO = new JobAddVO();
+            jobAddVO.setUser_num(user_num);
+            jobAddVO.setJob_add_name(jobAddName.trim());
+            if (jobAddDetailsName != null && !jobAddDetailsName.trim().isEmpty()) {
+                jobAddVO.setJob_add_details_name(jobAddDetailsName.trim());
+            }
+            JobAddDAO.getInstance().insertJobAdd(jobAddVO);
+        }
     }
 }

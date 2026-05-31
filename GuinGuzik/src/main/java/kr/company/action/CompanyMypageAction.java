@@ -37,6 +37,12 @@ public class CompanyMypageAction implements Action {
         // 미확인 알림 수
         int alarmCount = notiDAO.getUnreadCount((int) company_num);
 
+        // ── 세션 동기화 (DB 최신값으로 항상 갱신) ───────────────────
+        if (company != null) {
+            session.setAttribute("approval_status", company.getApproval_status());
+            session.setAttribute("approved_once",   company.getApproved_once());
+        }
+
         request.setAttribute("company",        company);
         request.setAttribute("postCount",      postCount);
         request.setAttribute("applicantCount", applicantCount);

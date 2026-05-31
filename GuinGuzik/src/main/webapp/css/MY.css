@@ -1538,7 +1538,7 @@ body {
 	background: #fff;
 	border-radius: 14px;
 	border: 1px solid #e5e7eb;
-	overflow: hidden;
+	overflow: visible; /* 드롭다운 잘림 방지 */
 	box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
@@ -1853,8 +1853,7 @@ body {
 	border-radius: 10px;
 	box-shadow: 0 8px 24px rgba(0,0,0,0.10);
 	min-width: 130px;
-	z-index: 100;
-	overflow: hidden;
+	z-index: 9999;
 }
 
 .action-dropdown-menu.show {
@@ -1938,6 +1937,30 @@ body {
     border-color: #9ca3af;
     background: #f9fafb;
     color: #111827;
+}
+
+.btn-zipcode {
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.15s;
+}
+
+.btn-zipcode:hover {
+    border-color: #1a56db;
+    background: #eff6ff;
+    color: #1a56db;
 }
 
 .inquiry-answer-box {
