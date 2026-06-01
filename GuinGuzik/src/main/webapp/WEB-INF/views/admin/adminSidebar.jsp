@@ -52,7 +52,9 @@
 		</a></li>
 
 		<li class="${activeMenu == 'category' ? 'active' : ''}"><a
-			href="#"> <i class="bi bi-folder-fill"></i> 카테고리 관리
+			href="${pageContext.request.contextPath}/admin/adminCategoryManage.do"
+			class="${activeMenu == 'category' ? 'active' : ''}"> <i
+				class="bi bi-folder-fill"></i> 카테고리 관리
 		</a></li>
 
 		<li class="logout-item"><a

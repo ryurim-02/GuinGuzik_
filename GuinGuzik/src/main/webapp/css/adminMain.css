@@ -59,6 +59,7 @@ body {
 	grid-template-columns: repeat(4, 1fr);
 	gap: 18px;
 	width: 100%;
+	margin-top: 31px;
 	margin-bottom: 24px;
 }
 
@@ -107,7 +108,8 @@ body {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 24px;
-	width: 100%;
+	/* width: 100%; */
+	margin-top: 38px;
 }
 
 .dashboard-box {

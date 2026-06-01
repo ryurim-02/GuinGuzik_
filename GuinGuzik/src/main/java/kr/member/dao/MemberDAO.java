@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 import org.mindrot.jbcrypt.BCrypt;
-import java.sql.Date;
+import kr.admin.action.AdminMainVO;
 
 import kr.util.DBUtil;
 
@@ -867,6 +867,62 @@ public class MemberDAO {
 
 			while(rs.next()) {
 				list.add(rs.getInt("user_num"));
+			}
+
+		} finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+
+		return list;
+	}
+	
+	// 관리자 대시보드 - 최근 가입 회원/기업 조회
+	public List<AdminMainVO> getRecentJoinList() throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<AdminMainVO> list = new ArrayList<AdminMainVO>();
+		String sql = null;
+
+		try {
+			conn = DBUtil.getConnection();
+
+			sql = """
+					SELECT *
+					FROM (
+						SELECT 0 AS company_num,
+						       user_name AS name,
+						       '구직자' AS type,
+						       user_created_at AS created_at,
+						       NULL AS approval_status
+						FROM user_detail
+
+						UNION ALL
+
+						SELECT company_num AS company_num,
+						       company_name AS name,
+						       '기업' AS type,
+						       company_created_at AS created_at,
+						       approval_status AS approval_status
+						FROM company_profile
+					)
+					ORDER BY created_at DESC
+					FETCH FIRST 6 ROWS ONLY
+					""";
+
+			pstmt = conn.prepareStatement(sql);
+			rs = pstmt.executeQuery();
+
+			while(rs.next()) {
+				AdminMainVO vo = new AdminMainVO();
+
+				vo.setCompany_num(rs.getLong("company_num"));
+				vo.setName(rs.getString("name"));
+				vo.setType(rs.getString("type"));
+				vo.setCreated_at(rs.getDate("created_at"));
+				vo.setApproval_status(rs.getString("approval_status"));
+
+				list.add(vo);
 			}
 
 		} finally {

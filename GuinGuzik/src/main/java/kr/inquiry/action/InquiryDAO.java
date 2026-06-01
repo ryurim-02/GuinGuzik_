@@ -335,4 +335,35 @@ public class InquiryDAO {
 
     	return count;
     }
+    
+ // 관리자 대시보드 - 미답변 문의 수
+    public int getUnansweredInquiryCount() throws Exception {
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
+    	int count = 0;
+    	String sql = null;
+
+    	try {
+    		conn = DBUtil.getConnection();
+
+    		sql = """
+    				SELECT COUNT(*)
+    				FROM inquiry
+    				WHERE ans_content IS NULL
+    				""";
+
+    		pstmt = conn.prepareStatement(sql);
+    		rs = pstmt.executeQuery();
+
+    		if(rs.next()) {
+    			count = rs.getInt(1);
+    		}
+
+    	} finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+
+    	return count;
+    }
 }

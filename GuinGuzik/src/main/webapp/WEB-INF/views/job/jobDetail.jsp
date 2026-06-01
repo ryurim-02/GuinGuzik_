@@ -307,6 +307,221 @@
 	font-size: 12px;
 	font-weight: 700;
 }
+/* 신고 내역 테이블 컬럼 고정 */
+.admin-report-table {
+	table-layout: fixed;
+}
+
+.admin-report-table th:nth-child(1), .admin-report-table td:nth-child(1)
+	{
+	width: 8%;
+}
+
+.admin-report-table th:nth-child(2), .admin-report-table td:nth-child(2)
+	{
+	width: 8%;
+}
+
+.admin-report-table th:nth-child(3), .admin-report-table td:nth-child(3)
+	{
+	width: 17%;
+}
+
+.admin-report-table th:nth-child(4), .admin-report-table td:nth-child(4)
+	{
+	width: 15%;
+}
+
+.admin-report-table th:nth-child(5), .admin-report-table td:nth-child(5)
+	{
+	width: 11%;
+}
+
+.admin-report-table th:nth-child(6), .admin-report-table td:nth-child(6)
+	{
+	width: 9%;
+}
+
+.admin-report-table th:nth-child(7), .admin-report-table td:nth-child(7)
+	{
+	width: 12%;
+}
+
+.admin-report-table th:nth-child(8), .admin-report-table td:nth-child(8)
+	{
+	width: 14%;
+}
+
+/* 상태 뱃지 */
+.admin-report-status {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 62px;
+	height: 28px;
+	padding: 0 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+	background: #eef2f7;
+	color: #475569;
+}
+
+.admin-report-status.waiting {
+	background: #fff3cd;
+	color: #9a6700;
+}
+
+.admin-report-status.complete {
+	background: #e8f7ea;
+	color: #1f8f4d;
+}
+
+.admin-report-status.rejected {
+	background: #fdecec;
+	color: #d14343;
+}
+
+/* 관리 버튼 줄바꿈 방지 */
+.report-action-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	flex-wrap: nowrap;
+	white-space: nowrap;
+}
+
+.report-click-row {
+	cursor: pointer;
+}
+
+.report-click-row:hover td {
+	background: #f9fbff;
+}
+
+.report-action-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	flex-wrap: nowrap;
+	white-space: nowrap;
+}
+
+.report-action-box {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	flex-wrap: nowrap;
+	white-space: nowrap;
+}
+
+.report-action-box .mini-admin-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 62px;
+	height: 28px;
+	padding: 0 8px;
+	text-align: center;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.report-action-box .mini-admin-btn.danger {
+	min-width: 44px;
+	padding: 0 7px;
+}
+
+.mini-admin-btn.danger {
+	background: #fff0ef;
+	color: #bd332b;
+}
+
+.mini-admin-btn.danger:hover {
+	background: #ffe0dd;
+	color: #9f2923;
+}
+
+.admin-done-text {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 50px;
+	height: 28px;
+	border-radius: 999px;
+	background: #f3f4f6;
+	color: #6b7280;
+	font-size: 12px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.report-detail-row td {
+	background: #f8fafc !important;
+	padding: 0 !important;
+}
+
+.admin-report-content-box {
+	padding: 15px 18px;
+	text-align: left;
+	border-bottom: 1px solid #edf0f5;
+}
+
+.admin-report-content-box span {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	color: #7b8494;
+}
+
+.admin-report-content-box p {
+	margin: 0;
+	color: #374151;
+	line-height: 1.6;
+	white-space: pre-line;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+.admin-job-button-row {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 10px;
+	width: 100%;
+	margin-top: 18px;
+	margin-bottom: 16px;
+}
+
+.admin-detail-btn {
+	height: 46px;
+	border: 1px solid #3867e8;
+	border-radius: 10px;
+	background: #fff;
+	color: #3867e8;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: 0.15s ease;
+}
+
+.admin-detail-btn:hover {
+	background: #3867e8;
+	color: #fff;
+}
+
+.admin-detail-btn.delete {
+	border-color: #ef4444;
+	color: #dc2626;
+}
+
+.admin-detail-btn.delete:hover {
+	background: #ef4444;
+	color: #fff;
+}
 </style>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -458,6 +673,26 @@
 			+ '&returnPage=jobDetail'
 			+ '&adminPanel=report';
 	}
+	function toggleReportRow(rowId) {
+		const target = document.getElementById(rowId);
+
+		if(!target) {
+			return;
+		}
+
+		if(target.style.display === 'table-row') {
+			target.style.display = 'none';
+			return;
+		}
+
+		const rows = document.querySelectorAll('.report-detail-row');
+
+		rows.forEach(function(row) {
+			row.style.display = 'none';
+		});
+
+		target.style.display = 'table-row';
+	}
 
 	window.addEventListener('load', function() {
 		const reportModal = document.getElementById('reportModal');
@@ -599,20 +834,24 @@
 						<c:choose>
 							<c:when test="${sessionScope.user_auth == 9}">
 
-								<button type="button" class="sub-btn"
-									onclick="openAdminPanel('manage')">관리 정보</button>
+								<div class="admin-job-button-row">
 
-								<button type="button" class="sub-btn"
-									onclick="openAdminPanel('applicant')">지원자 보기</button>
+									<button type="button" class="admin-detail-btn"
+										onclick="openAdminPanel('manage')">관리 정보</button>
 
-								<button type="button" class="sub-btn"
-									onclick="openAdminPanel('report')">신고 내역</button>
+									<button type="button" class="admin-detail-btn"
+										onclick="openAdminPanel('applicant')">지원자 보기</button>
 
-								<button type="button" class="report-btn"
-									onclick="deleteAdminJob(${job.post_num})">공고 삭제</button>
+									<button type="button" class="admin-detail-btn"
+										onclick="openAdminPanel('report')">신고 내역</button>
 
-								<button type="button" class="sub-btn"
-									onclick="goBackToJobList()">뒤로가기</button>
+									<button type="button" class="admin-detail-btn delete"
+										onclick="deleteAdminJob(${job.post_num})">공고 삭제</button>
+
+									<button type="button" class="admin-detail-btn"
+										onclick="goBackToJobList()">뒤로가기</button>
+
+								</div>
 
 							</c:when>
 
@@ -903,7 +1142,7 @@
 									</c:when>
 
 									<c:otherwise>
-										<table class="admin-inner-table">
+										<table class="admin-inner-table admin-report-table">
 											<thead>
 												<tr>
 													<th>신고번호</th>
@@ -919,12 +1158,14 @@
 
 											<tbody>
 												<c:forEach var="report" items="${reportList}">
-													<tr>
+													<tr class="report-click-row"
+														onclick="toggleReportRow('report-row-${report.report_num}')">
 														<td>${report.report_num}</td>
 														<td>${report.user_name}</td>
 														<td>${report.user_email}</td>
 														<td>${report.report_reason}</td>
 														<td>${report.report_date}</td>
+
 														<td><c:choose>
 																<c:when test="${report.report_status == '대기'}">
 																	<span class="admin-report-status waiting">대기</span>
@@ -942,28 +1183,51 @@
 																	<span class="admin-report-status">${report.report_status}</span>
 																</c:otherwise>
 															</c:choose></td>
+
 														<td><c:choose>
-																<c:when test="${report.report_status == '대기'}">
+																<c:when test="${empty report.process_date}">
+											-
+										</c:when>
+																<c:otherwise>
+											${report.process_date}
+										</c:otherwise>
+															</c:choose></td>
+
+														<td>
+															<div class="report-action-box">
+																<c:if test="${report.report_status == '대기'}">
 																	<button type="button" class="mini-admin-btn"
-																		onclick="processJobReport(${report.report_num}, '처리완료')">
+																		onclick="event.stopPropagation(); processJobReport(${report.report_num}, '처리완료')">
 																		처리완료</button>
 
 																	<button type="button" class="mini-admin-btn danger"
-																		onclick="processJobReport(${report.report_num}, '반려')">
+																		onclick="event.stopPropagation(); processJobReport(${report.report_num}, '반려')">
 																		반려</button>
-																</c:when>
+																</c:if>
 
-																<c:otherwise>
+																<c:if test="${report.report_status != '대기'}">
 																	<span class="admin-done-text">처리됨</span>
-																</c:otherwise>
-															</c:choose></td>
+																</c:if>
+															</div>
+														</td>
 													</tr>
 
-													<tr class="report-content-row">
-														<td colspan="7">
+													<tr class="report-detail-row"
+														id="report-row-${report.report_num}"
+														style="display: none;">
+														<td colspan="8">
 															<div class="admin-report-content-box">
 																<span>신고 상세 내용</span>
-																<p>${report.report_content}</p>
+
+																<c:choose>
+																	<c:when test="${empty report.report_content}">
+																		<p>상세 내용이 없습니다.</p>
+																	</c:when>
+
+																	<c:otherwise>
+																		<p>${report.report_content}</p>
+																	</c:otherwise>
+																</c:choose>
 															</div>
 														</td>
 													</tr>

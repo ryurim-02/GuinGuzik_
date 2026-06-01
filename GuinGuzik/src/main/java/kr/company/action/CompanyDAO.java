@@ -368,7 +368,9 @@ public class CompanyDAO {
 	
 	//림
 	// 가입 신청/승인/반려 기업 수
-	public int getAdminCompanyCount(String keyfield, String keyword,String approval_status, String company_status) throws Exception {
+	public int getAdminCompanyCount(String keyfield, String keyword,
+			String approval_status, String company_status) throws Exception {
+
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
@@ -380,30 +382,36 @@ public class CompanyDAO {
 		try {
 			conn = DBUtil.getConnection();
 
-			sql = "SELECT COUNT(*) FROM company_profile "
-			    + "WHERE approval_status = ? ";
+			sql = "SELECT COUNT(*) "
+					+ "FROM company_profile c "
+					+ "WHERE c.approval_status = ? ";
 
 			// 승인된 기업 탭에서만 활성/정지/탈퇴 필터 적용
 			if ("승인".equals(approval_status)
 					&& company_status != null
 					&& !"".equals(company_status.trim())
 					&& !"전체".equals(company_status)) {
-				sql += "AND company_status = ? ";
+
+				sql += "AND c.company_status = ? ";
 				isCompanyStatus = true;
 			}
 
+			// 검색
 			if (keyword != null && !"".equals(keyword.trim())) {
-				if ("company_name".equals(keyfield)) {
-					sql += "AND company_name LIKE ? ";
+				if ("company_num".equals(keyfield)) {
+					sql += "AND c.company_num = ? ";
+					isSearch = true;
+				} else if ("company_name".equals(keyfield)) {
+					sql += "AND c.company_name LIKE ? ";
 					isSearch = true;
 				} else if ("rep_name".equals(keyfield)) {
-					sql += "AND rep_name LIKE ? ";
+					sql += "AND c.rep_name LIKE ? ";
 					isSearch = true;
 				} else if ("biz_reg_no".equals(keyfield)) {
-					sql += "AND biz_reg_no LIKE ? ";
+					sql += "AND c.biz_reg_no LIKE ? ";
 					isSearch = true;
 				} else if ("ceo_name".equals(keyfield)) {
-					sql += "AND ceo_name LIKE ? ";
+					sql += "AND c.ceo_name LIKE ? ";
 					isSearch = true;
 				}
 			}
@@ -411,6 +419,7 @@ public class CompanyDAO {
 			pstmt = conn.prepareStatement(sql);
 
 			int cnt = 0;
+
 			pstmt.setString(++cnt, approval_status);
 
 			if (isCompanyStatus) {
@@ -418,7 +427,11 @@ public class CompanyDAO {
 			}
 
 			if (isSearch) {
-				pstmt.setString(++cnt, "%" + keyword.trim() + "%");
+				if ("company_num".equals(keyfield)) {
+					pstmt.setLong(++cnt, Long.parseLong(keyword.trim()));
+				} else {
+					pstmt.setString(++cnt, "%" + keyword.trim() + "%");
+				}
 			}
 
 			rs = pstmt.executeQuery();
@@ -435,7 +448,11 @@ public class CompanyDAO {
 	}
 
 	// 가입 신청/승인/반려 기업 목록
-	public List<CompanyVO> getAdminCompanyList(int start, int end,String keyfield, String keyword, String approval_status,String company_status) throws Exception {
+	// 가입 신청/승인/반려 기업 목록
+	public List<CompanyVO> getAdminCompanyList(int start, int end,
+			String keyfield, String keyword,
+			String approval_status, String company_status) throws Exception {
+
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
@@ -448,46 +465,52 @@ public class CompanyDAO {
 			conn = DBUtil.getConnection();
 
 			sql = "SELECT c.company_num, c.company_id, c.company_name, c.biz_reg_no, "
-				    + "c.ceo_name, c.rep_name, c.emp_count, c.founded_date, "
-				    + "c.net_profit, c.sales_profit, c.company_zipcode, c.company_addr1, c.company_addr2, "
-				    + "c.job_num, c.region_num, c.company_desc, "
-				    + "c.approval_status, c.company_status, c.approved_once, "
-				    + "c.company_created_at, c.company_updated_at, "
-				    + "CASE "
-				    + "WHEN u.update_num IS NOT NULL THEN '정보 수정' "
-				    + "ELSE '신규 가입' "
-				    + "END AS request_type, "
-				    + "u.company_name AS update_company_name, "
-				    + "u.biz_reg_no AS update_biz_reg_no, "
-				    + "u.ceo_name AS update_ceo_name, "
-				    + "u.rep_name AS update_rep_name, "
-				    + "u.emp_count AS update_emp_count, "
-				    + "u.founded_date AS update_founded_date, "
-				    + "u.net_profit AS update_net_profit, "
-				    + "u.sales_profit AS update_sales_profit, "
-				    + "u.company_zipcode AS update_company_zipcode, "
-				    + "u.company_addr1 AS update_company_addr1, "
-				    + "u.company_addr2 AS update_company_addr2, "
-				    + "u.job_num AS update_job_num, "
-				    + "u.region_num AS update_region_num, "
-				    + "u.company_desc AS update_company_desc "
-				    + "FROM company_profile c "
-				    + "LEFT OUTER JOIN company_profile_update u "
-				    + "ON c.company_num = u.company_num "
-				    + "AND u.update_status = '대기' "
-				    + "WHERE c.approval_status = ? ";
+					+ "c.ceo_name, c.rep_name, c.emp_count, c.founded_date, "
+					+ "c.net_profit, c.sales_profit, c.company_zipcode, "
+					+ "c.company_addr1, c.company_addr2, "
+					+ "c.job_num, c.region_num, c.company_desc, "
+					+ "c.approval_status, c.company_status, c.approved_once, "
+					+ "c.company_created_at, c.company_updated_at, "
+					+ "CASE "
+					+ "WHEN u.update_num IS NOT NULL THEN '정보 수정' "
+					+ "ELSE '신규 가입' "
+					+ "END AS request_type, "
+					+ "u.company_name AS update_company_name, "
+					+ "u.biz_reg_no AS update_biz_reg_no, "
+					+ "u.ceo_name AS update_ceo_name, "
+					+ "u.rep_name AS update_rep_name, "
+					+ "u.emp_count AS update_emp_count, "
+					+ "u.founded_date AS update_founded_date, "
+					+ "u.net_profit AS update_net_profit, "
+					+ "u.sales_profit AS update_sales_profit, "
+					+ "u.company_zipcode AS update_company_zipcode, "
+					+ "u.company_addr1 AS update_company_addr1, "
+					+ "u.company_addr2 AS update_company_addr2, "
+					+ "u.job_num AS update_job_num, "
+					+ "u.region_num AS update_region_num, "
+					+ "u.company_desc AS update_company_desc "
+					+ "FROM company_profile c "
+					+ "LEFT OUTER JOIN company_profile_update u "
+					+ "ON c.company_num = u.company_num "
+					+ "AND u.update_status = '대기' "
+					+ "WHERE c.approval_status = ? ";
 
 			// 승인된 기업 탭에서만 전체/활성/정지/탈퇴 필터 적용
 			if ("승인".equals(approval_status)
 					&& company_status != null
 					&& !"".equals(company_status.trim())
 					&& !"전체".equals(company_status)) {
+
 				sql += "AND c.company_status = ? ";
 				isCompanyStatus = true;
 			}
 
+			// 검색
 			if (keyword != null && !"".equals(keyword.trim())) {
-				if ("company_name".equals(keyfield)) {
+				if ("company_num".equals(keyfield)) {
+					sql += "AND c.company_num = ? ";
+					isSearch = true;
+				} else if ("company_name".equals(keyfield)) {
 					sql += "AND c.company_name LIKE ? ";
 					isSearch = true;
 				} else if ("rep_name".equals(keyfield)) {
@@ -502,11 +525,13 @@ public class CompanyDAO {
 				}
 			}
 
-			sql += "ORDER BY c.company_num DESC OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+			sql += "ORDER BY c.company_num DESC "
+					+ "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
 
 			pstmt = conn.prepareStatement(sql);
 
 			int cnt = 0;
+
 			pstmt.setString(++cnt, approval_status);
 
 			if (isCompanyStatus) {
@@ -514,7 +539,11 @@ public class CompanyDAO {
 			}
 
 			if (isSearch) {
-				pstmt.setString(++cnt, "%" + keyword.trim() + "%");
+				if ("company_num".equals(keyfield)) {
+					pstmt.setLong(++cnt, Long.parseLong(keyword.trim()));
+				} else {
+					pstmt.setString(++cnt, "%" + keyword.trim() + "%");
+				}
 			}
 
 			pstmt.setInt(++cnt, start - 1);
@@ -538,7 +567,6 @@ public class CompanyDAO {
 				company.setCompany_created_at(rs.getDate("company_created_at"));
 				company.setCompany_updated_at(rs.getDate("company_updated_at"));
 
-				
 				company.setEmp_count(rs.getInt("emp_count"));
 				company.setFounded_Date(rs.getDate("founded_date"));
 				company.setNet_profit(rs.getLong("net_profit"));
@@ -549,10 +577,6 @@ public class CompanyDAO {
 				company.setJob_num(rs.getInt("job_num"));
 				company.setRegion_num(rs.getInt("region_num"));
 				company.setCompany_desc(rs.getString("company_desc"));
-				
-				
-				
-				company.setRequest_type(rs.getString("request_type"));
 
 				company.setUpdate_company_name(rs.getString("update_company_name"));
 				company.setUpdate_biz_reg_no(rs.getString("update_biz_reg_no"));
@@ -568,9 +592,7 @@ public class CompanyDAO {
 				company.setUpdate_job_num(rs.getInt("update_job_num"));
 				company.setUpdate_region_num(rs.getInt("update_region_num"));
 				company.setUpdate_company_desc(rs.getString("update_company_desc"));
-				
-				
-				
+
 				list.add(company);
 			}
 
