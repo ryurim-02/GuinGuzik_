@@ -33,8 +33,8 @@ public class CompanyRegisterAction implements Action {
 		company.setCompany_addr1(request.getParameter("company_addr1"));
 		company.setCompany_addr2(request.getParameter("company_addr2"));
 		company.setEmp_count(Integer.parseInt(request.getParameter("company_emp_count")));
-		company.setNet_profit(Integer.parseInt(request.getParameter("company_net_profit")));
-		company.setSales_profit(Integer.parseInt(request.getParameter("company_sales_profit")));
+		company.setNet_profit(Long.parseLong(request.getParameter("company_net_profit")));
+		company.setSales_profit(Long.parseLong(request.getParameter("company_sales_profit")));
 		
 		String foundedDate = request.getParameter("company_founded_date");
 		if (foundedDate != null && !foundedDate.isEmpty()) {

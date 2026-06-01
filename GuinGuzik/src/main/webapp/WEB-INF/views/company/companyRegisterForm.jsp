@@ -28,9 +28,9 @@
 		<ul>
 			<li>
 				<label for="company_id">아이디*</label>
-				<input type="text" id="company_id" name="company_id" min="4" maxlength="12" autocomplete="off">
+				<input type="text" id="company_id" name="company_id" min="4" maxlength="16" autocomplete="off">
 				<input type="button" value="중복 체크" id="checkId"><br>
-				<span id="message_company_id">4자 이상 12자 이하로 입력해주세요.</span>
+				<span id="message_company_id">4자 이상 16자 이하로 입력해주세요.</span>
 			</li>
 			<li>
 				<label for="company_passwd">비밀번호*</label>
@@ -313,7 +313,7 @@ $('#registerForm').submit(function(){
 	}
 	
 	if($('#company_id').val().length < 4 ||
-	  $('#company_id').val().length > 12){
+	  $('#company_id').val().length > 16){
 
 	  alert('아이디는 4~12자로 입력하세요');
 	  $('#company_id').focus();
