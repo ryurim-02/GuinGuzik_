@@ -160,10 +160,11 @@ public class InquiryDAO {
         try {
             conn = DBUtil.getConnection();
 
-            sql = "SELECT i.*, ud.user_name "
-                + "FROM inquiry i "
-                + "JOIN user_detail ud ON i.user_num = ud.user_num "
-                + "WHERE i.inq_no=?";
+            sql = "SELECT i.*, NVL(ud.user_name, cp.company_name) AS user_name "
+            	    + "FROM inquiry i "
+            	    + "LEFT JOIN user_detail ud ON i.user_num = ud.user_num "
+            	    + "LEFT JOIN company_profile cp ON i.user_num = cp.company_num "
+            	    + "WHERE i.inq_no=?";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, inq_no);
@@ -246,13 +247,14 @@ public class InquiryDAO {
     		}
 
     		sql = "SELECT * FROM ( "
-    			+ "    SELECT a.*, ROWNUM rnum FROM ( "
-    			+ "        SELECT i.*, ud.user_name "
-    			+ "        FROM inquiry i "
-    			+ "        JOIN user_detail ud ON i.user_num = ud.user_num "
-    			+ orderBy
-    			+ "    ) a WHERE ROWNUM <= ? "
-    			+ ") WHERE rnum >= ?";
+    			    + "    SELECT a.*, ROWNUM rnum FROM ( "
+    			    + "        SELECT i.*, NVL(ud.user_name, cp.company_name) AS user_name "
+    			    + "        FROM inquiry i "
+    			    + "        LEFT JOIN user_detail ud ON i.user_num = ud.user_num "
+    			    + "        LEFT JOIN company_profile cp ON i.user_num = cp.company_num "
+    			    + orderBy
+    			    + "    ) a WHERE ROWNUM <= ? "
+    			    + ") WHERE rnum >= ?";
 
     		pstmt = conn.prepareStatement(sql);
     		pstmt.setInt(1, end);
