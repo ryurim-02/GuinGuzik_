@@ -7,6 +7,11 @@ import kr.controller.Action;
 import kr.inquiry.action.InquiryDAO;
 import kr.inquiry.action.InquiryVO;
 
+import kr.notification.action.NotificationDAO;
+import kr.notification.action.NotificationVO;
+import kr.notification.action.NotificationSocket;
+import kr.util.AdminConstants;
+
 public class CompanyInquiryWriteAction implements Action {
 
     @Override

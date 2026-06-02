@@ -1,55 +1,61 @@
 package kr.notification.action;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import kr.controller.Action;
+import kr.util.StringUtil;
 
 public class NotificationListAction implements Action {
 
-	@Override
-	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		
-		HttpSession session = request.getSession();
-		Object userObj = session.getAttribute("user_num");
+    @Override
+    public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
-		if (userObj == null) {
-			request.setAttribute("ajaxData", "{\"result\":\"logout\"}");
-			return "/common/ajax_view.jsp";
-		}
+        response.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        response.setHeader("Pragma", "no-cache");
+        response.setDateHeader("Expires", 0);
 
-		int user_num = ((Number) userObj).intValue();
-		
-		NotificationDAO dao = NotificationDAO.getInstance();
-		List<NotificationVO> list = dao.getNotificationList(user_num);
-		
-		StringBuilder sb = new StringBuilder();
-		sb.append("{\"result\":\"success\",\"list\":[");
-		
-		for (int i = 0; i < list.size(); i++) {
-			NotificationVO noti = list.get(i);
-			
-			if (i > 0) sb.append(",");
-			
-			sb.append("{");
-			sb.append("\"noti_num\":").append(noti.getNoti_num()).append(",");
-			sb.append("\"noti_type\":\"").append(noti.getNoti_type()).append("\",");
-			sb.append("\"noti_title\":\"").append(noti.getNoti_title()).append("\",");
-			sb.append("\"noti_content\":\"").append(noti.getNoti_content()).append("\",");
-			sb.append("\"target_url\":\"").append(noti.getTarget_url()).append("\",");
-			sb.append("\"importance\":\"").append(noti.getImportance()).append("\",");
-			sb.append("\"is_read\":\"").append(noti.getIs_read()).append("\",");
-			sb.append("\"created_at\":\"").append(noti.getCreated_at()).append("\"");
-			sb.append("}");
-		}
-		
-		sb.append("]}");
-		
-		request.setAttribute("ajaxData", sb.toString());
-		
-		return "/common/ajax_view.jsp";
-	}
+        HttpSession session = request.getSession();
+        Object userObj = session.getAttribute("user_num");
+
+        Map<String, Object> mapAjax = new HashMap<>();
+
+        if (userObj == null) {
+            mapAjax.put("result", "logout");
+            return StringUtil.parseJSON(request, mapAjax);
+        }
+
+        int user_num = ((Number) userObj).intValue();
+
+        NotificationDAO dao = NotificationDAO.getInstance();
+        List<NotificationVO> list = dao.getNotificationList(user_num);
+
+        List<Map<String, Object>> ajaxList = new ArrayList<>();
+
+        for (NotificationVO noti : list) {
+            Map<String, Object> map = new HashMap<>();
+
+            map.put("noti_num", noti.getNoti_num());
+            map.put("noti_type", noti.getNoti_type());
+            map.put("noti_title", noti.getNoti_title());
+            map.put("noti_content", noti.getNoti_content());
+            map.put("target_url", noti.getTarget_url());
+            map.put("importance", noti.getImportance());
+            map.put("is_read", noti.getIs_read());
+            map.put("created_at", String.valueOf(noti.getCreated_at()));
+
+            ajaxList.add(map);
+        }
+
+        mapAjax.put("result", "success");
+        mapAjax.put("list", ajaxList);
+
+        return StringUtil.parseJSON(request, mapAjax);
+    }
 }

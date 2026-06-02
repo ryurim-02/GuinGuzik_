@@ -11,6 +11,7 @@ let noticeSocket = null;
 let notificationSocket = null;
 let lastNotificationSource = "notice";
 let previousNotificationCount = 0;
+let notificationListRequestSeq = 0;
 
 function closeChatSocket() {
   if (chatSocket) {
@@ -86,17 +87,19 @@ function connectNotificationSocket() {
 
 		if (data.type === "NOTIFICATION_REFRESH") {
 
-			lastNotificationSource = "notice";
+		    lastNotificationSource = "notice";
 
-			console.log("[실시간 일반 알림 수신]");
+		    console.log("[실시간 일반 알림 수신]");
 
-			loadTotalNotificationCount(true);
+		    loadTotalNotificationCount(true);
 
-			const modal = document.getElementById("notificationModal");
+		    const modal = document.getElementById("notificationModal");
 
-			if (modal && modal.classList.contains("active")) {
-				loadNotificationList(modal);
-			}
+		    if (modal && modal.classList.contains("active")) {
+		        setTimeout(function() {
+		            loadNotificationList(modal);
+		        }, 300);
+		    }
 		}
 	};
 
@@ -111,7 +114,9 @@ function loadTotalNotificationCount(animate) {
     return;
   }
 
-  fetch(contextPath + "/chat/unreadTotalCount.do")
+  fetch(contextPath + "/chat/unreadTotalCount.do?t=" + new Date().getTime(), {
+      cache: "no-store"
+  })
     .then(function (response) {
       return response.json();
     })
@@ -314,27 +319,36 @@ document.addEventListener("DOMContentLoaded", function () {
 	  });
 
 	  if (lastNotificationSource === "notice") {
-	  	noticeContent.classList.add("active");
-	  	chatContent.classList.remove("active");
+	      if (noticeContent) {
+	          noticeContent.classList.add("active");
+	      }
 
-	  	loadNotificationList(modal);
-	  	loadTotalNotificationCount();
+	      if (chatContent) {
+	          chatContent.classList.remove("active");
+	      }
+
+	      loadNotificationList(modal);
+	      loadTotalNotificationCount();
 	  }
 
-	  if (lastNotificationSource === "chat") {
-	  	chatContent.classList.add("active");
-	  	noticeContent.classList.remove("active");
+	  if (lastNotificationSource === "chat" && chatContent) {
+	      chatContent.classList.add("active");
 
-	  	const chatListWrap = modal.querySelector("#chatListWrap");
-	  	const chatDetailWrap = modal.querySelector("#chatDetailWrap");
+	      if (noticeContent) {
+	          noticeContent.classList.remove("active");
+	      }
 
-	  	chatListWrap.style.display = "block";
-	  	chatDetailWrap.style.display = "none";
+	      const chatListWrap = modal.querySelector("#chatListWrap");
+	      const chatDetailWrap = modal.querySelector("#chatDetailWrap");
 
-	  	loadChatRoomList(modal);
-	  	loadTotalNotificationCount();
+	      if (chatListWrap && chatDetailWrap) {
+	          chatListWrap.style.display = "block";
+	          chatDetailWrap.style.display = "none";
+	          loadChatRoomList(modal);
+	      }
+
+	      loadTotalNotificationCount();
 	  }
-
       const chatDetailWrap = modal.querySelector("#chatDetailWrap");
       const chatListWrap = modal.querySelector("#chatListWrap");
 
@@ -396,14 +410,14 @@ document.addEventListener("DOMContentLoaded", function () {
         const selectedTab = tab.dataset.tab;
 
 		if (selectedTab === "notice") {
-			noticeContent.classList.add("active");
-			chatContent.classList.remove("active");
+		    if (noticeContent) noticeContent.classList.add("active");
+		    if (chatContent) chatContent.classList.remove("active");
 
-			loadNotificationList(modal);
-			loadTotalNotificationCount();
+		    loadNotificationList(modal);
+		    loadTotalNotificationCount();
 		}
 
-        if (selectedTab === "chat") {
+        if (selectedTab === "chat" && chatContent) {
           chatContent.classList.add("active");
           noticeContent.classList.remove("active");
 
@@ -416,25 +430,31 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
-    chatBackBtn.addEventListener("click", function () {
-      chatDetailWrap.style.display = "none";
-      chatListWrap.style.display = "block";
+	if (chatBackBtn) {
+	  chatBackBtn.addEventListener("click", function () {
+	    chatDetailWrap.style.display = "none";
+	    chatListWrap.style.display = "block";
 
-      closeChatSocket();
+	    closeChatSocket();
 
-      loadChatRoomList(modal);
-      loadTotalNotificationCount();
-    });
+	    loadChatRoomList(modal);
+	    loadTotalNotificationCount();
+	  });
+	}
 
-    chatSendBtn.addEventListener("click", function () {
-      sendChatMessage(modal);
-    });
+	if (chatSendBtn) {
+	  chatSendBtn.addEventListener("click", function () {
+	    sendChatMessage(modal);
+	  });
+	}
 
-    chatInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") {
-        sendChatMessage(modal);
-      }
-    });
+	if (chatInput) {
+	  chatInput.addEventListener("keydown", function (e) {
+	    if (e.key === "Enter") {
+	      sendChatMessage(modal);
+	    }
+	  });
+	}
   });
 
   document.addEventListener("click", function () {
@@ -789,9 +809,19 @@ function loadNotificationList(modal) {
 	const noticeContent = modal.querySelector("#noticeContent");
 	if (!noticeContent) return;
 
-	fetch(contextPath + "/notification/list.do")
+	const requestSeq = ++notificationListRequestSeq;
+
+	fetch(contextPath + "/notification/list.do?t=" + new Date().getTime(), {
+		cache: "no-store"
+	})
 		.then(response => response.json())
 		.then(data => {
+
+			// 더 오래된 요청이면 화면에 반영하지 않음
+			if (requestSeq !== notificationListRequestSeq) {
+				return;
+			}
+
 			if (data.result === "logout") {
 				noticeContent.innerHTML = `
 					<div class="notice-empty">로그인 후 이용 가능합니다.</div>
@@ -810,61 +840,23 @@ function loadNotificationList(modal) {
 
 			data.list.forEach(function(noti) {
 				const unreadClass = noti.is_read === "N" ? " unread" : "";
-				
+
 				let icon = "🔔";
 
 				switch(noti.noti_type) {
-					case "PROFILE_BOOKMARK":
-						icon = "⭐";
-						break;
-
-					case "JOB_APPLY":
-						icon = "📄";
-						break;
-
-					case "COMPANY_APPROVED":
-						icon = "✅";
-						break;
-
-					case "INQUIRY_ANSWER":
-						icon = "💬";
-						break;
-
-					case "REPORT_RESULT":
-						icon = "🚨";
-						break;
-					
-					case "COMPANY_REJECTED":
-						icon = "❌";
-						break;
-
-					case "COMPANY_UPDATE_APPROVED":
-						icon = "✅";
-						break;
-
-					case "COMPANY_UPDATE_REJECTED":
-						icon = "❌";
-						break;
-					
-					case "ADMIN_COMPANY_APPROVAL_REQUEST":
-						icon = "🏢";
-						break;
-					
-					case "ADMIN_INQUIRY":
-						icon = "💬";
-						break;
-						
-					case "ADMIN_JOB_REPORT":
-						icon = "🚨";
-						break;
-						
-					case "RESUME_VIEW":
-						icon = "👀";
-						break;
-						
-					case "NOTICE_CREATED":
-						icon = "📢";
-						break;
+					case "PROFILE_BOOKMARK": icon = "⭐"; break;
+					case "JOB_APPLY": icon = "📄"; break;
+					case "COMPANY_APPROVED": icon = "✅"; break;
+					case "INQUIRY_ANSWER": icon = "💬"; break;
+					case "REPORT_RESULT": icon = "🚨"; break;
+					case "COMPANY_REJECTED": icon = "❌"; break;
+					case "COMPANY_UPDATE_APPROVED": icon = "✅"; break;
+					case "COMPANY_UPDATE_REJECTED": icon = "❌"; break;
+					case "ADMIN_COMPANY_APPROVAL_REQUEST": icon = "🏢"; break;
+					case "ADMIN_INQUIRY": icon = "💬"; break;
+					case "ADMIN_JOB_REPORT": icon = "🚨"; break;
+					case "RESUME_VIEW": icon = "👀"; break;
+					case "NOTICE_CREATED": icon = "📢"; break;
 				}
 
 				html += `
@@ -889,7 +881,7 @@ function loadNotificationList(modal) {
 			});
 
 			noticeContent.innerHTML = html;
-			
+
 			noticeContent.querySelectorAll(".notice-item").forEach(function(item) {
 				item.addEventListener("click", function() {
 					const notiNum = this.dataset.notiNum;
@@ -911,9 +903,6 @@ function loadNotificationList(modal) {
 								location.href = contextPath + targetUrl;
 							}
 						}
-					})
-					.catch(error => {
-						console.log("알림 읽음 처리 오류:", error);
 					});
 				});
 			});
