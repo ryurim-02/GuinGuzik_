@@ -8,10 +8,10 @@
     <Resource name="jdbc/xe"
               auth="Container"
               type="javax.sql.DataSource"
-              username="bteam01"
-              password="b1234"
+              username=
+              password=
               driverClassName="oracle.jdbc.OracleDriver"
-              url="jdbc:oracle:thin:@211.238.142.200:1521:xe"
+              url=
               maxTotal="20"
               maxIdle="10" />
 </Context>
